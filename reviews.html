@@ -3655,6 +3655,11 @@
         overflow: hidden;
         background: var(--soft);
       }
+      /* photo_full: the banner takes the photo's own shape, so the whole picture shows uncropped (user: the reporting tablet must show in full) */
+      .svb--full {
+        height: auto;
+        aspect-ratio: var(--svb-ar);
+      }
       .svb-img {
         position: absolute;
         inset: 0;
@@ -4010,6 +4015,9 @@
         .svb {
           height: auto;
           aspect-ratio: 4 / 5;
+        }
+        .svb.svb--full {
+          aspect-ratio: var(--svb-ar);
         }
         .svb-img img {
           object-position: var(--pos-m, 50% 50%);

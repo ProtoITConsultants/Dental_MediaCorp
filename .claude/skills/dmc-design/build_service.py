@@ -70,7 +70,10 @@ def help_html(HELP):
     return '\n'.join(f'''            <article class="hp"><h3><span class="hp-i" aria-hidden="true"><i class="ph-fill {ic}"></i></span>{t}</h3><p>{p}</p></article>''' for ic, t, p in HELP)
 
 def hero_img(sv):
-    img = (f'<img src="assets/img/svc/{sv['photo']}" alt="{sv['photo_alt']}" width="3840" height="2560" '
+    # photo_src: a full path (the client's own photos in assets/img/siteimages); photo_wh: its real size
+    src = sv.get('photo_src') or f"assets/img/svc/{sv['photo']}"
+    w, h = sv.get('photo_wh', (3840, 2560))
+    img = (f'<img src="{src}" alt="{sv['photo_alt']}" width="{w}" height="{h}" '
            f'style="--pos: {sv['photo_pos']}; --pos-m: {sv['photo_pos_m']}" fetchpriority="high" decoding="async" />')
     if sv.get('photo_m'):  # a separate phone version: a banner-shaped desktop image would lose its subject on a tall phone crop
         return f'<picture><source media="(max-width: 899px)" srcset="assets/img/svc/{sv['photo_m']}" />{img}</picture>'
@@ -175,6 +178,11 @@ PAGE_CSS = """
         border-radius: var(--r-card);
         overflow: hidden;
         background: var(--soft);
+      }
+      /* photo_full: the banner takes the photo's own shape, so the whole picture shows uncropped (user: the reporting tablet must show in full) */
+      .svb--full {
+        height: auto;
+        aspect-ratio: var(--svb-ar);
       }
       .svb-img {
         position: absolute;
@@ -531,6 +539,21 @@ PAGE_CSS = """
         .svb {
           height: auto;
           aspect-ratio: 4 / 5;
+        }
+        /* phones: the whole photo, with the stats under it in the same white card (over a 3:2 photo they hid the tablet) */
+        .svb.svb--full {
+          aspect-ratio: auto;
+          display: flex;
+          flex-direction: column;
+          background: #fff;
+        }
+        .svb--full .svb-img {
+          position: relative;
+          aspect-ratio: var(--svb-ar);
+        }
+        .svb--full .svb-stat {
+          position: static;
+          margin: 6px;
         }
         .svb-img img {
           object-position: var(--pos-m, 50% 50%);
@@ -926,7 +949,7 @@ def render(sv):
               </div>
             </div>
             <div class="svb-w">
-            <div class="svb" id="svb">
+            <div class="svb{' svb--full' if sv.get('photo_full') else ''}" id="svb"{f' style="--svb-ar: {sv['photo_wh'][0]} / {sv['photo_wh'][1]}"' if sv.get('photo_full') else ''}>
               <div class="svb-img">{hero_img(sv)}</div>
               <div class="h-stat svb-stat">
                 <div class="h-num"><b><em>5,000+</em></b><small>Consultations attended</small></div>

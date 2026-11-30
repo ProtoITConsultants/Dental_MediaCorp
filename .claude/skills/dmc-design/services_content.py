@@ -12,7 +12,8 @@ HL = '<span class="hl">{}</span>'
 SERVICES = [
     {
         "file": "dental-marketing.html", "slug": "dental-marketing", "svc": "svc-marketing",
-        "photo": "dental-marketing-hero.webp", "photo_alt": "A bright, modern dental surgery", "photo_pos": "50% 55%", "photo_pos_m": "62% 50%",  # Pexels 6812453 (free Pexels licence), 3840px
+        "photo": "dental-marketing-hero.webp", "photo_src": "assets/img/siteimages/dental-marketing.webp", "photo_wh": (1280, 720),  # the client's photo (user, 2026-11-30)
+        "photo_alt": "A dentist and his assistant treating a patient", "photo_pos": "50% 36%", "photo_pos_m": "50% 45%",  # Pexels 6812453 (free Pexels licence), 3840px
         "name": "Dental Marketing",
         "title": "Dental Marketing for Implants, Invisalign &amp; New Patients | Dental Media Corp",
         "desc": "We create and run your Google and Meta ads, contact every lead and book qualified patients into your schedule. Your team just sees the patients who come in.",
@@ -54,7 +55,8 @@ SERVICES = [
     },
     {
         "file": "dental-video-marketing.html", "slug": "dental-video-marketing", "svc": "svc-video",
-        "photo": "dental-video-marketing-hero.webp", "photo_alt": "A professional video camera on a tripod in a studio", "photo_pos": "50% 45%", "photo_pos_m": "60% 50%",  # Pexels 13710029 (free Pexels licence), 3840px
+        "photo": "dental-video-marketing-hero.webp", "photo_src": "assets/img/siteimages/dental-video-marketing.webp", "photo_wh": (3840, 2560),  # the client's own shoot (user, 2026-11-30)
+        "photo_alt": "A dentist being filmed at his clinic's front desk, cameras and a softbox light in front of him", "photo_pos": "50% 52%", "photo_pos_m": "50% 55%",  # Pexels 13710029 (free Pexels licence), 3840px
         "name": "Dental Video Marketing",
         "title": "Dental Video Marketing: Clinic Videos &amp; Video Ads | Dental Media Corp",
         "desc": "We film your dentists, your team and your patients, and turn it into ads and videos people trust. You just show up as yourselves; we handle the rest.",
@@ -94,7 +96,8 @@ SERVICES = [
     },
     {
         "file": "dental-seo.html", "slug": "dental-seo", "svc": "svc-seo",
-        "photo": "dental-seo-hero.webp", "photo_alt": "Colourful push pins marking places on a map", "photo_pos": "50% 40%", "photo_pos_m": "45% 45%",  # Pexels 8828584 (free Pexels licence), 3840px
+        "photo": "dental-seo-hero.webp", "photo_src": "assets/img/siteimages/dental-seo.webp", "photo_wh": (1280, 720),  # the client's photo (user, 2026-11-30; file: Dental_Video_Marketing.JPG)
+        "photo_alt": "A clinic team member photographing the clinic with a camera and ring light", "photo_pos": "55% 32%", "photo_pos_m": "60% 40%",  # Pexels 8828584 (free Pexels licence), 3840px
         "name": "Dental SEO &amp; AI SEO",
         "title": "Dental SEO &amp; AI SEO: Get Found on Google, Maps &amp; AI Search | Dental Media Corp",
         "desc": "We get your clinic found on Google Search, Google Maps and AI search like ChatGPT, Claude and Gemini, so more patients near you choose your clinic.",
@@ -206,7 +209,8 @@ SERVICES = [
     },
     {
         "file": "treatment-coordinator-training.html", "slug": "treatment-coordinator-training", "svc": "svc-training",
-        "photo": "treatment-coordinator-training-hero.webp", "photo_alt": "A tablet showing a dental X-ray in a bright clinic", "photo_pos": "50% 40%", "photo_pos_m": "45% 45%",  # Pexels 4266945 (free Pexels licence), 3840px
+        "photo": "treatment-coordinator-training-hero.webp", "photo_src": "assets/img/siteimages/treatment-coordinator-training.webp", "photo_wh": (1280, 720),  # the client's photo (user, 2026-11-30)
+        "photo_alt": "A dentist treating a patient while her assistant helps chairside", "photo_pos": "50% 28%", "photo_pos_m": "48% 40%",  # Pexels 4266945 (free Pexels licence), 3840px
         "name": "Treatment Coordinator Training",
         "title": "Treatment Coordinator Training: More Patients Saying Yes | Dental Media Corp",
         "desc": "We coach your treatment coordinators and team to present treatment with confidence, so more of the patients you see go ahead with care.",
@@ -243,7 +247,8 @@ SERVICES = [
     },
     {
         "file": "dental-reporting-dashboard.html", "slug": "dental-reporting-dashboard", "svc": "svc-reporting",
-        "photo": "dental-reporting-dashboard-hero.webp", "photo_alt": "A tablet showing a rising green chart beside paper and a pen", "photo_pos": "50% 45%", "photo_pos_m": "45% 50%",  # Pexels 187041 (free Pexels licence), 3840px
+        "photo": "dental-reporting-dashboard-hero.webp", "photo_src": "assets/img/siteimages/dentalconnect-reporting-dashboard.webp", "photo_wh": (1536, 1024),  # Dental Connect reporting on a tablet (user, 2026-12-01)
+        "photo_alt": "The Dental Connect reporting dashboard on a tablet: accepted revenue, patients booked, show rate and monthly revenue", "photo_pos": "50% 0%", "photo_pos_m": "50% 45%",  # from the top (user): the tablet's top edge and the Reporting title
         "name": "Dental Reporting Dashboard",
         "title": "Dental Connect: Your Live Dental Marketing Dashboard | Dental Media Corp",
         "desc": "See every lead, call, booking and consultation in one place with your Dental Connect dashboard, updated live. No more waiting for monthly reports.",

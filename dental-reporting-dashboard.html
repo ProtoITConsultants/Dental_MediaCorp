@@ -3753,6 +3753,11 @@
         overflow: hidden;
         background: var(--soft);
       }
+      /* photo_full: the banner takes the photo's own shape, so the whole picture shows uncropped (user: the reporting tablet must show in full) */
+      .svb--full {
+        height: auto;
+        aspect-ratio: var(--svb-ar);
+      }
       .svb-img {
         position: absolute;
         inset: 0;
@@ -4109,6 +4114,21 @@
           height: auto;
           aspect-ratio: 4 / 5;
         }
+        /* phones: the whole photo, with the stats under it in the same white card (over a 3:2 photo they hid the tablet) */
+        .svb.svb--full {
+          aspect-ratio: auto;
+          display: flex;
+          flex-direction: column;
+          background: #fff;
+        }
+        .svb--full .svb-img {
+          position: relative;
+          aspect-ratio: var(--svb-ar);
+        }
+        .svb--full .svb-stat {
+          position: static;
+          margin: 6px;
+        }
         .svb-img img {
           object-position: var(--pos-m, 50% 50%);
         }
@@ -4329,7 +4349,7 @@
             </div>
             <div class="svb-w">
             <div class="svb" id="svb">
-              <div class="svb-img"><img src="assets/img/svc/dental-reporting-dashboard-hero.webp" alt="A tablet showing a rising green chart beside paper and a pen" width="3840" height="2560" style="--pos: 50% 45%; --pos-m: 45% 50%" fetchpriority="high" decoding="async" /></div>
+              <div class="svb-img"><img src="assets/img/siteimages/dentalconnect-reporting-dashboard.webp" alt="The Dental Connect reporting dashboard on a tablet: accepted revenue, patients booked, show rate and monthly revenue" width="1536" height="1024" style="--pos: 50% 0%; --pos-m: 50% 45%" fetchpriority="high" decoding="async" /></div>
               <div class="h-stat svb-stat">
                 <div class="h-num"><b><em>5,000+</em></b><small>Consultations attended</small></div>
                 <div class="h-num"><b><em>$10M+</em></b><small>In accepted treatment</small></div>
