@@ -9,6 +9,7 @@ import sys as _sys, os as _os
 _sys.dont_write_bytecode = True
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 import preloader  # the home page's preloader on every page
+import build_reviews as _rv  # the reviews page's numbers bar (same figures, one source; user: on the blog too)
 
 src = open('index.html', 'rb').read().decode('utf-8').replace('\r\n', '\n')
 
@@ -113,6 +114,10 @@ PAGE_CSS = """
         border-radius: 50%;
         background: var(--acc-mid);
       }
+      /* under the right-hand intro: the strategy call button (user), the page head's one action */
+      .hd-cta {
+        margin-top: 28px;
+      }
       .blg-top .eyb {
         margin-bottom: 22px;
       }
@@ -125,6 +130,48 @@ PAGE_CSS = """
         color: var(--grey);
       }
       /* topic tabs: pills, the active one ink (the nav's dark pill vocabulary) */
+      /* the reviews page's numbers bar (user), right under the head on its left edge */
+      .blg-bar {
+        width: fit-content;
+        max-width: var(--max);
+        margin: clamp(28px, calc(3.5 * var(--uvh)), 44px) 0 0;
+        padding: 20px 6px;
+      }
+      .blg-bar b {
+        font-size: var(--fs-h4);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+      }
+      .blg-bar li:first-child b {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .blg-bar .rv-ic {
+        color: var(--teal); /* size: the badge box's own (2.55em), as on the reviews page */
+      }
+      .blg-bar .rv-stars {
+        margin-left: 4px;
+        font-size: 0.6em;
+        letter-spacing: 1px;
+        color: var(--acc-mid);
+        vertical-align: 0.2em;
+      }
+      @media (max-width: 899px) {
+        .blg-bar {
+          flex-wrap: wrap;
+          row-gap: 16px;
+        }
+        .blg-bar li {
+          flex: 1 1 45%;
+          justify-content: flex-start;
+          padding: 0 14px;
+        }
+        .blg-bar li + li {
+          border-left: 0;
+        }
+      }
       .btabs {
         display: flex;
         flex-wrap: wrap;
@@ -538,8 +585,12 @@ page = f'''<!doctype html>
               </div>
               <div class="blg-txt">
                 <p>Short, practical guides for dental clinics: how patients find you, what makes them trust you, and how more enquiries become booked patients.</p>
+                <div class="hd-cta"><a class="cta mag" href="index.html#contact"><span class="cta-t">Book a Strategy Call</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a></div>
               </div>
             </div>
+            <ul class="h-badges blg-bar" aria-label="Our results in numbers">
+{_rv.stats}
+            </ul>
             <div class="btabs" role="group" aria-label="Filter posts by topic">
               {tabs()}
             </div>

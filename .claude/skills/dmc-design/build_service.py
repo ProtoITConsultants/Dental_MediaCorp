@@ -168,6 +168,10 @@ PAGE_CSS = """
         margin-top: 18px;
       }
       /* row 2: the banner */
+      /* under the right-hand intro: the strategy call button (user), the page head's one action */
+      .hd-cta {
+        margin-top: 28px;
+      }
       .svb-w {
         position: relative;
         margin-top: clamp(48px, calc(5 * var(--uvw)), 80px);
@@ -946,6 +950,7 @@ def render(sv):
               <div class="svh-txt">
                 <p>{sv['p1']}</p>
                 <p>{sv['p2']}</p>
+                <div class="hd-cta"><a class="cta mag" href="index.html#contact"><span class="cta-t">Book a Strategy Call</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a></div>
               </div>
             </div>
             <div class="svb-w">

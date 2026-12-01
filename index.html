@@ -1692,6 +1692,64 @@
         line-height: 1.12;
         white-space: nowrap;
       }
+      /* two faces in the notch (user): the return (19.4×) at rest; on hover it lifts away, the notch opens out to the
+         revenue line's size and that line rises in. The inner box is what grows (sizes measured per card by the script),
+         so the notch's concave corners (::before / ::after on the tab) follow its edges all the way. */
+      .cs-tw {
+        position: relative;
+        display: block;
+        width: var(--tw0, auto);
+        height: var(--th0, auto);
+        overflow: hidden;
+        transition:
+          width 0.55s var(--ease) 0.12s,
+          height 0.55s var(--ease) 0.12s;
+      }
+      .cs-t0 {
+        display: block;
+        width: fit-content;
+        margin-left: auto; /* sits in the corner while the notch opens */
+        transition:
+          opacity 0.4s ease 0.3s,
+          transform 0.6s var(--ease) 0.3s;
+      }
+      .cs-t1 {
+        position: absolute;
+        top: 0;
+        right: 0;
+        opacity: 0;
+        transform: translateY(10px);
+        transition:
+          opacity 0.2s ease,
+          transform 0.3s var(--ease);
+      }
+      .cs:hover .cs-tw,
+      .cs.on .cs-tw,
+      .cs:focus-within .cs-tw {
+        width: var(--tw1, auto);
+        height: var(--th1, auto);
+        transition:
+          width 0.6s var(--ease),
+          height 0.6s var(--ease);
+      }
+      .cs:hover .cs-t0,
+      .cs.on .cs-t0,
+      .cs:focus-within .cs-t0 {
+        opacity: 0;
+        transform: translateY(-10px);
+        transition:
+          opacity 0.2s ease,
+          transform 0.3s var(--ease);
+      }
+      .cs:hover .cs-t1,
+      .cs.on .cs-t1,
+      .cs:focus-within .cs-t1 {
+        opacity: 1;
+        transform: none;
+        transition:
+          opacity 0.45s ease 0.22s,
+          transform 0.7s var(--ease) 0.22s;
+      }
       /* the revenue figure carries the hero stats' pink highlighter (the lower half of the line) */
       .cs-tab em {
         font-style: normal;
@@ -2357,7 +2415,7 @@
         display: flex;
         align-items: flex-start; /* from the top: the tall stack must not push the heading up (it slides up only when the rows need it) */
         height: calc(100 * var(--uvh));
-        padding-top: 76px; /* the heading sits just under the header (user) */
+        padding-top: 76px; /* the list sits just under the header; the heading has already scrolled by (user) */
       }
       .fl-pin > .wrap {
         width: 100%;
@@ -2365,6 +2423,10 @@
       .fl-in {
         max-width: var(--max);
         margin-inline: auto;
+      }
+      /* the heading is outside the pin: it scrolls away, then the list and cards stick (user) */
+      .fl-hd {
+        padding-bottom: clamp(28px, calc(4 * var(--uvh)), 48px);
       }
       .fl-in > .t-h2 {
         text-align: center; /* the site's section heading: centred, the rule before the italic line (user) */
@@ -2379,7 +2441,6 @@
         --sh: clamp(260px, calc(46 * var(--uvh)), 440px); /* a card's height: the last ones may run past the screen (user) */
         position: relative;
         height: calc(6 * var(--gap) + var(--sh)); /* the script sets the real height (the title list can be taller) */
-        margin-top: clamp(28px, calc(4 * var(--uvh)), 48px);
       }
       .fl-s {
         position: absolute;
@@ -3108,6 +3169,18 @@
         }
         .cs h3 {
           transform: scale(0.72);
+        }
+        /* touch: the return is in the line under the name, so the notch shows the revenue line */
+        .cs .cs-tw {
+          width: var(--tw1, auto);
+          height: var(--th1, auto);
+        }
+        .cs .cs-t0 {
+          opacity: 0;
+        }
+        .cs .cs-t1 {
+          opacity: 1;
+          transform: none;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -4013,14 +4086,19 @@
            one header under the last; the list grows with it. -->
       <section class="fl" id="services" aria-labelledby="fl-title">
         <span id="treatments" class="sr-anchor"></span>
+        <!-- the heading scrolls by; the list and the cards pin after it (user) -->
+        <div class="wrap">
+          <div class="fl-in fl-hd">
+            <h2 class="t-h2" id="fl-title">
+              <span class="ln-m"><span>Full-service dental</span></span>
+              <span class="sh-l2"><span class="sh-rule" aria-hidden="true"></span><span class="ln-m"><span class="hl">marketing</span></span></span>
+            </h2>
+          </div>
+        </div>
         <div class="fl-track" id="flTrack">
           <div class="fl-pin">
             <div class="wrap">
               <div class="fl-in">
-                <h2 class="t-h2" id="fl-title">
-                  <span class="ln-m"><span>Full-service dental</span></span>
-                  <span class="sh-l2"><span class="sh-rule" aria-hidden="true"></span><span class="ln-m"><span class="hl">marketing</span></span></span>
-                </h2>
                 <div class="fl-deck" id="flDeck">
                   <article class="fl-s" style="z-index: 1">
                     <div class="fl-l">
@@ -4154,31 +4232,31 @@
         <!-- Elementor: Loop Carousel over the "Case Study" CPT (ACF: render, revenue, ad_spend, roas). Hover: the results slide into a notch in the photo's top-right corner. -->
         <div class="row" id="cRow" tabindex="0" aria-label="Clinic results. Scroll sideways or use the arrows.">
           <article class="cs" data-href="case-west-grande-prairie-dental.html" role="link" tabindex="0" aria-label="West Grande Prairie Dental: $97,000 in revenue from a $5,000 ad spend. View the case study"><div class="cs-in">
-            <p class="cs-tab" aria-hidden="true"><em>$97k</em> from a<br /><span class="hl">$5k ad spend.</span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/wgp-photo.jpg" alt="West Grande Prairie Dental storefront" loading="lazy" /></div></div>
+            <p class="cs-tab" aria-hidden="true"><span class="cs-tw"><span class="cs-t0"><em>19.4×</em></span><span class="cs-t1"><em>$97k</em> from a<br /><span class="hl">$5k ad spend.</span></span></span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/wgp-photo.jpg" alt="West Grande Prairie Dental storefront" loading="lazy" /></div></div>
             <h3>West Grande Prairie Dental</h3>
             <p class="cs-meta">return on ad spend: <b>19.4×</b></p>
             
           </div></article>
           <article class="cs" data-href="case-riverbend-denture-implant.html" role="link" tabindex="0" aria-label="Riverbend Denture &amp; Implant: $255,000 in revenue from a $19,000 ad spend. View the case study"><div class="cs-in">
-            <p class="cs-tab" aria-hidden="true"><em>$255k</em> from a<br /><span class="hl">$19k ad spend.</span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/riverbend-photo.webp" alt="Riverbend Denture &amp; Implant Clinic reception" loading="lazy" /></div></div>
+            <p class="cs-tab" aria-hidden="true"><span class="cs-tw"><span class="cs-t0"><em>13.4×</em></span><span class="cs-t1"><em>$255k</em> from a<br /><span class="hl">$19k ad spend.</span></span></span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/riverbend-photo.webp" alt="Riverbend Denture &amp; Implant Clinic reception" loading="lazy" /></div></div>
             <h3>Riverbend Denture &amp; Implant</h3>
             <p class="cs-meta">return on ad spend: <b>13.4×</b></p>
             
           </div></article>
           <article class="cs" data-href="case-smile-now.html" role="link" tabindex="0" aria-label="Smile Now: $161,000 in revenue from a $13,000 ad spend. View the case study"><div class="cs-in">
-            <p class="cs-tab" aria-hidden="true"><em>$161k</em> from a<br /><span class="hl">$13k ad spend.</span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/smilenow-photo.webp" alt="Calgary skyline and the Peace Bridge" loading="lazy" /></div></div>
+            <p class="cs-tab" aria-hidden="true"><span class="cs-tw"><span class="cs-t0"><em>12.4×</em></span><span class="cs-t1"><em>$161k</em> from a<br /><span class="hl">$13k ad spend.</span></span></span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/smilenow-photo.webp" alt="Calgary skyline and the Peace Bridge" loading="lazy" /></div></div>
             <h3>Smile Now</h3>
             <p class="cs-meta">return on ad spend: <b>12.4×</b></p>
             
           </div></article>
           <article class="cs" data-href="case-wye-dental.html" role="link" tabindex="0" aria-label="Wye Dental: $92,000 in revenue from a $6,000 ad spend. View the case study"><div class="cs-in">
-            <p class="cs-tab" aria-hidden="true"><em>$92k</em> from a<br /><span class="hl">$6k ad spend.</span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/wye-photo.webp" alt="The Wye Dental team" loading="lazy" /></div></div>
+            <p class="cs-tab" aria-hidden="true"><span class="cs-tw"><span class="cs-t0"><em>15.3×</em></span><span class="cs-t1"><em>$92k</em> from a<br /><span class="hl">$6k ad spend.</span></span></span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/wye-photo.webp" alt="The Wye Dental team" loading="lazy" /></div></div>
             <h3>Wye Dental</h3>
             <p class="cs-meta">return on ad spend: <b>15.3×</b></p>
             
           </div></article>
           <article class="cs" data-href="case-modern-smiles.html" role="link" tabindex="0" aria-label="Modern Smiles: $72,000 in revenue from a $6,000 ad spend. View the case study"><div class="cs-in">
-            <p class="cs-tab" aria-hidden="true"><em>$72k</em> from a<br /><span class="hl">$6k ad spend.</span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/modern-smiles-photo.webp" alt="A denture being made at Modern Smiles" loading="lazy" /></div></div>
+            <p class="cs-tab" aria-hidden="true"><span class="cs-tw"><span class="cs-t0"><em>12×</em></span><span class="cs-t1"><em>$72k</em> from a<br /><span class="hl">$6k ad spend.</span></span></span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/modern-smiles-photo.webp" alt="A denture being made at Modern Smiles" loading="lazy" /></div></div>
             <h3>Modern Smiles</h3>
             <p class="cs-meta">return on ad spend: <b>12×</b></p>
             
@@ -4654,6 +4732,16 @@
               const tops = new Set([...rg.getClientRects()].map((r) => Math.round(r.top)));
               const lh = parseFloat(getComputedStyle(h).lineHeight) || 30;
               c.style.setProperty("--nm", (Math.max(1, tops.size) * lh * 0.72).toFixed(1) + "px");
+              // the notch's two sizes: the return (rest) and the revenue line (hover)
+              const w = $(".cs-tw", c);
+              if (w) {
+                const a = $(".cs-t0", c),
+                  b = $(".cs-t1", c);
+                w.style.setProperty("--tw0", a.offsetWidth + "px");
+                w.style.setProperty("--th0", a.offsetHeight + "px");
+                w.style.setProperty("--tw1", b.offsetWidth + "px");
+                w.style.setProperty("--th1", b.offsetHeight + "px");
+              }
             });
           fit();
           addEventListener("resize", fit);

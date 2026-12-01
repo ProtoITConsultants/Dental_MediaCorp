@@ -2368,7 +2368,11 @@
         font-size: var(--fs-lead);
         line-height: 1.45;
         color: var(--grey);
-        /* opacity from the script: the words stay until the next title is about to reach them (user) */
+      }
+      /* the description and its button (the site's .cta, user) fade together; opacity from the script: they stay
+         until the next title is about to reach them (user) */
+      .fl-b {
+        margin-top: 22px;
       }
       /* the photo card: edge to edge, its top on the slide's line, one notch cut bottom-left for the icon tile */
       .fl-c {
@@ -3742,6 +3746,10 @@
         margin-top: 18px;
       }
       /* row 2: the banner */
+      /* under the right-hand intro: the strategy call button (user), the page head's one action */
+      .hd-cta {
+        margin-top: 28px;
+      }
       .svb-w {
         position: relative;
         margin-top: clamp(48px, calc(5 * var(--uvw)), 80px);
@@ -4345,6 +4353,7 @@
               <div class="svh-txt">
                 <p>We create and run your Google and Meta ads, film inside your clinic, contact every lead and book qualified patients straight into your schedule.</p>
                 <p>No two clinics are the same. We build every campaign around your location, your treatments and the patients you want more of, so your team only sees people ready for treatment.</p>
+                <div class="hd-cta"><a class="cta mag" href="index.html#contact"><span class="cta-t">Book a Strategy Call</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a></div>
               </div>
             </div>
             <div class="svb-w">

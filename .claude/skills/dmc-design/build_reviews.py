@@ -162,7 +162,10 @@ page = f'''<!doctype html>
                 <span class="ln-m"><span><span class="hl">real clinics.</span></span></span>
               </h1>
             </div>
-            <p class="rvh-txt">Dentists across Canada on what changed once we took over their marketing: the ads, the calls and the bookings, so their team could focus on patients.</p>
+            <div>
+              <p class="rvh-txt">Dentists across Canada on what changed once we took over their marketing: the ads, the calls and the bookings, so their team could focus on patients.</p>
+              <div class="hd-cta"><a class="cta mag" href="index.html#contact"><span class="cta-t">Book a Strategy Call</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a></div>
+            </div>
           </div>
           <ul class="h-badges rvh-bar" aria-label="Our results in numbers">
 {stats}

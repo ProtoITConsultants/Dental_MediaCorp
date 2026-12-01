@@ -642,6 +642,7 @@ page = f'''<!doctype html>
               </div>
               <div class="wks-txt">
                 <p>Dental clinics across Canada that handed us their marketing. We ran the ads, called the leads and booked the patients. Here is what came back.</p>
+                <div class="hd-cta"><a class="cta mag" href="index.html#contact"><span class="cta-t">Book a Strategy Call</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a></div>
               </div>
             </div>
             <div class="wgrid">
@@ -704,6 +705,10 @@ if __name__ == '__main__':
             </article>'''
     css = bb.PAGE_CSS + """
       /* case studies (built by build_cases.py on the blog grid): the whole card is a link, so the pointer cursor (user) */
+      /* no topic tabs here: the grid keeps the tabs' distance from the head (its button would sit tight on the cards) */
+      .blg-top + .bgrid {
+        margin-top: clamp(48px, calc(5 * var(--uvw)), 72px);
+      }
       .wks-list .bc-in {
         cursor: pointer;
       }
@@ -905,6 +910,7 @@ if __name__ == '__main__':
               </div>
               <div class="blg-txt">
                 <p>Dental clinics across Canada that handed us their marketing. We ran the ads, called the leads and booked the patients. Here is what came back.</p>
+                <div class="hd-cta"><a class="cta mag" href="index.html#contact"><span class="cta-t">Book a Strategy Call</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a></div>
               </div>
             </div>
             <div class="bgrid">

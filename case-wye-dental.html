@@ -2320,7 +2320,11 @@
         font-size: var(--fs-lead);
         line-height: 1.45;
         color: var(--grey);
-        /* opacity from the script: the words stay until the next title is about to reach them (user) */
+      }
+      /* the description and its button (the site's .cta, user) fade together; opacity from the script: they stay
+         until the next title is about to reach them (user) */
+      .fl-b {
+        margin-top: 22px;
       }
       /* the photo card: edge to edge, its top on the slide's line, one notch cut bottom-left for the icon tile */
       .fl-c {
@@ -3694,6 +3698,10 @@
         margin-top: 18px;
       }
       /* row 2: the banner */
+      /* under the right-hand intro: the strategy call button (user), the page head's one action */
+      .hd-cta {
+        margin-top: 28px;
+      }
       .svb-w {
         position: relative;
         margin-top: clamp(48px, calc(5 * var(--uvw)), 80px);
@@ -4066,8 +4074,20 @@
           height: auto;
           aspect-ratio: 4 / 5;
         }
+        /* phones: the whole photo, with the stats under it in the same white card (over a 3:2 photo they hid the tablet) */
         .svb.svb--full {
+          aspect-ratio: auto;
+          display: flex;
+          flex-direction: column;
+          background: #fff;
+        }
+        .svb--full .svb-img {
+          position: relative;
           aspect-ratio: var(--svb-ar);
+        }
+        .svb--full .svb-stat {
+          position: static;
+          margin: 6px;
         }
         .svb-img img {
           object-position: var(--pos-m, 50% 50%);
