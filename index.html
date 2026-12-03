@@ -251,14 +251,16 @@
         /* radius system: cards & panels / things nested inside a card / buttons & chips */
         /* corners: cards, and anything nested 6px inside a card (concentric: inner = outer - gap) */
         --r-card: 38px; /* one round corner for every card on the site (user: consistent; no squircles) */
-        --r-inner: calc(var(--r-card) - 6px);
+        --inset: 5px; /* a photo inside a card sits this far in from the card's edge, on every card (user 2026-12-03) */
+        --r-inner: calc(var(--r-card) - var(--inset));
         --r-pill: 999px;
         /* type scale: use these everywhere, never a one-off size */
         --fs-h1: clamp(44px, calc(5.1 * var(--uvw)), 78px); /* hero headline */
         --fs-h2: clamp(34px, calc(3.8 * var(--uvw)), 58px); /* section headings: every one of them */
         --fs-list: clamp(30px, calc(3.6 * var(--uvw)), 52px); /* list titles: the DMC Method steps (the services list uses --fs-h3: seven rows in a column) */
         /* spacing system: every section, card and round button takes its size from here (phones: see the 899px block) */
-        --sec-y: 112px; /* space above and below every section */
+        --sec-y: 53.5px; /* half the space between two sections (each pads top and bottom): 107px between any two, the
+                            original gap under the team cards less 5px (user 2026-12-03) */
         --sec-head: 64px; /* section heading to its content */
         --pad-card: 24px; /* inside cards */
         --pad-panel: 36px; /* inside big panels (booking) */
@@ -1062,7 +1064,7 @@
         /* the headline runs to four lines, so it is a step smaller than the section headings */
         --fs-h1: clamp(38px, calc(4.2 * var(--uvw)), 68px);
         /* headline, labels and the reviews carousel: as tall as its content, the cards peek at the fold */
-        padding-bottom: clamp(56px, calc(8 * var(--uvh)), 96px);
+        padding-bottom: var(--sec-y); /* the same space below every section (user: consistent) */
         overflow-x: clip;
         overflow-y: visible;
         background:
@@ -1640,7 +1642,7 @@
         position: relative;
         display: flex;
         flex-direction: column;
-        padding: 6px 6px 30px; /* ends under the text, like the blog card (the photo no longer gives way to a results list) */
+        padding: var(--inset) var(--inset) 30px; /* ends under the text, like the blog card (the photo no longer gives way to a results list) */
         border-radius: var(--r-card);
         overflow: hidden; /* clips the results notch to the card's corner */
         background: #fff;
@@ -1692,64 +1694,6 @@
         line-height: 1.12;
         white-space: nowrap;
       }
-      /* two faces in the notch (user): the return (19.4×) at rest; on hover it lifts away, the notch opens out to the
-         revenue line's size and that line rises in. The inner box is what grows (sizes measured per card by the script),
-         so the notch's concave corners (::before / ::after on the tab) follow its edges all the way. */
-      .cs-tw {
-        position: relative;
-        display: block;
-        width: var(--tw0, auto);
-        height: var(--th0, auto);
-        overflow: hidden;
-        transition:
-          width 0.55s var(--ease) 0.12s,
-          height 0.55s var(--ease) 0.12s;
-      }
-      .cs-t0 {
-        display: block;
-        width: fit-content;
-        margin-left: auto; /* sits in the corner while the notch opens */
-        transition:
-          opacity 0.4s ease 0.3s,
-          transform 0.6s var(--ease) 0.3s;
-      }
-      .cs-t1 {
-        position: absolute;
-        top: 0;
-        right: 0;
-        opacity: 0;
-        transform: translateY(10px);
-        transition:
-          opacity 0.2s ease,
-          transform 0.3s var(--ease);
-      }
-      .cs:hover .cs-tw,
-      .cs.on .cs-tw,
-      .cs:focus-within .cs-tw {
-        width: var(--tw1, auto);
-        height: var(--th1, auto);
-        transition:
-          width 0.6s var(--ease),
-          height 0.6s var(--ease);
-      }
-      .cs:hover .cs-t0,
-      .cs.on .cs-t0,
-      .cs:focus-within .cs-t0 {
-        opacity: 0;
-        transform: translateY(-10px);
-        transition:
-          opacity 0.2s ease,
-          transform 0.3s var(--ease);
-      }
-      .cs:hover .cs-t1,
-      .cs.on .cs-t1,
-      .cs:focus-within .cs-t1 {
-        opacity: 1;
-        transform: none;
-        transition:
-          opacity 0.45s ease 0.22s,
-          transform 0.7s var(--ease) 0.22s;
-      }
       /* the revenue figure carries the hero stats' pink highlighter (the lower half of the line) */
       .cs-tab em {
         font-style: normal;
@@ -1765,13 +1709,13 @@
         background: radial-gradient(circle at 0 100%, transparent calc(var(--r) - 0.5px), #fff calc(var(--r) + 0.5px));
       }
       .cs-tab::before {
-        top: 6px; /* the photo's top edge (the card's 6px padding) */
+        top: var(--inset); /* the photo's top edge (the card's inset) */
         right: calc(100% - 1px);
         width: calc(var(--r) + 1px);
       }
       .cs-tab::after {
         top: calc(100% - 1px);
-        right: 6px; /* the photo's right edge */
+        right: var(--inset); /* the photo's right edge */
         height: calc(var(--r) + 1px);
       }
       /* the name starts large (user); on hover it shrinks as one block (scale from its top-left corner) and the return
@@ -1798,7 +1742,7 @@
         left: 18px;
         right: 18px;
         /* just under the shrunk name: --nm is the name's height at 0.72, measured per card (one line or two) */
-        top: calc(6px + 269px + 20px + var(--nm, 30px) + 8px);
+        top: calc(var(--inset) + 269px + 20px + var(--nm, 30px) + 8px);
         margin: 0;
         font-size: var(--fs-small);
         color: var(--body);
@@ -1828,6 +1772,146 @@
       .cs.on .cs-in,
       .cs:focus-within .cs-in {
         box-shadow: 0 24px 50px -26px rgba(13, 19, 18, 0.32);
+      }
+      /* ---------- 3. services carousel (user 2026-12-03): white cards in the clinics row ----------
+         The card is the site's white card (--r-card, soft shadow on hover), the mint icon chip (pink when the card is
+         hovered, as the FAQ's active icon), the name (--fs-h4) and its line at the foot. Its top-right corner is cut out
+         around the "View details" button (a compact .cta): the cut hugs the pill (its radius + the gap) and curves into
+         the card's edges, drawn by the script for each card's size. */
+      .svk-sec {
+        padding: var(--sec-y) 0;
+      }
+      /* exactly four cards in view on desktop (user): the row is as wide as the page content and each card a quarter
+         of it less the gaps; the rest wait off to the side for the arrows or the slow autoplay */
+      .svk-row {
+        max-width: calc(var(--max) + 2 * var(--side));
+        margin-inline: auto;
+        /* nothing past the four: the side gutters are clipped (14px kept for the cards' shadows; the next card starts
+           22px out). The foot is left open for the hover shadow. */
+        clip-path: inset(0 calc(var(--side) - 14px) -60px);
+      }
+      @media (max-width: 899px) {
+        .svk-row {
+          clip-path: none; /* phones: one card and a peek of the next, as the clinics row */
+        }
+      }
+      .svk {
+        position: relative;
+        flex: 0 0 calc((100% - 3 * 22px) / 4);
+        scroll-snap-align: start;
+      }
+      @media (max-width: 1199px) {
+        .svk {
+          flex-basis: calc((100% - 22px) / 2);
+        }
+      }
+      .svk-in {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 360px;
+        padding: var(--pad-panel);
+        border-radius: var(--r-card);
+        position: relative;
+        isolation: isolate;
+        background: #fff;
+        clip-path: var(--cut, none);
+        transition: filter 0.5s var(--ease);
+      }
+      /* hover (user): the card turns the brand's deep teal, ink at the top to --deep at the foot, faded in as a layer
+         (a gradient cannot transition) */
+      .svk-in::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(180deg, var(--ink), var(--deep) 70%, #1b5a52);
+        opacity: 0;
+        transition: opacity 0.5s var(--ease);
+      }
+      .svk:hover .svk-in::before,
+      .svk:focus-within .svk-in::before {
+        opacity: 1;
+      }
+      .svk:hover .svk-t,
+      .svk:focus-within .svk-t {
+        color: #fff;
+      }
+      .svk:hover .svk-p,
+      .svk:focus-within .svk-p {
+        color: rgba(255, 255, 255, 0.78);
+      }
+      .svk:hover .svk-in,
+      .svk:focus-within .svk-in {
+        filter: drop-shadow(0 24px 30px rgba(13, 19, 18, 0.14)); /* follows the cut, a box-shadow would not */
+      }
+      .svk-ic {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--mint);
+        color: var(--teal);
+        font-size: 30px;
+        transition:
+          background-color 0.4s var(--ease),
+          color 0.4s var(--ease);
+      }
+      .svk:hover .svk-ic,
+      .svk:focus-within .svk-ic {
+        background: var(--acc);
+        color: var(--acc-on);
+      }
+      .svk-t {
+        margin: auto 0 0; /* the name and its line sit at the card's foot */
+        padding-top: 28px;
+        font-size: var(--fs-h4);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .svk-t {
+        transition: color 0.4s var(--ease);
+      }
+      .svk-t a {
+        color: inherit;
+      }
+      .svk-p {
+        margin-top: 12px;
+        font-size: var(--fs-body);
+        line-height: 1.5;
+        color: var(--body);
+        transition: color 0.4s var(--ease);
+      }
+      /* the button in the notch: the site's .cta, compact */
+      .svk-go.cta {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 1;
+        gap: 12px;
+        height: 46px;
+        padding: 0 5px 0 18px;
+        font-size: var(--fs-small);
+      }
+      .svk-go .cta-i {
+        width: 36px;
+        height: 36px;
+      }
+      #vPrev:hover:not(:disabled) i {
+        transform: translateX(-4px);
+      }
+      #vNext:hover:not(:disabled) i {
+        transform: translateX(4px);
+      }
+      @media (max-width: 899px) {
+        .svk {
+          flex-basis: min(82vw, 320px);
+        }
+        .svk-in {
+          min-height: 320px;
+        }
       }
       .arw {
         display: flex;
@@ -2426,6 +2510,7 @@
       }
       /* the heading is outside the pin: it scrolls away, then the list and cards stick (user) */
       .fl-hd {
+        padding-top: var(--sec-y); /* the same space above every section (user: consistent) */
         padding-bottom: clamp(28px, calc(4 * var(--uvh)), 48px);
       }
       .fl-in > .t-h2 {
@@ -2664,7 +2749,7 @@
       .foot {
         position: relative;
         color: var(--ink);
-        padding-top: 119px;
+        padding-top: var(--sec-y); /* the same space as every section (user: consistent) */
       }
       .f-g {
         display: grid;
@@ -2932,7 +3017,7 @@
       }
       @media (max-width: 899px) {
         :root {
-          --sec-y: 72px;
+          --sec-y: 33.5px; /* phones: 67px between sections (the old 72px less 5px) */
           --sec-head: 40px;
           --pad-card: 20px;
           --pad-panel: 24px;
@@ -3169,18 +3254,6 @@
         }
         .cs h3 {
           transform: scale(0.72);
-        }
-        /* touch: the return is in the line under the name, so the notch shows the revenue line */
-        .cs .cs-tw {
-          width: var(--tw1, auto);
-          height: var(--th1, auto);
-        }
-        .cs .cs-t0 {
-          opacity: 0;
-        }
-        .cs .cs-t1 {
-          opacity: 1;
-          transform: none;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -4080,142 +4153,80 @@
 
       <div class="sbreak" aria-hidden="true"></div>
 
-      <!-- ============ 3. SERVICES: THE SEVEN SERVICES, STACKED ON SCROLL (replaces the services carousel, user 2026-11-24) (inspo: clairvo.io "Every call starts prepared"; our components)
-           Elementor: Container (tall) with a sticky inner Container. H2; left: Repeater (service, line); right: Loop over
-           Services (icon, name, photo, line, link). Each scroll step brings the next card up from below the screen to rest
-           one header under the last; the list grows with it. -->
-      <section class="fl" id="services" aria-labelledby="fl-title">
+      <!-- ============ 3. SERVICES: THE SEVEN SERVICES AS A CAROUSEL (user 2026-12-03, replaces the stack: seven rows took too
+           long to scroll) (inspo: theimplantengine.com service cards; our cards, notch, icons and arrows)
+           Elementor: Container > Heading (the .sh pattern) + Loop Carousel over Services (icon, name, line, link). Each white
+           card has a top-right notch cut out (the team cards' path) holding its "View details" button; the arrows, drag and
+           keys are the "Real clinics" carousel's. -->
+      <section class="svk-sec" id="services" aria-labelledby="svk-title">
         <span id="treatments" class="sr-anchor"></span>
-        <!-- the heading scrolls by; the list and the cards pin after it (user) -->
-        <div class="wrap">
-          <div class="fl-in fl-hd">
-            <h2 class="t-h2" id="fl-title">
-              <span class="ln-m"><span>Full-service dental</span></span>
-              <span class="sh-l2"><span class="sh-rule" aria-hidden="true"></span><span class="ln-m"><span class="hl">marketing</span></span></span>
-            </h2>
-          </div>
+        <div class="cases-head sh">
+          <h2 class="t-h2" id="svk-title">
+            <span class="ln-m"><span>Full-service dental</span></span>
+            <span class="sh-l2"><span class="sh-rule" aria-hidden="true"></span><span class="ln-m"><span class="hl">marketing</span></span></span>
+          </h2>
         </div>
-        <div class="fl-track" id="flTrack">
-          <div class="fl-pin">
-            <div class="wrap">
-              <div class="fl-in">
-                <div class="fl-deck" id="flDeck">
-                  <article class="fl-s" style="z-index: 1">
-                    <div class="fl-l">
-                      <span class="fl-n">01</span>
-                      <div>
-                        <h3 class="fl-t"><a href="dental-marketing.html">Dental Marketing</a></h3>
-                        <div class="fl-x">
-                          <p class="fl-p">We create and run your Google and Meta ads for implant, Invisalign and new patients.</p>
-                          <a class="cta fl-b" href="dental-marketing.html"><span class="cta-t">View Dental Marketing</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
-                        </div>
-                      </div>
-                    </div>
-                    <a class="fl-c" href="dental-marketing.html" aria-label="Dental Marketing" tabindex="-1">
-                      <span class="fl-m"><img src="assets/img/siteimages/dental-marketing.webp" alt="" width="1280" height="720" style="object-position: 52% 40%" loading="lazy" decoding="async" /></span>
-                      <span class="fl-ic" aria-hidden="true"><i class="ph-fill ph-megaphone"></i></span>
-                    </a>
-                  </article>
-                  <article class="fl-s" style="z-index: 2">
-                    <div class="fl-l">
-                      <span class="fl-n">02</span>
-                      <div>
-                        <h3 class="fl-t"><a href="dental-video-marketing.html">Dental Video Marketing</a></h3>
-                        <div class="fl-x">
-                          <p class="fl-p">We film your clinic, your team and your patients, and turn it into ads people trust.</p>
-                          <a class="cta fl-b" href="dental-video-marketing.html"><span class="cta-t">View Dental Video Marketing</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
-                        </div>
-                      </div>
-                    </div>
-                    <a class="fl-c" href="dental-video-marketing.html" aria-label="Dental Video Marketing" tabindex="-1">
-                      <span class="fl-m"><img src="assets/img/siteimages/dental-video-marketing.webp" alt="" width="3840" height="2560" style="object-position: 50% 55%" loading="lazy" decoding="async" /></span>
-                      <span class="fl-ic" aria-hidden="true"><i class="ph-fill ph-video-camera"></i></span>
-                    </a>
-                  </article>
-                  <article class="fl-s" style="z-index: 3">
-                    <div class="fl-l">
-                      <span class="fl-n">03</span>
-                      <div>
-                        <h3 class="fl-t"><a href="dental-seo.html">Dental SEO &amp; AI SEO</a></h3>
-                        <div class="fl-x">
-                          <p class="fl-p">We get you found on Google Search, Maps and AI search like ChatGPT, Claude and Gemini.</p>
-                          <a class="cta fl-b" href="dental-seo.html"><span class="cta-t">View Dental SEO &amp; AI SEO</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
-                        </div>
-                      </div>
-                    </div>
-                    <a class="fl-c" href="dental-seo.html" aria-label="Dental SEO &amp; AI SEO" tabindex="-1">
-                      <span class="fl-m"><img src="assets/img/siteimages/dental-seo.webp" alt="" width="1280" height="720" style="object-position: 60% 40%" loading="lazy" decoding="async" /></span>
-                      <span class="fl-ic" aria-hidden="true"><i class="ph-fill ph-magnifying-glass"></i></span>
-                    </a>
-                  </article>
-                  <article class="fl-s" style="z-index: 4">
-                    <div class="fl-l">
-                      <span class="fl-n">04</span>
-                      <div>
-                        <h3 class="fl-t"><a href="dental-website-design.html">Dental Website Design</a></h3>
-                        <div class="fl-x">
-                          <p class="fl-p">We design and build a fast website that turns visitors into booked patients.</p>
-                          <a class="cta fl-b" href="dental-website-design.html"><span class="cta-t">View Dental Website Design</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
-                        </div>
-                      </div>
-                    </div>
-                    <a class="fl-c" href="dental-website-design.html" aria-label="Dental Website Design" tabindex="-1">
-                      <span class="fl-m"><img src="assets/img/svc/dental-website-design-card.webp" alt="" width="1920" height="1280" loading="lazy" decoding="async" /></span>
-                      <span class="fl-ic" aria-hidden="true"><i class="ph-fill ph-browser"></i></span>
-                    </a>
-                  </article>
-                  <article class="fl-s" style="z-index: 5">
-                    <div class="fl-l">
-                      <span class="fl-n">05</span>
-                      <div>
-                        <h3 class="fl-t"><a href="dental-call-centre.html">Dental Call Centre</a></h3>
-                        <div class="fl-x">
-                          <p class="fl-p">We call every new lead, qualify them and book them straight into your schedule.</p>
-                          <a class="cta fl-b" href="dental-call-centre.html"><span class="cta-t">View Dental Call Centre</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
-                        </div>
-                      </div>
-                    </div>
-                    <a class="fl-c" href="dental-call-centre.html" aria-label="Dental Call Centre" tabindex="-1">
-                      <span class="fl-m"><img src="assets/img/svc/dental-call-centre-card.webp" alt="" width="1920" height="1282" loading="lazy" decoding="async" /></span>
-                      <span class="fl-ic" aria-hidden="true"><i class="ph-fill ph-phone-call"></i></span>
-                    </a>
-                  </article>
-                  <article class="fl-s" style="z-index: 6">
-                    <div class="fl-l">
-                      <span class="fl-n">06</span>
-                      <div>
-                        <h3 class="fl-t"><a href="treatment-coordinator-training.html">Treatment Coordinator Training</a></h3>
-                        <div class="fl-x">
-                          <p class="fl-p">We coach your team to present treatment with confidence, so more patients say yes.</p>
-                          <a class="cta fl-b" href="treatment-coordinator-training.html"><span class="cta-t">View Treatment Coordinator Training</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
-                        </div>
-                      </div>
-                    </div>
-                    <a class="fl-c" href="treatment-coordinator-training.html" aria-label="Treatment Coordinator Training" tabindex="-1">
-                      <span class="fl-m"><img src="assets/img/siteimages/treatment-coordinator-training.webp" alt="" width="1280" height="720" style="object-position: 50% 30%" loading="lazy" decoding="async" /></span>
-                      <span class="fl-ic" aria-hidden="true"><i class="ph-fill ph-chalkboard-teacher"></i></span>
-                    </a>
-                  </article>
-                  <article class="fl-s" style="z-index: 7">
-                    <div class="fl-l">
-                      <span class="fl-n">07</span>
-                      <div>
-                        <h3 class="fl-t"><a href="dental-reporting-dashboard.html">Dental Reporting Dashboard</a></h3>
-                        <div class="fl-x">
-                          <p class="fl-p">See every lead, call and booking live in your Dental Connect dashboard.</p>
-                          <a class="cta fl-b" href="dental-reporting-dashboard.html"><span class="cta-t">View Dental Reporting Dashboard</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
-                        </div>
-                      </div>
-                    </div>
-                    <a class="fl-c" href="dental-reporting-dashboard.html" aria-label="Dental Reporting Dashboard" tabindex="-1">
-                      <span class="fl-m"><img src="assets/img/siteimages/dentalconnect-reporting-dashboard.webp" alt="" width="1536" height="1024" style="object-position: 50% 45%" loading="lazy" decoding="async" /></span>
-                      <span class="fl-ic" aria-hidden="true"><i class="ph-fill ph-chart-line-up"></i></span>
-                    </a>
-                  </article>
-                </div>
-              </div>
+        <div class="row svk-row" id="vRow" tabindex="0" aria-label="Our services. Scroll sideways or use the arrows.">
+          <article class="svk">
+            <div class="svk-in">
+              <span class="svk-ic" aria-hidden="true"><i class="ph-fill ph-megaphone"></i></span>
+              <h3 class="svk-t"><a href="dental-marketing.html">Dental Marketing</a></h3>
+              <p class="svk-p">We create and run your Google and Meta ads for implant, Invisalign and new patients.</p>
             </div>
-          </div>
+            <a class="cta svk-go" href="dental-marketing.html" aria-label="View details: Dental Marketing"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
+          </article>
+          <article class="svk">
+            <div class="svk-in">
+              <span class="svk-ic" aria-hidden="true"><i class="ph-fill ph-video-camera"></i></span>
+              <h3 class="svk-t"><a href="dental-video-marketing.html">Dental Video Marketing</a></h3>
+              <p class="svk-p">We film your clinic, your team and your patients, and turn it into ads people trust.</p>
+            </div>
+            <a class="cta svk-go" href="dental-video-marketing.html" aria-label="View details: Dental Video Marketing"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
+          </article>
+          <article class="svk">
+            <div class="svk-in">
+              <span class="svk-ic" aria-hidden="true"><i class="ph-fill ph-magnifying-glass"></i></span>
+              <h3 class="svk-t"><a href="dental-seo.html">Dental SEO &amp; AI SEO</a></h3>
+              <p class="svk-p">We get you found on Google Search, Maps and AI search like ChatGPT, Claude and Gemini.</p>
+            </div>
+            <a class="cta svk-go" href="dental-seo.html" aria-label="View details: Dental SEO &amp; AI SEO"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
+          </article>
+          <article class="svk">
+            <div class="svk-in">
+              <span class="svk-ic" aria-hidden="true"><i class="ph-fill ph-browser"></i></span>
+              <h3 class="svk-t"><a href="dental-website-design.html">Dental Website Design</a></h3>
+              <p class="svk-p">We design and build a fast website that turns visitors into booked patients.</p>
+            </div>
+            <a class="cta svk-go" href="dental-website-design.html" aria-label="View details: Dental Website Design"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
+          </article>
+          <article class="svk">
+            <div class="svk-in">
+              <span class="svk-ic" aria-hidden="true"><i class="ph-fill ph-phone-call"></i></span>
+              <h3 class="svk-t"><a href="dental-call-centre.html">Dental Call Centre</a></h3>
+              <p class="svk-p">We call every new lead, qualify them and book them straight into your schedule.</p>
+            </div>
+            <a class="cta svk-go" href="dental-call-centre.html" aria-label="View details: Dental Call Centre"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
+          </article>
+          <article class="svk">
+            <div class="svk-in">
+              <span class="svk-ic" aria-hidden="true"><i class="ph-fill ph-chalkboard-teacher"></i></span>
+              <h3 class="svk-t"><a href="treatment-coordinator-training.html">Treatment Coordinator Training</a></h3>
+              <p class="svk-p">We coach your team to present treatment with confidence, so more patients say yes.</p>
+            </div>
+            <a class="cta svk-go" href="treatment-coordinator-training.html" aria-label="View details: Treatment Coordinator Training"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
+          </article>
+          <article class="svk">
+            <div class="svk-in">
+              <span class="svk-ic" aria-hidden="true"><i class="ph-fill ph-chart-line-up"></i></span>
+              <h3 class="svk-t"><a href="dental-reporting-dashboard.html">Dental Reporting Dashboard</a></h3>
+              <p class="svk-p">See every lead, call and booking live in your Dental Connect dashboard.</p>
+            </div>
+            <a class="cta svk-go" href="dental-reporting-dashboard.html" aria-label="View details: Dental Reporting Dashboard"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
+          </article>
+        </div>
+        <div class="arw">
+          <button type="button" id="vPrev" aria-label="Previous service" disabled><i class="ph ph-arrow-left" aria-hidden="true"></i></button>
+          <button type="button" id="vNext" aria-label="Next service"><i class="ph ph-arrow-right" aria-hidden="true"></i></button>
         </div>
       </section>
 
@@ -4232,31 +4243,31 @@
         <!-- Elementor: Loop Carousel over the "Case Study" CPT (ACF: render, revenue, ad_spend, roas). Hover: the results slide into a notch in the photo's top-right corner. -->
         <div class="row" id="cRow" tabindex="0" aria-label="Clinic results. Scroll sideways or use the arrows.">
           <article class="cs" data-href="case-west-grande-prairie-dental.html" role="link" tabindex="0" aria-label="West Grande Prairie Dental: $97,000 in revenue from a $5,000 ad spend. View the case study"><div class="cs-in">
-            <p class="cs-tab" aria-hidden="true"><span class="cs-tw"><span class="cs-t0"><em>19.4×</em></span><span class="cs-t1"><em>$97k</em> from a<br /><span class="hl">$5k ad spend.</span></span></span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/wgp-photo.jpg" alt="West Grande Prairie Dental storefront" loading="lazy" /></div></div>
+            <p class="cs-tab" aria-hidden="true"><em>$97k</em> from a<br /><span class="hl">$5k ad spend.</span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/wgp-photo.jpg" alt="West Grande Prairie Dental storefront" loading="lazy" /></div></div>
             <h3>West Grande Prairie Dental</h3>
             <p class="cs-meta">return on ad spend: <b>19.4×</b></p>
             
           </div></article>
           <article class="cs" data-href="case-riverbend-denture-implant.html" role="link" tabindex="0" aria-label="Riverbend Denture &amp; Implant: $255,000 in revenue from a $19,000 ad spend. View the case study"><div class="cs-in">
-            <p class="cs-tab" aria-hidden="true"><span class="cs-tw"><span class="cs-t0"><em>13.4×</em></span><span class="cs-t1"><em>$255k</em> from a<br /><span class="hl">$19k ad spend.</span></span></span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/riverbend-photo.webp" alt="Riverbend Denture &amp; Implant Clinic reception" loading="lazy" /></div></div>
+            <p class="cs-tab" aria-hidden="true"><em>$255k</em> from a<br /><span class="hl">$19k ad spend.</span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/riverbend-photo.webp" alt="Riverbend Denture &amp; Implant Clinic reception" loading="lazy" /></div></div>
             <h3>Riverbend Denture &amp; Implant</h3>
             <p class="cs-meta">return on ad spend: <b>13.4×</b></p>
             
           </div></article>
           <article class="cs" data-href="case-smile-now.html" role="link" tabindex="0" aria-label="Smile Now: $161,000 in revenue from a $13,000 ad spend. View the case study"><div class="cs-in">
-            <p class="cs-tab" aria-hidden="true"><span class="cs-tw"><span class="cs-t0"><em>12.4×</em></span><span class="cs-t1"><em>$161k</em> from a<br /><span class="hl">$13k ad spend.</span></span></span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/smilenow-photo.webp" alt="Calgary skyline and the Peace Bridge" loading="lazy" /></div></div>
+            <p class="cs-tab" aria-hidden="true"><em>$161k</em> from a<br /><span class="hl">$13k ad spend.</span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/smilenow-storefront.webp" alt="The Smile Now Implant &amp; Aesthetics Centre at sunset" width="569" height="1020" style="object-position: 50% 64%" loading="lazy" /></div></div>
             <h3>Smile Now</h3>
             <p class="cs-meta">return on ad spend: <b>12.4×</b></p>
             
           </div></article>
           <article class="cs" data-href="case-wye-dental.html" role="link" tabindex="0" aria-label="Wye Dental: $92,000 in revenue from a $6,000 ad spend. View the case study"><div class="cs-in">
-            <p class="cs-tab" aria-hidden="true"><span class="cs-tw"><span class="cs-t0"><em>15.3×</em></span><span class="cs-t1"><em>$92k</em> from a<br /><span class="hl">$6k ad spend.</span></span></span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/wye-photo.webp" alt="The Wye Dental team" loading="lazy" /></div></div>
+            <p class="cs-tab" aria-hidden="true"><em>$92k</em> from a<br /><span class="hl">$6k ad spend.</span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/wye-storefront.webp" alt="The Wye Dental storefront" width="900" height="599" style="object-position: 45% 30%" loading="lazy" /></div></div>
             <h3>Wye Dental</h3>
             <p class="cs-meta">return on ad spend: <b>15.3×</b></p>
             
           </div></article>
           <article class="cs" data-href="case-modern-smiles.html" role="link" tabindex="0" aria-label="Modern Smiles: $72,000 in revenue from a $6,000 ad spend. View the case study"><div class="cs-in">
-            <p class="cs-tab" aria-hidden="true"><span class="cs-tw"><span class="cs-t0"><em>12×</em></span><span class="cs-t1"><em>$72k</em> from a<br /><span class="hl">$6k ad spend.</span></span></span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/modern-smiles-photo.webp" alt="A denture being made at Modern Smiles" loading="lazy" /></div></div>
+            <p class="cs-tab" aria-hidden="true"><em>$72k</em> from a<br /><span class="hl">$6k ad spend.</span></p><div class="cs-img"><div class="cs-cover"><img class="phx" src="assets/img/clients/modern-smiles-photo.webp" alt="A denture being made at Modern Smiles" loading="lazy" /></div></div>
             <h3>Modern Smiles</h3>
             <p class="cs-meta">return on ad spend: <b>12×</b></p>
             
@@ -4732,16 +4743,6 @@
               const tops = new Set([...rg.getClientRects()].map((r) => Math.round(r.top)));
               const lh = parseFloat(getComputedStyle(h).lineHeight) || 30;
               c.style.setProperty("--nm", (Math.max(1, tops.size) * lh * 0.72).toFixed(1) + "px");
-              // the notch's two sizes: the return (rest) and the revenue line (hover)
-              const w = $(".cs-tw", c);
-              if (w) {
-                const a = $(".cs-t0", c),
-                  b = $(".cs-t1", c);
-                w.style.setProperty("--tw0", a.offsetWidth + "px");
-                w.style.setProperty("--th0", a.offsetHeight + "px");
-                w.style.setProperty("--tw1", b.offsetWidth + "px");
-                w.style.setProperty("--th1", b.offsetHeight + "px");
-              }
             });
           fit();
           addEventListener("resize", fit);
@@ -4863,6 +4864,95 @@
               ox(k * 28);
               orot(k * 1.5);
             });
+          }
+        }
+
+        /* ---------- services carousel: arrows, drag, keys, and each card's notch for its button ---------- */
+        {
+          const row = $("#vRow"),
+            prev = $("#vPrev"),
+            next = $("#vNext");
+          if (row) {
+            const stepW = () => $(".svk", row).offsetWidth + 22;
+            const sync = () => {
+              prev.disabled = row.scrollLeft < 4;
+              next.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 4;
+            };
+            row.addEventListener("scroll", sync, { passive: true });
+            addEventListener("resize", sync);
+            sync();
+            prev.addEventListener("click", () => row.scrollBy({ left: -stepW(), behavior: "smooth" }));
+            next.addEventListener("click", () => row.scrollBy({ left: stepW(), behavior: "smooth" }));
+            row.addEventListener("keydown", (e) => {
+              if (e.key === "ArrowRight") (e.preventDefault(), next.click());
+              if (e.key === "ArrowLeft") (e.preventDefault(), prev.click());
+            });
+            let down = null,
+              moved = false;
+            row.addEventListener("pointerdown", (e) => {
+              if (e.pointerType !== "mouse") return;
+              down = { x: e.clientX, s: row.scrollLeft };
+              moved = false;
+            });
+            addEventListener("pointermove", (e) => {
+              if (!down) return;
+              const dx = e.clientX - down.x;
+              if (!moved && Math.abs(dx) > 5) {
+                moved = true;
+                row.classList.add("drag");
+              }
+              if (moved) row.scrollLeft = down.s - dx;
+            });
+            addEventListener("pointerup", () => {
+              if (!down) return;
+              down = null;
+              if (moved) {
+                row.classList.remove("drag");
+                const w = stepW();
+                row.scrollTo({ left: Math.round(row.scrollLeft / w) * w, behavior: "smooth" });
+              }
+            });
+            row.addEventListener("click", (e) => moved && e.preventDefault(), true);
+            // after a while on its own the row moves on one card, and from the last card back to the first (user). It
+            // waits while the pointer or keyboard focus is on it, while it is off screen, and never runs with reduced
+            // motion.
+            if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+              let hold = false,
+                seen = false;
+              const sec = row.closest("section");
+              row.addEventListener("pointerenter", () => (hold = true));
+              row.addEventListener("pointerleave", () => (hold = false));
+              sec.addEventListener("focusin", () => (hold = true));
+              sec.addEventListener("focusout", () => (hold = false));
+              new IntersectionObserver((es) => (seen = es[0].isIntersecting), { threshold: 0.4 }).observe(row);
+              setInterval(() => {
+                if (hold || !seen || down || document.hidden) return;
+                if (next.disabled) row.scrollTo({ left: 0, behavior: "smooth" });
+                else next.click();
+              }, 4500);
+            }
+            // the notch: the card's top-right corner cut around its button, an 8px gap; the inner corner hugs the
+            // pill (its radius + the gap), the outer ones curve into the card's edges
+            const cut = (card) => {
+              const box = $(".svk-in", card),
+                go = $(".svk-go", card),
+                W = box.offsetWidth,
+                H = box.offsetHeight,
+                R = parseFloat(getComputedStyle(box).borderTopLeftRadius) || 28,
+                g = 8,
+                tw = go.offsetWidth + g,
+                th = go.offsetHeight + g,
+                rc = go.offsetHeight / 2 + g,
+                rf = Math.min(go.offsetHeight / 2, 16);
+              box.style.setProperty("--cut", `path("M${R},0 H${W - tw - rf} A${rf},${rf} 0 0 1 ${W - tw},${rf} V${th - rc} A${rc},${rc} 0 0 0 ${W - tw + rc},${th} H${W - rf} A${rf},${rf} 0 0 1 ${W},${th + rf} V${H - R} A${R},${R} 0 0 1 ${W - R},${H} H${R} A${R},${R} 0 0 1 0,${H - R} V${R} A${R},${R} 0 0 1 ${R},0 Z")`);
+            };
+            const cards = $$(".svk", row);
+            cards.forEach(cut);
+            if (window.ResizeObserver) {
+              const ro = new ResizeObserver((es) => es.forEach((e) => cut(e.target.closest(".svk"))));
+              cards.forEach((c) => ro.observe($(".svk-in", c)));
+            }
+            document.fonts && document.fonts.ready.then(() => cards.forEach(cut));
           }
         }
 
@@ -5589,7 +5679,7 @@
            p runs 0 → n-1 through the tall track. Slide k (line, words and photo together) rests k gaps down; over
            p = k-1 → k it rises (eased) from where it waits, 40px under the front slide, into that place. Only the next
            slide waits in view; it fades in there once the one ahead of it starts up. */
-        {
+        if ($("#flTrack")) {
           const track = $("#flTrack"),
             pin = $(".fl-pin", track),
             deck = $("#flDeck"),
@@ -5621,7 +5711,9 @@
             const H = pin.offsetHeight,
               shift = 0,
               over = Math.max(0, top + 6 * cardStep + rowH - H);
-            if (sec.style.paddingBottom !== Math.round(over + 40) + "px") sec.style.paddingBottom = Math.round(over + 40) + "px";
+            // after the last card: the same space as below every other section (--sec-y; user: consistent)
+            const secY = parseFloat(getComputedStyle(sec).getPropertyValue("--sec-y")) || 112;
+            if (sec.style.paddingBottom !== Math.round(over + secY) + "px") sec.style.paddingBottom = Math.round(over + secY) + "px";
             // where the screen ends, in the deck's own px: a row starts just below it (user: from below the screen)
             const start = H - top + shift + 12,
               peek = H * 0.84 - top + shift; // the second row waits with its top at 84% of the screen (user)
@@ -5780,6 +5872,7 @@
         }
 
         // case studies: cards slide in from the right, renders settle
+        gsap.from(".svk", { x: 120, opacity: 0, duration: 1.3, ease: "expo.out", stagger: 0.08, scrollTrigger: st("#vRow", "top 85%") });
         gsap.from(".cs", { x: 120, opacity: 0, duration: 1.3, ease: "expo.out", stagger: 0.08, scrollTrigger: st("#cRow", "top 85%") });
         gsap.from(".cs-cover > .phx", { scale: 1.35, duration: 1.8, ease: "expo.out", stagger: 0.08, scrollTrigger: st("#cRow", "top 85%") });
         gsap.from(".arw, .note", { opacity: 0, y: 16, duration: 0.9, ease: "power3.out", scrollTrigger: st(".arw", "top 96%") });

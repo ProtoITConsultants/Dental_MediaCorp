@@ -40,9 +40,9 @@ CASES = [
     ("riverbend-denture-implant", "Riverbend Denture & Implant", "13.4×", "$255,000 in revenue from a $19,000 ad spend",
      "clients/riverbend-photo.webp", "Riverbend Denture & Implant Clinic reception", 1500, 1000, ["Dental Marketing", "13.4× return"]),
     ("smile-now", "Smile Now", "12.4×", "$161,000 in revenue from a $13,000 ad spend",
-     "clients/smilenow-photo.webp", "Calgary skyline and the Peace Bridge", 1600, 900, ["Dental Marketing", "12.4× return"]),
+     "clients/smilenow-storefront.webp", "The Smile Now Implant &amp; Aesthetics Centre at sunset", 569, 1020, ["Dental Marketing", "12.4× return"]),
     ("wye-dental", "Wye Dental", "15.3×", "$92,000 in revenue from a $6,000 ad spend",
-     "clients/wye-photo.webp", "The Wye Dental team", 2048, 1066, ["Dental Marketing", "15.3× return"]),
+     "clients/wye-storefront.webp", "The Wye Dental storefront", 900, 599, ["Dental Marketing", "15.3× return"]),
     ("modern-smiles", "Modern Smiles", "12×", "$72,000 in revenue from a $6,000 ad spend",
      "clients/modern-smiles-photo.webp", "A denture being made at Modern Smiles", 1024, 554, ["Dental Marketing", "12× return"]),
 ]

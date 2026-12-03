@@ -233,7 +233,7 @@ PAGE_CSS = """
         display: flex;
         flex-direction: column;
         height: 100%;
-        padding: 6px 6px 26px;
+        padding: var(--inset) var(--inset) 26px; /* the photo sits the shared card inset in (--inset) */
         border-radius: var(--r-card);
         background: #fff;
         box-shadow: 0 1px 0 rgba(13, 19, 18, 0.03);

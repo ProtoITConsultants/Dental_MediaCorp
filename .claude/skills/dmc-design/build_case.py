@@ -52,7 +52,7 @@ STORY = {
 }
 
 # where each hero photo is anchored in the tall banner (so the clinic's sign clears the notch)
-POS = {"west-grande-prairie-dental": "50% 0%", "wye-dental": "50% 22%"}
+POS = {"west-grande-prairie-dental": "50% 0%", "wye-dental": "50% 28%", "smile-now": "50% 62%"}  # the storefront photos: their signs (user, 2026-12-03)
 
 # "What we book": four photos per case, picked for what each clinic does (the clinic's own photo where its size allows,
 # then treatment photos). (file, w, h, alt, caption, object-position). Slots: 1 tall 9:16, 2 5:6, 3 big 9:10, 4 square.

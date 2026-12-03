@@ -151,14 +151,16 @@
         /* radius system: cards & panels / things nested inside a card / buttons & chips */
         /* corners: cards, and anything nested 6px inside a card (concentric: inner = outer - gap) */
         --r-card: 38px; /* one round corner for every card on the site (user: consistent; no squircles) */
-        --r-inner: calc(var(--r-card) - 6px);
+        --inset: 5px; /* a photo inside a card sits this far in from the card's edge, on every card (user 2026-12-03) */
+        --r-inner: calc(var(--r-card) - var(--inset));
         --r-pill: 999px;
         /* type scale: use these everywhere, never a one-off size */
         --fs-h1: clamp(44px, calc(5.1 * var(--uvw)), 78px); /* hero headline */
         --fs-h2: clamp(34px, calc(3.8 * var(--uvw)), 58px); /* section headings: every one of them */
         --fs-list: clamp(30px, calc(3.6 * var(--uvw)), 52px); /* list titles: the DMC Method steps (the services list uses --fs-h3: seven rows in a column) */
         /* spacing system: every section, card and round button takes its size from here (phones: see the 899px block) */
-        --sec-y: 112px; /* space above and below every section */
+        --sec-y: 53.5px; /* half the space between two sections (each pads top and bottom): 107px between any two, the
+                            original gap under the team cards less 5px (user 2026-12-03) */
         --sec-head: 64px; /* section heading to its content */
         --pad-card: 24px; /* inside cards */
         --pad-panel: 36px; /* inside big panels (booking) */
@@ -962,7 +964,7 @@
         /* the headline runs to four lines, so it is a step smaller than the section headings */
         --fs-h1: clamp(38px, calc(4.2 * var(--uvw)), 68px);
         /* headline, labels and the reviews carousel: as tall as its content, the cards peek at the fold */
-        padding-bottom: clamp(56px, calc(8 * var(--uvh)), 96px);
+        padding-bottom: var(--sec-y); /* the same space below every section (user: consistent) */
         overflow-x: clip;
         overflow-y: visible;
         background:
@@ -1540,7 +1542,7 @@
         position: relative;
         display: flex;
         flex-direction: column;
-        padding: 6px 6px 30px; /* ends under the text, like the blog card (the photo no longer gives way to a results list) */
+        padding: var(--inset) var(--inset) 30px; /* ends under the text, like the blog card (the photo no longer gives way to a results list) */
         border-radius: var(--r-card);
         overflow: hidden; /* clips the results notch to the card's corner */
         background: #fff;
@@ -1607,13 +1609,13 @@
         background: radial-gradient(circle at 0 100%, transparent calc(var(--r) - 0.5px), #fff calc(var(--r) + 0.5px));
       }
       .cs-tab::before {
-        top: 6px; /* the photo's top edge (the card's 6px padding) */
+        top: var(--inset); /* the photo's top edge (the card's inset) */
         right: calc(100% - 1px);
         width: calc(var(--r) + 1px);
       }
       .cs-tab::after {
         top: calc(100% - 1px);
-        right: 6px; /* the photo's right edge */
+        right: var(--inset); /* the photo's right edge */
         height: calc(var(--r) + 1px);
       }
       /* the name starts large (user); on hover it shrinks as one block (scale from its top-left corner) and the return
@@ -1640,7 +1642,7 @@
         left: 18px;
         right: 18px;
         /* just under the shrunk name: --nm is the name's height at 0.72, measured per card (one line or two) */
-        top: calc(6px + 269px + 20px + var(--nm, 30px) + 8px);
+        top: calc(var(--inset) + 269px + 20px + var(--nm, 30px) + 8px);
         margin: 0;
         font-size: var(--fs-small);
         color: var(--body);
@@ -2257,7 +2259,7 @@
         display: flex;
         align-items: flex-start; /* from the top: the tall stack must not push the heading up (it slides up only when the rows need it) */
         height: calc(100 * var(--uvh));
-        padding-top: 76px; /* the heading sits just under the header (user) */
+        padding-top: 76px; /* the list sits just under the header; the heading has already scrolled by (user) */
       }
       .fl-pin > .wrap {
         width: 100%;
@@ -2265,6 +2267,11 @@
       .fl-in {
         max-width: var(--max);
         margin-inline: auto;
+      }
+      /* the heading is outside the pin: it scrolls away, then the list and cards stick (user) */
+      .fl-hd {
+        padding-top: var(--sec-y); /* the same space above every section (user: consistent) */
+        padding-bottom: clamp(28px, calc(4 * var(--uvh)), 48px);
       }
       .fl-in > .t-h2 {
         text-align: center; /* the site's section heading: centred, the rule before the italic line (user) */
@@ -2279,7 +2286,6 @@
         --sh: clamp(260px, calc(46 * var(--uvh)), 440px); /* a card's height: the last ones may run past the screen (user) */
         position: relative;
         height: calc(6 * var(--gap) + var(--sh)); /* the script sets the real height (the title list can be taller) */
-        margin-top: clamp(28px, calc(4 * var(--uvh)), 48px);
       }
       .fl-s {
         position: absolute;
@@ -2503,7 +2509,7 @@
       .foot {
         position: relative;
         color: var(--ink);
-        padding-top: 119px;
+        padding-top: var(--sec-y); /* the same space as every section (user: consistent) */
       }
       .f-g {
         display: grid;
@@ -2771,7 +2777,7 @@
       }
       @media (max-width: 899px) {
         :root {
-          --sec-y: 72px;
+          --sec-y: 33.5px; /* phones: 67px between sections (the old 72px less 5px) */
           --sec-head: 40px;
           --pad-card: 20px;
           --pad-panel: 24px;
