@@ -1626,6 +1626,163 @@
       .cs:focus-within .cs-in {
         box-shadow: 0 24px 50px -26px rgba(13, 19, 18, 0.32);
       }
+      /* ---------- 3. services carousel (user 2026-12-03): white cards in the clinics row ----------
+         The card is the site's white card (--r-card, soft shadow on hover), the mint icon chip (pink when the card is
+         hovered, as the FAQ's active icon), the name (--fs-h4) and its line at the foot. Its top-right corner is cut out
+         around the "View details" button (a compact .cta): the cut hugs the pill (its radius + the gap) and curves into
+         the card's edges, drawn by the script for each card's size. */
+      .svk-sec {
+        padding: var(--sec-y) 0;
+      }
+      /* exactly four cards in view on desktop (user): the row is as wide as the page content and each card a quarter
+         of it less the gaps; the rest wait off to the side for the arrows or the slow autoplay */
+      .svk-row {
+        max-width: calc(var(--max) + 2 * var(--side));
+        margin-inline: auto;
+        /* nothing past the four: the side gutters are clipped (the next card starts
+           22px out; 20px kept for the hover shadow). The foot is left open for the hover shadow. */
+        clip-path: inset(0 calc(var(--side) - 20px) -60px);
+      }
+      @media (max-width: 899px) {
+        .svk-row {
+          clip-path: none; /* phones: one card and a peek of the next, as the clinics row */
+        }
+      }
+      .svk {
+        position: relative;
+        flex: 0 0 calc((100% - 3 * 22px) / 4);
+        scroll-snap-align: start;
+      }
+      @media (max-width: 1199px) {
+        .svk {
+          flex-basis: calc((100% - 22px) / 2);
+        }
+      }
+      .svk-in {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 360px;
+        padding: var(--pad-panel);
+        border-radius: var(--r-card);
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: var(--ink);
+        clip-path: var(--cut, none); /* the top-right notch for the arrow (script) */
+      }
+      /* the service's photo behind the card (user), with an ink overlay so the white text always reads: darkest at
+         the foot where the words are, a light tint over the rest */
+      .svk-bg {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+      }
+      .svk-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .svk-bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(0deg, rgba(13, 19, 18, 0.92) 0%, rgba(13, 19, 18, 0.8) 40%, rgba(13, 19, 18, 0.4) 70%, rgba(13, 19, 18, 0.15) 100%);
+      }
+      /* the service's icon, top-left in the card (user) */
+      .svk-ic {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--mint);
+        color: var(--teal);
+        font-size: 30px;
+        transition:
+          background-color 0.4s var(--ease),
+          color 0.4s var(--ease);
+      }
+      .svk-t {
+        margin: auto 0 0; /* the name and its line sit at the card's foot */
+        padding-top: 28px;
+        font-size: var(--fs-h4);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+      .svk-t {
+        color: #fff;
+        transition: color 0.4s var(--ease);
+      }
+      .svk-t a {
+        color: inherit;
+      }
+      .svk-p {
+        margin-top: 12px;
+        font-size: var(--fs-body);
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.82);
+        transition: color 0.4s var(--ease);
+      }
+      /* the notch's arrow: the site's pink arrow circle; a click opens the service (user). The two arrows swap on the
+         button's own hover, as on every .cta */
+      .svk-arr {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--acc);
+        color: var(--acc-on);
+        font-size: 22px;
+        overflow: hidden;
+      }
+      .svk-arr i {
+        transition: transform 0.45s var(--ease);
+      }
+      .svk-arr i + i {
+        position: absolute;
+        transform: translate(-56px, 56px);
+      }
+      .svk-arr:hover i:first-child {
+        transform: translate(56px, -56px);
+      }
+      .svk-arr:hover i + i {
+        transform: none;
+      }
+      /* the button under the line: the site's light .cta, compact */
+      .svk-go.cta {
+        align-self: flex-start;
+        margin-top: 22px; /* under the line, in the card (user) */
+        gap: 12px;
+        height: 46px;
+        padding: 0 5px 0 18px;
+        font-size: var(--fs-small);
+      }
+      .svk-go .cta-i {
+        width: 36px;
+        height: 36px;
+      }
+      #vPrev:hover:not(:disabled) i {
+        transform: translateX(-4px);
+      }
+      #vNext:hover:not(:disabled) i {
+        transform: translateX(4px);
+      }
+      @media (max-width: 899px) {
+        .svk {
+          flex-basis: min(82vw, 320px);
+        }
+        .svk-in {
+          min-height: 320px;
+        }
+      }
       .arw {
         display: flex;
         justify-content: center;
@@ -4295,7 +4452,7 @@
             <article class="bc">
               <a class="bc-in" href="case-wye-dental.html" aria-label="Wye Dental: $92,000 in revenue from a $6,000 ad spend. View the case study">
                 <div class="bc-fig">
-                  <div class="bc-media"><img src="assets/img/clients/wye-storefront.webp" alt="The Wye Dental storefront" width="900" height="599" loading="lazy" decoding="async" /></div>
+                  <div class="bc-media"><img src="assets/img/clients/wye-storefront.webp" alt="The Wye Dental storefront" width="900" height="599" style="object-position: 50% 0%" loading="lazy" decoding="async" /></div>
                   <span class="bc-nt" aria-hidden="true"><span class="bc-by"><span class="cc-sp"><b>$6k</b> ad spend</span></span></span>
                 </div>
                 <div class="cc">

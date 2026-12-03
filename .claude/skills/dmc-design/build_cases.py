@@ -689,7 +689,7 @@ if __name__ == '__main__':
         return f'''            <article class="bc">
               <a class="bc-in" href="case-{slug}.html" aria-label="{html.escape(clinic)}: {html.escape(title)}. View the case study">
                 <div class="bc-fig">
-                  <div class="bc-media"><img src="assets/img/{img}" alt="{html.escape(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async" /></div>
+                  <div class="bc-media"><img src="assets/img/{img}" alt="{html.escape(alt)}" width="{w}" height="{h}"{' style="object-position: 50% 0%"' if slug == 'wye-dental' else ''} loading="lazy" decoding="async" /></div>
                   <span class="bc-nt" aria-hidden="true"><span class="bc-by"><span class="cc-sp"><b>{k(spend.replace(' ad spend', ''))}</b> ad spend</span></span></span>
                 </div>
                 <div class="cc">

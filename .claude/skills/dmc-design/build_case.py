@@ -52,7 +52,11 @@ STORY = {
 }
 
 # where each hero photo is anchored in the tall banner (so the clinic's sign clears the notch)
-POS = {"west-grande-prairie-dental": "50% 0%", "wye-dental": "50% 28%", "smile-now": "50% 62%"}  # the storefront photos: their signs (user, 2026-12-03)
+POS = {"west-grande-prairie-dental": "50% 0%", "wye-dental": "50% 0%", "smile-now": "50% 50%"}
+# Smile Now's hero: the storefront zoomed out (user: "not too much zoom"), its sign whole, across 62% of a 2400x700
+# banner, its sides fading into soft bands of its own edge colours (clients/smilenow-banner.webp)
+HERO_IMG = {"smile-now": ("clients/smilenow-banner.webp", 2400, 700, "The Smile Now Implant &amp; Aesthetics Centre at sunset")}
+POS_M = {"smile-now": "50% 50%"}  # phones: the sign  # the storefront photos: their signs (user, 2026-12-03)
 
 # "What we book": four photos per case, picked for what each clinic does (the clinic's own photo where its size allows,
 # then treatment photos). (file, w, h, alt, caption, object-position). Slots: 1 tall 9:16, 2 5:6, 3 big 9:10, 4 square.
@@ -484,6 +488,8 @@ HERE = lambda h: h.replace('href="index.html#contact"', 'href="#contact"')
 def render(k):
     c = bc.CASES[k]
     slug, clinic, ret, title, img, alt, w, h, tags = c
+    # the hero's own photo where the card's is too small for the wide banner (the 569px storefront blurs at 2.3x)
+    img, w, h, alt = HERO_IMG.get(slug, (img, w, h, alt))
     s = STORY[slug]
     rev, spend = title.split(' in revenue from a ')
     spend = spend.replace(' ad spend', '')
@@ -544,7 +550,7 @@ def render(k):
                 </h1>
               </div>
               <div class="svb csb" id="svb">
-                <div class="svb-img"><img src="assets/img/{img}" alt="{e(alt)}" width="{w}" height="{h}" style="--pos: {POS.get(slug, '50% 50%')}; --pos-m: 50% 50%" fetchpriority="high" decoding="async" /></div>
+                <div class="svb-img"><img src="assets/img/{img}" alt="{e(alt)}" width="{w}" height="{h}" style="--pos: {POS.get(slug, '50% 50%')}; --pos-m: {POS_M.get(slug, '50% 50%')}" fetchpriority="high" decoding="async" /></div>
                 <div class="h-stat svb-stat">
                   <div class="h-num"><b><em>{rev}</em></b><small>In accepted treatment</small></div>
                   <div class="h-num"><b><em>{ret}</em></b><small>Return on ad spend</small></div>
