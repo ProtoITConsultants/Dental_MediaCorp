@@ -433,4 +433,12 @@ Between sections: `<div class="sbreak" aria-hidden="true"></div>`, a blurred glo
 - 2026-12-04: services carousel head (user):
   - **Heading and arrows:** `.svk-head` puts the heading on the left (the `.sh` lines, left-aligned) and the `.arw` arrows `#vPrev/#vNext` on the right of its line. It is the cards' width (`--max + 2 × --side`, padded `--side`), bottom-aligned, and wraps on phones (the arrows drop under the heading).
   - **Under the cards:** where the arrows were, `.svk-cta` holds a centred "Book a Strategy Call" `.cta.mag` to `#contact`.
-  - **"View details" arrow circle:** now green (`--teal`, white arrow; `--teal-2` on hover), not pink. The notch arrow `.svk-arr` stays pink.
+  - **"View details" arrow circle:** now green (`--teal`, white arrow; `--teal-2` on hover), not pink. The notch arrow `.svk-arr` was pink here; see the next entries.
+- 2026-12-04: services section background (user): `.svk-sec` sits on `#def3ec`, the Leads puzzle piece's light mint (`.pz-1 .pz-shape`, not the shaded `.pz-area` under the curve). The one exception to "no coloured section bands", by request. The pink `.sh-rule` before "marketing" is removed from this heading only; the gap it left is closed too (`.svk-head .sh-l2 { justify-content: flex-start }`), so "marketing" starts flush with "Full-service dental".
+- 2026-12-04: services notch and background (user, "consistent everywhere"):
+  - **Notch tile:** `.svk-arr` is now the team cards' tile (`.rb-i`): 60px, `--teal-3`, radius 60 × 0.24, ink arrow (28px; the two-arrow swap moves 60px). The cut is the team notch mirrored to the top-right: a 10px gap and every corner `min(R, 22)`. Any new card notch uses this tile and cut.
+  - **Background:** `.svk-sec` is a vertical gradient: `--bg` → `#def3ec` (20%) → `#cfeee4` (55%) → `#def3ec` (82%) → `--bg`, so it fades in and out with no hard edge.
+  - **"marketing":** stays flush left under "Full-service dental", with no rule.
+- 2026-12-04: services background, bottom fade removed (user: it looked wrong against the next section). Now `linear-gradient(180deg, --bg 0%, #def3ec 20%, #cfeee4 100%)`: it fades in at the top only and ends in a clean edge at the foot.
+- 2026-12-04: navbar order (user): Services, **DMC Method**, Case Studies, Reviews, FAQ, in the desktop nav and the mobile menu. Every page was rebuilt, since they take their header from index.html. The page sections did **not** move: the user wanted only the nav link moved.
+- 2026-12-05: services notch tile back to pink (user): `.svk-arr` is `--acc` with an `--acc-on` arrow. It keeps the team tile's rounded-square shape, size and notch cut.

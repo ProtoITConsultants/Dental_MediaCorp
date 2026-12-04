@@ -1780,6 +1780,9 @@
          the card's edges, drawn by the script for each card's size. */
       .svk-sec {
         padding: var(--sec-y) 0;
+        /* the Leads puzzle piece's light mint (user 2026-12-04), as a soft gradient (user): the page grey fades into the
+           mint at the top only, then deepens a touch to the foot; no fade at the bottom (user) */
+        background: linear-gradient(180deg, var(--bg) 0%, #def3ec 20%, #cfeee4 100%);
       }
       /* the heading on the left and the arrows on the right of its line (user), both on the cards' edges */
       .svk-head {
@@ -1794,6 +1797,10 @@
       }
       .svk-head .t-h2 {
         text-align: left;
+      }
+      /* no rule before "marketing" (user), so the word starts flush with the line above */
+      .svk-head .sh-l2 {
+        justify-content: flex-start;
       }
       .svk-head .arw {
         margin-top: 0;
@@ -1896,8 +1903,8 @@
         color: rgba(255, 255, 255, 0.82);
         transition: color 0.4s var(--ease);
       }
-      /* the notch's arrow: the site's pink arrow circle; a click opens the service (user). The two arrows swap on the
-         button's own hover, as on every .cta */
+      /* the notch's arrow: the team cards' tile (.rb-i: 60px teal-3 rounded square, ink icon), so every notch on the
+         page looks the same (user); a click opens the service. The two arrows swap on the tile's own hover */
       .svk-arr {
         position: absolute;
         top: 0;
@@ -1905,12 +1912,12 @@
         z-index: 1;
         display: grid;
         place-items: center;
-        width: 56px;
-        height: 56px;
-        border-radius: 50%;
-        background: var(--acc);
+        width: 60px;
+        height: 60px;
+        border-radius: calc(60px * 0.24);
+        background: var(--acc); /* pink, as it was (user 2026-12-05); the team tile's shape */
         color: var(--acc-on);
-        font-size: 22px;
+        font-size: 28px;
         overflow: hidden;
       }
       .svk-arr i {
@@ -1918,10 +1925,10 @@
       }
       .svk-arr i + i {
         position: absolute;
-        transform: translate(-56px, 56px);
+        transform: translate(-60px, 60px);
       }
       .svk-arr:hover i:first-child {
-        transform: translate(56px, -56px);
+        transform: translate(60px, -60px);
       }
       .svk-arr:hover i + i {
         transform: none;
@@ -4004,9 +4011,9 @@
               <a href="dental-reporting-dashboard.html">Dental Reporting Dashboard</a>
             </div>
           </div>
+          <a href="#dmc">DMC Method</a>
           <a href="case-studies.html">Case Studies</a>
           <a href="reviews.html">Reviews</a>
-          <a href="#dmc">DMC Method</a>
           <a href="#faq">FAQ</a>
         </div>
         <div class="nav-r">
@@ -4049,9 +4056,9 @@
         </ul>
         <div class="mnav-rule"></div>
         <ul class="mnav-list mnav-2">
+          <li><a href="#dmc">DMC Method</a></li>
           <li><a href="case-studies.html">Case Studies</a></li>
           <li><a href="reviews.html">Reviews</a></li>
-          <li><a href="#dmc">DMC Method</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li><a href="blog.html">Blog</a></li>
         </ul>
@@ -4208,7 +4215,7 @@
         <div class="svk-head">
           <h2 class="t-h2" id="svk-title">
             <span class="ln-m"><span>Full-service dental</span></span>
-            <span class="sh-l2"><span class="sh-rule" aria-hidden="true"></span><span class="ln-m"><span class="hl">marketing</span></span></span>
+            <span class="sh-l2"><span class="ln-m"><span class="hl">marketing</span></span></span>
           </h2>
           <div class="arw">
             <button type="button" id="vPrev" aria-label="Previous service" disabled><i class="ph ph-arrow-left" aria-hidden="true"></i></button>
@@ -4973,19 +4980,18 @@
               }
             });
             row.addEventListener("click", (e) => moved && e.preventDefault(), true);
-            // the notch: the card's top-right corner cut around its arrow (an 8px gap); the inner corner is concentric
-            // with the round button, the outer ones curve into the card's edges
+            // the notch: the card's top-right corner cut around its arrow tile, the team cards' notch mirrored (a 10px
+            // gap, every corner of the cut min(R, 22))
             const cut = (card) => {
               const box = $(".svk-in", card),
                 ic = $(".svk-arr", card),
                 W = box.offsetWidth,
                 H = box.offsetHeight,
                 R = parseFloat(getComputedStyle(box).borderTopLeftRadius) || 28,
-                g = 8,
-                tw = ic.offsetWidth + g,
-                th = ic.offsetHeight + g,
-                rc = ic.offsetHeight / 2 + g,
-                rf = Math.min(ic.offsetHeight / 2, 16);
+                tw = ic.offsetWidth + 10,
+                th = ic.offsetHeight + 10,
+                rc = Math.min(R, 22),
+                rf = rc;
               box.style.setProperty("--cut", `path("M${R},0 H${W - tw - rf} A${rf},${rf} 0 0 1 ${W - tw},${rf} V${th - rc} A${rc},${rc} 0 0 0 ${W - tw + rc},${th} H${W - rf} A${rf},${rf} 0 0 1 ${W},${th + rf} V${H - R} A${R},${R} 0 0 1 ${W - R},${H} H${R} A${R},${R} 0 0 1 0,${H - R} V${R} A${R},${R} 0 0 1 ${R},0 Z")`);
             };
             const cards = $$(".svk", row);
