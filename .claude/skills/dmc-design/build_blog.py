@@ -219,11 +219,19 @@ PAGE_CSS = """
         outline-offset: 3px;
       }
       /* the grid */
+      /* four smaller cards a row (user 2026-12-07; was three), each a quarter of the row. A short last row starts on the
+         left (user: centred looked wrong) */
       .bgrid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        --cols: 4;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
         gap: 22px;
         margin-top: 28px;
+      }
+      .bgrid > .bc {
+        flex: 0 0 calc((100% - (var(--cols) - 1) * 22px) / var(--cols));
+        min-width: 0;
       }
       .bc[hidden] {
         display: none;
@@ -394,7 +402,7 @@ PAGE_CSS = """
           max-width: 640px;
         }
         .bgrid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+          --cols: 2;
         }
       }
       @media (max-width: 899px) {
@@ -415,7 +423,7 @@ PAGE_CSS = """
           flex: none;
         }
         .bgrid {
-          grid-template-columns: 1fr;
+          --cols: 1;
         }
       }
 """

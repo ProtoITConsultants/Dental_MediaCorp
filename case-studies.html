@@ -1541,7 +1541,7 @@
         padding: 10px 20px 14px 22px; /* the card's 6px + the old inset; clear of the rounded corner (user) */
         border-bottom-left-radius: var(--r);
         background: #fff;
-        font-size: var(--fs-h4);
+        font-size: 29px; /* about 20% over the card-title 24px: the notch's figures read at a glance (user 2026-12-07) */
         font-weight: 600;
         letter-spacing: -0.035em;
         line-height: 1.12;
@@ -1632,10 +1632,39 @@
          around the "View details" button (a compact .cta): the cut hugs the pill (its radius + the gap) and curves into
          the card's edges, drawn by the script for each card's size. */
       .svk-sec {
+        /* the row's width: the cards 10% smaller than a full-width row of four (user 2026-12-07), at any screen width.
+           Four cards fill (width - 2 x side - 3 gaps); 90% of that, plus the gaps and gutters back */
+        --svk-w: calc(0.9 * min(100%, var(--max) + 2 * var(--side)) + 0.1 * (66px + 2 * var(--side)));
         padding: var(--sec-y) 0;
-        /* the Leads puzzle piece's light mint (user 2026-12-04), as a soft gradient (user): the page grey fades into the
-           mint at the top only, then deepens a touch to the foot; no fade at the bottom (user) */
-        background: linear-gradient(180deg, var(--bg) 0%, #def3ec 20%, #cfeee4 100%);
+        /* the mint runs to the screen's edges on a wide screen too (as the .sbreak glows): the section reaches out by
+           --bleed each side and pads the content back in, so the content stays in the page box */
+        margin-inline: calc(-1 * var(--bleed));
+        padding-inline: var(--bleed);
+        position: relative;
+        --svk-fade: clamp(110px, calc(12 * var(--uvw)), 200px);
+      }
+      /* the mint (the Leads puzzle piece's #def3ec) is solid over the whole section, and melts into the page grey just
+         OUTSIDE it, above and below, with an eased fade, so there is no edge where the section starts or ends (user
+         2026-12-07). The fades sit under the neighbours' bottom and top space, behind everything. */
+      .svk-sec::before {
+        content: "";
+        position: absolute;
+        inset: calc(-1 * var(--svk-fade)) 0;
+        z-index: -1;
+        pointer-events: none;
+        background: linear-gradient(
+          180deg,
+          rgba(222, 243, 236, 0) 0,
+          rgba(222, 243, 236, 0.18) calc(var(--svk-fade) * 0.3),
+          rgba(222, 243, 236, 0.55) calc(var(--svk-fade) * 0.6),
+          rgba(222, 243, 236, 0.88) calc(var(--svk-fade) * 0.85),
+          #def3ec var(--svk-fade),
+          #def3ec calc(100% - var(--svk-fade)),
+          rgba(222, 243, 236, 0.88) calc(100% - var(--svk-fade) * 0.85),
+          rgba(222, 243, 236, 0.55) calc(100% - var(--svk-fade) * 0.6),
+          rgba(222, 243, 236, 0.18) calc(100% - var(--svk-fade) * 0.3),
+          rgba(222, 243, 236, 0) 100%
+        );
       }
       /* the heading on the left and the arrows on the right of its line (user), both on the cards' edges */
       .svk-head {
@@ -1644,7 +1673,7 @@
         align-items: flex-end;
         justify-content: space-between;
         gap: 24px;
-        max-width: calc(var(--max) + 2 * var(--side));
+        max-width: var(--svk-w);
         margin-inline: auto;
         padding-inline: var(--side);
       }
@@ -1667,13 +1696,16 @@
       /* exactly four cards in view on desktop (user): the row is as wide as the page content and each card a quarter
          of it less the gaps; the rest wait off to the side for the arrows or the slow autoplay */
       .svk-row {
-        max-width: calc(var(--max) + 2 * var(--side));
+        max-width: var(--svk-w);
         margin-inline: auto;
         /* nothing past the four: the side gutters are clipped (the next card starts
            22px out; 20px kept for the hover shadow). The foot is left open for the hover shadow. */
         clip-path: inset(0 calc(var(--side) - 20px) -60px);
       }
       @media (max-width: 899px) {
+        .svk-sec {
+          --svk-w: 100%; /* phones keep the full-width card and peek */
+        }
         .svk-row {
           clip-path: none; /* phones: one card and a peek of the next, as the clinics row */
         }
@@ -1692,17 +1724,18 @@
         display: flex;
         flex-direction: column;
         height: 100%;
-        min-height: 360px;
-        padding: var(--pad-panel);
+        min-height: 306px; /* the team cards' height (306 at 1920), so the rows read as one family; 10% smaller (user) */
+        padding: var(--pad-card); /* the team cards' padding: the smaller card keeps its text clear of the button */
         border-radius: var(--r-card);
         position: relative;
         isolation: isolate;
         overflow: hidden;
         background: var(--ink);
-        clip-path: var(--cut, none); /* the top-right notch for the arrow (script) */
+        clip-path: var(--cut, none); /* the bottom-left notch for the icon tile (script), as the team cards */
       }
       /* the service's photo behind the card (user), with an ink overlay so the white text always reads: darkest at
-         the foot where the words are, a light tint over the rest */
+         the top where the words are, lighter through the middle, a little deeper again at the foot for the button. About
+         half and half (user): the photo shows, and a soft ink halo on the words keeps them readable */
       .svk-bg {
         position: absolute;
         inset: 0;
@@ -1718,29 +1751,43 @@
         position: absolute;
         inset: 0;
         background:
-          linear-gradient(0deg, rgba(13, 19, 18, 0.92) 0%, rgba(13, 19, 18, 0.8) 40%, rgba(13, 19, 18, 0.4) 70%, rgba(13, 19, 18, 0.15) 100%);
+          linear-gradient(180deg, rgba(13, 19, 18, 0.7) 0%, rgba(13, 19, 18, 0.5) 45%, rgba(13, 19, 18, 0.28) 75%, rgba(13, 19, 18, 0.42) 100%);
       }
-      /* the service's icon, top-left in the card (user) */
-      .svk-ic {
+      /* the service's icon: the team cards' tile (.rb-i: 60px --teal-3 rounded square, ink icon) in the card's
+         bottom-left notch (user) */
+      .svk-tile {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        z-index: 1;
         display: grid;
         place-items: center;
-        width: 64px;
-        height: 64px;
-        border-radius: 50%;
-        background: var(--mint);
-        color: var(--teal);
-        font-size: 30px;
-        transition:
-          background-color 0.4s var(--ease),
-          color 0.4s var(--ease);
+        width: 60px;
+        height: 60px;
+        border-radius: calc(60px * 0.24);
+        background: var(--teal-3);
+        color: var(--ink);
+        font-size: 32px;
       }
+      @media (max-width: 1199px) {
+        .svk-tile {
+          width: 44px;
+          height: 44px;
+          border-radius: calc(44px * 0.24);
+          font-size: 24px;
+        }
+      }
+      /* the name at the top, large (user), its line under it, the button at the foot on the right */
       .svk-t {
-        margin: auto 0 0; /* the name and its line sit at the card's foot */
-        padding-top: 28px;
-        font-size: var(--fs-h4);
+        margin: 0;
+        font-size: var(--fs-h3);
         font-weight: 600;
-        letter-spacing: -0.02em;
-        line-height: 1.2;
+        letter-spacing: -0.035em;
+        line-height: 1.12;
+      }
+      .svk-t,
+      .svk-p {
+        text-shadow: 0 1px 18px rgba(13, 19, 18, 0.55), 0 1px 3px rgba(13, 19, 18, 0.35);
       }
       .svk-t {
         color: #fff;
@@ -1750,46 +1797,20 @@
         color: inherit;
       }
       .svk-p {
-        margin-top: 12px;
-        font-size: var(--fs-body);
+        margin-top: 14px;
+        font-size: var(--fs-lead);
         line-height: 1.5;
-        color: rgba(255, 255, 255, 0.82);
+        color: rgba(255, 255, 255, 0.9);
         transition: color 0.4s var(--ease);
       }
-      /* the notch's arrow: the team cards' tile (.rb-i: 60px teal-3 rounded square, ink icon), so every notch on the
-         page looks the same (user); a click opens the service. The two arrows swap on the tile's own hover */
-      .svk-arr {
-        position: absolute;
-        top: 0;
-        right: 0;
-        z-index: 1;
-        display: grid;
-        place-items: center;
-        width: 60px;
-        height: 60px;
-        border-radius: calc(60px * 0.24);
-        background: var(--teal-3);
-        color: var(--ink);
-        font-size: 28px;
-        overflow: hidden;
-      }
-      .svk-arr i {
-        transition: transform 0.45s var(--ease);
-      }
-      .svk-arr i + i {
-        position: absolute;
-        transform: translate(-60px, 60px);
-      }
-      .svk-arr:hover i:first-child {
-        transform: translate(60px, -60px);
-      }
-      .svk-arr:hover i + i {
-        transform: none;
-      }
-      /* the button under the line: the site's light .cta, compact */
+      /* the button: the site's light .cta, compact, in the card's bottom-right corner (user). Its gap from both edges
+         is the card's radius less the pill's (46px / 2), so the pill is concentric with the corner and never cut by it
+         (the squircle radius is 38px, so the gap grows with it); the icon tile sits in the opposite corner */
       .svk-go.cta {
-        align-self: flex-start;
-        margin-top: 22px; /* under the line, in the card (user) */
+        --go-gap: max(var(--inset), calc(var(--r-card) - 23px));
+        align-self: flex-end;
+        margin: auto calc(var(--go-gap) - var(--pad-card)) calc(var(--go-gap) - var(--pad-card)) 0;
+        padding-top: 0;
         gap: 12px;
         height: 46px;
         padding: 0 5px 0 18px;
@@ -1815,7 +1836,7 @@
           flex-basis: min(82vw, 320px);
         }
         .svk-in {
-          min-height: 320px;
+          min-height: 300px;
         }
       }
       .arw {
@@ -2184,7 +2205,7 @@
       /* ---------- 5. why DMC: scattered stat boxes (reference "results" layout) ---------- */
       .rs {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 340px)); /* the "Real clinics" card width (user), square cards */
+        grid-template-columns: repeat(4, minmax(0, 306px)); /* square cards, 10% under the "Real clinics" 340 (user 2026-12-07) */
         justify-content: center;
         gap: 16px;
         max-width: var(--max);
@@ -2575,6 +2596,34 @@
         gap: 12px;
         max-width: var(--max);
         margin: var(--sec-head) auto 0;
+      }
+      /* the top five only, until "See more questions" (user 2026-12-07); only when the script runs */
+      .js-fq .fq-list:not(.all) > .fq:nth-child(n + 6) {
+        display: none;
+      }
+      .fq-cta {
+        display: none;
+        justify-content: center;
+        margin-top: 32px;
+      }
+      .js-fq .fq-cta {
+        display: flex;
+      }
+      /* the arrows point down and swap vertically; once open the circle turns so they point up */
+      .fq-more .cta-i {
+        transition: transform 0.45s var(--ease);
+      }
+      .fq-more .cta-i i + i {
+        transform: translateY(-48px);
+      }
+      .fq-more:hover .cta-i i:first-child {
+        transform: translateY(48px);
+      }
+      .fq-more:hover .cta-i i + i {
+        transform: none;
+      }
+      .fq-more[aria-expanded="true"] .cta-i {
+        transform: rotate(180deg);
       }
       .fq {
         border-radius: var(--r-card);
@@ -3241,7 +3290,13 @@
         overflow: hidden;
         min-height: 640px;
         text-align: left;
-        box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6);
+        /* no dark shadow (user 2026-12-07): a soft pink light behind the card instead, like a light behind a monitor. It
+           spills out evenly round the edges, a little stronger below, and melts into the page; nothing else in the
+           section is tinted */
+        box-shadow:
+          0 0 34px 2px rgba(255, 159, 196, 0.32),
+          0 18px 90px 14px rgba(255, 159, 196, 0.36),
+          0 30px 170px 40px rgba(255, 159, 196, 0.2);
       }
       .bk-info {
         padding: 40px 32px;
@@ -3933,11 +3988,19 @@
         outline-offset: 3px;
       }
       /* the grid */
+      /* four smaller cards a row (user 2026-12-07; was three), each a quarter of the row. A short last row starts on the
+         left (user: centred looked wrong) */
       .bgrid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        --cols: 4;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
         gap: 22px;
         margin-top: 28px;
+      }
+      .bgrid > .bc {
+        flex: 0 0 calc((100% - (var(--cols) - 1) * 22px) / var(--cols));
+        min-width: 0;
       }
       .bc[hidden] {
         display: none;
@@ -4108,7 +4171,7 @@
           max-width: 640px;
         }
         .bgrid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+          --cols: 2;
         }
       }
       @media (max-width: 899px) {
@@ -4129,7 +4192,7 @@
           flex: none;
         }
         .bgrid {
-          grid-template-columns: 1fr;
+          --cols: 1;
         }
       }
 
