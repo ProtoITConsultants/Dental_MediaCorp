@@ -1107,7 +1107,7 @@
       .h-top {
         position: relative;
         display: flex;
-        flex-wrap: wrap; /* the subline is its own full-width row under the headline and button */
+        flex-wrap: wrap;
         justify-content: space-between;
         gap: 0 40px;
         padding-top: clamp(118px, calc(16.4 * var(--uvh)), 150px);
@@ -1117,11 +1117,11 @@
         width: 340px;
         padding-top: 16px;
       }
-      /* the subline sits under the headline across the full width of the hero (client, 2026-12-08) */
+      /* the subline sits right under the headline, inside .h-main (user 2026-12-08) */
       .h-sub {
         position: relative;
         z-index: 2; /* in front of the tooth it crosses */
-        flex: 0 0 100%;
+        max-width: 470px; /* under the headline, on the left, clear of the 3D mark; the button stays on the right (user) */
         margin-top: 28px;
         font-size: var(--fs-lead);
         line-height: 1.45;
@@ -1827,7 +1827,7 @@
       .pain-list li {
         position: relative;
         padding-left: 22px;
-        font-size: var(--fs-body);
+        font-size: var(--fs-lead); /* the question's size above (user) */
         line-height: 1.5;
         color: var(--body);
       }
@@ -1841,8 +1841,11 @@
         border-radius: 50%;
         background: var(--acc-mid);
       }
+      /* the title at the testimonial names' size (.q-who b: --fs-h5, 600) (user) */
       .pain-list b {
+        font-size: var(--fs-h5);
         font-weight: 600;
+        letter-spacing: -0.02em;
         color: var(--ink);
       }
       /* ---------- 3. services carousel (user 2026-12-03): white cards in the clinics row ----------
@@ -3197,7 +3200,7 @@
           gap: 18px;
         }
         .h-sub {
-          margin-top: 0;
+          margin-top: 16px;
         }
         /* phones: headline, subline, then the button */
         .h-side {
@@ -4198,11 +4201,11 @@
               <span class="ln-m"><span>without adding to your</span></span>
               <span class="ln-m"><span>front desk’s workload.</span></span>
             </h1>
+            <p class="h-sub">We attract new patients through targeted advertising and original videos filmed at your practice. Our in-house call centre then handles the follow-up, patient screening and appointment booking, so your front desk doesn’t have to.</p>
           </div>
           <div class="h-side">
             <a class="cta mag" href="#contact"><span class="cta-t">Book a Strategy Call</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
           </div>
-          <p class="h-sub">We attract new patients through targeted advertising and original videos filmed at your practice. Our in-house call centre then handles the follow-up, patient screening and appointment booking, so your front desk doesn’t have to.</p>
         </div>
         <!-- partner / compliance labels left, ROAS right, in one row above the reviews -->
         <div class="wrap h-row">
