@@ -3288,7 +3288,11 @@
         overflow: hidden;
         min-height: 640px;
         text-align: left;
-        box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6);
+        /* no dark shadow: the home page's soft pink light behind the card, like a light behind a monitor (user) */
+        box-shadow:
+          0 0 34px 2px rgba(255, 159, 196, 0.32),
+          0 18px 90px 14px rgba(255, 159, 196, 0.36),
+          0 30px 170px 40px rgba(255, 159, 196, 0.2);
       }
       .bk-info {
         padding: 40px 32px;

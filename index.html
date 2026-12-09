@@ -1879,7 +1879,7 @@
       }
       .svk-media {
         position: relative;
-        aspect-ratio: 16 / 9;
+        aspect-ratio: 4 / 3; /* taller than 16:9 (user) */
       }
       .svk-ph {
         position: absolute;
@@ -1908,59 +1908,74 @@
         color: var(--ink);
         font-size: 24px;
       }
-      .svk-t,
-      .svk-q,
-      .svk-p {
-        margin-inline: calc(var(--pad-card) - var(--inset));
-      }
+      /* the service's name in a notch in the photo's top-right corner (user 2026-12-09): the "Real clinics" results tab
+         (.cs-tab) in the card's own white, two concave corners so the photo curves around it, the name in ink */
       .svk-t {
-        margin-top: 18px;
-        font-size: var(--fs-h5);
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 2;
+        --r: 22px;
+        max-width: 78%;
+        padding: 10px 20px 14px 22px;
+        border-bottom-left-radius: var(--r);
+        background: #fff;
+        font-size: var(--fs-h4);
         font-weight: 600;
-        letter-spacing: -0.02em;
-        line-height: 1.25;
+        letter-spacing: -0.035em;
+        line-height: 1.12;
         color: var(--ink);
       }
       .svk-t a {
         color: inherit;
       }
+      .svk-t::before,
+      .svk-t::after {
+        content: "";
+        position: absolute;
+        width: var(--r);
+        height: var(--r);
+        background: radial-gradient(circle at 0 100%, transparent calc(var(--r) - 0.5px), #fff calc(var(--r) + 0.5px));
+      }
+      .svk-t::before {
+        top: var(--inset); /* the photo's top edge (the card's inset) */
+        right: calc(100% - 1px);
+        width: calc(var(--r) + 1px);
+      }
+      .svk-t::after {
+        top: calc(100% - 1px);
+        right: var(--inset); /* the photo's right edge */
+        height: calc(var(--r) + 1px);
+      }
+      /* the whole card opens the service (user); no "View details" button */
+      .svk-in {
+        position: relative;
+        overflow: hidden; /* the card's own corner clips the tab, as on the clinic cards */
+        cursor: pointer;
+      }
+      .row.drag .svk-in {
+        cursor: inherit;
+      }
+      .svk-q,
+      .svk-p {
+        margin-inline: calc(var(--pad-card) - var(--inset));
+      }
+      /* the question: the hero reviews' name (.q-who b) */
       .svk-q {
-        margin-top: 10px;
-        font-size: var(--fs-body);
-        font-weight: 500;
-        line-height: 1.4;
+        margin-top: 18px;
+        font-size: var(--fs-h5);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.3;
         color: var(--ink);
       }
+      /* the line: the hero reviews' quote (.q blockquote) */
       .svk-p {
-        margin-top: 8px;
-        margin-bottom: 18px;
-        font-size: var(--fs-small);
-        line-height: 1.55;
+        margin-top: 12px;
+        margin-bottom: calc(var(--pad-card) - var(--inset));
+        font-size: var(--fs-body);
+        line-height: 1.6;
         color: var(--body);
-      }
-      /* the button: the site's light .cta, compact, in the card's bottom-right corner, concentric with it. On the white
-         card its pill takes the page grey so it still reads */
-      .svk-go.cta {
-        --go-gap: max(var(--inset), calc(var(--r-card) - 23px));
-        align-self: flex-end;
-        margin: auto calc(var(--go-gap) - var(--inset)) calc(var(--go-gap) - var(--inset)) 0;
-        gap: 12px;
-        height: 46px;
-        padding: 0 5px 0 18px;
-        background: var(--bg);
-        font-size: var(--fs-small);
-      }
-      .svk-go.cta:hover {
-        background: var(--mint);
-      }
-      .svk-go .cta-i {
-        width: 36px;
-        height: 36px;
-        background: var(--teal); /* green, not pink (user) */
-        color: #fff;
-      }
-      .svk-go:hover .cta-i {
-        background: var(--teal-2);
       }
       #vPrev:hover:not(:disabled) i {
         transform: translateX(-4px);
@@ -4367,7 +4382,6 @@
               <span class="ln-m"><span>The problem with traditional</span></span>
               <span class="sh-l2"><span class="sh-rule" aria-hidden="true"></span><span class="ln-m"><span class="hl">dental marketing.</span></span></span>
             </h2>
-            <p class="pain-sub">You’re investing in dental marketing, but is it actually translating into more patients, accepted treatment and practice growth?</p>
           </div>
           <div class="rs">
             <div class="rb rb-1"><span class="rb-t" aria-hidden="true"><span class="rb-i"><i class="ph-fill ph-funnel"></i></span></span><h3><span class="rb-n">01</span>Poor-quality leads</h3><p>Too many inquiries from patients who aren’t suitable for treatment.</p></div>
@@ -4512,8 +4526,8 @@
         <span id="treatments" class="sr-anchor"></span>
         <div class="svk-head">
           <h2 class="t-h2" id="svk-title">
-            <span class="ln-m"><span>One dedicated team.</span></span>
-            <span class="sh-l2"><span class="ln-m"><span class="hl">Every aspect of dental marketing, handled in-house.</span></span></span>
+            <span class="ln-m"><span><span class="hl">One dedicated team.</span></span></span>
+            <span class="sh-l2"><span class="ln-m"><span>Every aspect of dental marketing, handled in-house.</span></span></span>
           </h2>
           <div class="arw">
             <button type="button" id="vPrev" aria-label="Previous service" disabled><i class="ph ph-arrow-left" aria-hidden="true"></i></button>
@@ -4523,86 +4537,79 @@
         <div class="row svk-row" id="vRow" tabindex="0" aria-label="Our services. Scroll sideways or use the arrows.">
           <article class="svk">
             <div class="svk-in">
+              <h3 class="svk-t"><a href="dental-marketing.html">Dental Marketing</a></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/siteimages/dental-marketing.webp" alt="" width="1280" height="720" style="object-position: 52% 40%" loading="lazy" decoding="async" /></div>
                 <span class="svk-tile" aria-hidden="true"><i class="ph-fill ph-megaphone"></i></span>
               </div>
-              <h3 class="svk-t"><a href="dental-marketing.html">Dental Marketing</a></h3>
               <p class="svk-q">Need more patients?</p>
               <p class="svk-p">We create and manage targeted Google and Meta advertising campaigns to attract patients for the treatments you want to grow.</p>
-              <a class="cta light svk-go" href="dental-marketing.html" aria-label="View details: Dental Marketing"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
           <article class="svk">
             <div class="svk-in">
+              <h3 class="svk-t"><a href="dental-video-marketing.html">Dental Video Marketing</a></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/siteimages/dental-video-marketing.webp" alt="" width="3840" height="2560" style="object-position: 50% 55%" loading="lazy" decoding="async" /></div>
                 <span class="svk-tile" aria-hidden="true"><i class="ph-fill ph-video-camera"></i></span>
               </div>
-              <h3 class="svk-t"><a href="dental-video-marketing.html">Dental Video Marketing</a></h3>
               <p class="svk-q">Want to stand out and build patient trust?</p>
               <p class="svk-p">Our professional production team comes to your practice and handles everything from script development to filming and editing, creating original content that showcases your expertise.</p>
-              <a class="cta light svk-go" href="dental-video-marketing.html" aria-label="View details: Dental Video Marketing"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
           <article class="svk">
             <div class="svk-in">
+              <h3 class="svk-t"><a href="dental-seo.html">Dental SEO &amp; AI SEO</a></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/siteimages/dental-seo.webp" alt="" width="1280" height="720" style="object-position: 60% 40%" loading="lazy" decoding="async" /></div>
                 <span class="svk-tile" aria-hidden="true"><i class="ph-fill ph-magnifying-glass"></i></span>
               </div>
-              <h3 class="svk-t"><a href="dental-seo.html">Dental SEO &amp; AI SEO</a></h3>
               <p class="svk-q">Want more patients to find you organically?</p>
               <p class="svk-p">We strengthen your online visibility across Google Search, Maps and AI-powered search platforms, helping prospective patients discover your practice.</p>
-              <a class="cta light svk-go" href="dental-seo.html" aria-label="View details: Dental SEO &amp; AI SEO"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
           <article class="svk">
             <div class="svk-in">
+              <h3 class="svk-t"><a href="dental-website-design.html">Dental Website Design</a></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/svc/dental-website-design-card.webp" alt="" width="1920" height="1280" style="object-position: 50% 50%" loading="lazy" decoding="async" /></div>
                 <span class="svk-tile" aria-hidden="true"><i class="ph-fill ph-browser"></i></span>
               </div>
-              <h3 class="svk-t"><a href="dental-website-design.html">Dental Website Design</a></h3>
               <p class="svk-q">Is your website turning visitors into patients?</p>
               <p class="svk-p">We design and build professional, patient-focused websites that establish trust, showcase your treatments and generate more appointment inquiries.</p>
-              <a class="cta light svk-go" href="dental-website-design.html" aria-label="View details: Dental Website Design"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
           <article class="svk">
             <div class="svk-in">
+              <h3 class="svk-t"><a href="dental-call-centre.html">Dental Call Centre</a></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/svc/dental-call-centre-card.webp" alt="" width="1920" height="1282" style="object-position: 68% 40%" loading="lazy" decoding="async" /></div>
                 <span class="svk-tile" aria-hidden="true"><i class="ph-fill ph-phone-call"></i></span>
               </div>
-              <h3 class="svk-t"><a href="dental-call-centre.html">Dental Call Centre</a></h3>
               <p class="svk-q">Don’t have time to chase leads?</p>
               <p class="svk-p">Our dedicated in-house call centre handles patient inquiries, qualification, ongoing follow-up and appointment booking directly into your schedule.</p>
-              <a class="cta light svk-go" href="dental-call-centre.html" aria-label="View details: Dental Call Centre"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
           <article class="svk">
             <div class="svk-in">
+              <h3 class="svk-t"><a href="treatment-coordinator-training.html">Treatment Coordinator Training</a></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/siteimages/treatment-coordinator-training.webp" alt="" width="1280" height="720" style="object-position: 50% 30%" loading="lazy" decoding="async" /></div>
                 <span class="svk-tile" aria-hidden="true"><i class="ph-fill ph-chalkboard-teacher"></i></span>
               </div>
-              <h3 class="svk-t"><a href="treatment-coordinator-training.html">Treatment Coordinator Training</a></h3>
               <p class="svk-q">Want more patients to accept treatment?</p>
               <p class="svk-p">We help your team communicate treatment value, navigate patient objections and confidently guide patients toward treatment acceptance.</p>
-              <a class="cta light svk-go" href="treatment-coordinator-training.html" aria-label="View details: Treatment Coordinator Training"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
           <article class="svk">
             <div class="svk-in">
+              <h3 class="svk-t"><a href="dental-reporting-dashboard.html">Dental Reporting Dashboard</a></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/siteimages/dentalconnect-reporting-dashboard.webp" alt="" width="1536" height="1024" style="object-position: 50% 45%" loading="lazy" decoding="async" /></div>
                 <span class="svk-tile" aria-hidden="true"><i class="ph-fill ph-chart-line-up"></i></span>
               </div>
-              <h3 class="svk-t"><a href="dental-reporting-dashboard.html">Dental Reporting Dashboard</a></h3>
               <p class="svk-q">Want to know what your marketing investment is generating?</p>
               <p class="svk-p">Our proprietary Dental Connect dashboard gives you visibility into your bookings, attended consultations and accepted treatment value, so you can make informed decisions about your practice’s growth.</p>
-              <a class="cta light svk-go" href="dental-reporting-dashboard.html" aria-label="View details: Dental Reporting Dashboard"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
         </div>
@@ -5209,6 +5216,13 @@
             };
             const cards = $$(".svk", row);
             cards.forEach(cut);
+            // the whole card is the link (user); a drag's click is already cancelled by the row
+            cards.forEach((c) =>
+              c.addEventListener("click", (e) => {
+                if (e.defaultPrevented || e.target.closest("a")) return;
+                location.href = $(".svk-t a", c).href;
+              }),
+            );
             if (window.ResizeObserver) {
               const ro = new ResizeObserver((es) => es.forEach((e) => cut(e.target.closest(".svk"))));
               cards.forEach((c) => ro.observe($(".svk-ph", c)));
