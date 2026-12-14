@@ -1867,8 +1867,8 @@
           flex-basis: calc((100% - 22px) / 2);
         }
       }
-      /* the card (user 2026-12-08): the site's white card, the photo 6px in at the top with the icon tile in its
-         bottom-left notch, then the name, the question and the line on white, the button at the foot on the right */
+      /* the card (user 2026-12-08): the site's white card, the photo 6px in at the top (no bottom notch since
+         2026-12-14), the name, pink line and icon in the photo's top-right tab, then the question and the line on white */
       .svk-in {
         display: flex;
         flex-direction: column;
@@ -1879,7 +1879,7 @@
       }
       .svk-media {
         position: relative;
-        aspect-ratio: 4 / 3; /* taller than 16:9 (user) */
+        aspect-ratio: 4 / 3; /* back to the earlier height (user 2026-12-14) */
       }
       .svk-ph {
         position: absolute;
@@ -1887,26 +1887,11 @@
         overflow: hidden;
         border-radius: var(--r-inner);
         background: var(--soft);
-        clip-path: var(--cut, none); /* the bottom-left notch for the icon tile (script), as the team cards */
       }
       .svk-ph img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-      }
-      /* the service's icon: the team cards' tile (--teal-3 rounded square, ink icon) in the photo's notch */
-      .svk-tile {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        display: grid;
-        place-items: center;
-        width: 44px;
-        height: 44px;
-        border-radius: calc(44px * 0.24);
-        background: var(--teal-3);
-        color: var(--ink);
-        font-size: 24px;
       }
       /* the service's name in a notch in the photo's top-right corner (user 2026-12-09): the "Real clinics" results tab
          (.cs-tab) in the card's own white, two concave corners so the photo curves around it, the name in ink */
@@ -1917,7 +1902,7 @@
         z-index: 2;
         --r: 22px;
         max-width: 78%;
-        padding: 10px 20px 14px 22px;
+        padding: 4px 20px 12px 22px; /* less air above the name (user 2026-12-14) */
         border-bottom-left-radius: var(--r);
         background: #fff;
         font-size: var(--fs-h4);
@@ -1928,6 +1913,36 @@
       }
       .svk-t a {
         color: inherit;
+      }
+      /* under the name (user 2026-12-14): the section heads' pink rule (.sh-rule: 4px, --acc, rounded) from the first
+         letter to the end, then the service's icon in teal */
+      .svk-ln {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .svk-ln::before {
+        content: "";
+        flex: 1;
+        height: 3px;
+        border-radius: 3px;
+        background: var(--acc);
+      }
+      /* the icon at the line's end, larger (user 2026-12-14) */
+      .svk-ln i {
+        font-size: 26px;
+        color: var(--teal);
+      }
+      /* a name on two lines: the line starts right after the last word and runs to the tab's end (user 2026-12-14);
+         the script sets --lx (where the last word ends) and --ly (that line's middle) */
+      .svk-t.ln-in .svk-ln {
+        position: absolute;
+        left: var(--lx);
+        right: 20px;
+        top: var(--ly);
+        margin: 0;
+        transform: translateY(-50%);
       }
       .svk-t::before,
       .svk-t::after {
@@ -4950,10 +4965,9 @@
         <div class="row svk-row" id="vRow" tabindex="0" aria-label="Our services. Scroll sideways or use the arrows.">
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a href="dental-marketing.html">Dental Marketing</a></h3>
+              <h3 class="svk-t"><a href="dental-marketing.html">Dental Marketing</a><span class="svk-ln" aria-hidden="true"><i class="ph-fill ph-megaphone"></i></span></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/siteimages/dental-marketing.webp" alt="" width="1280" height="720" style="object-position: 52% 40%" loading="lazy" decoding="async" /></div>
-                <span class="svk-tile" aria-hidden="true"><i class="ph-fill ph-megaphone"></i></span>
               </div>
               <p class="svk-q">Need more patients?</p>
               <p class="svk-p">We create and manage targeted Google and Meta advertising campaigns to attract patients for the treatments you want to grow.</p>
@@ -4961,10 +4975,9 @@
           </article>
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a href="dental-video-marketing.html">Dental Video Marketing</a></h3>
+              <h3 class="svk-t"><a href="dental-video-marketing.html">Dental Video Marketing</a><span class="svk-ln" aria-hidden="true"><i class="ph-fill ph-video-camera"></i></span></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/siteimages/dental-video-marketing.webp" alt="" width="3840" height="2560" style="object-position: 50% 55%" loading="lazy" decoding="async" /></div>
-                <span class="svk-tile" aria-hidden="true"><i class="ph-fill ph-video-camera"></i></span>
               </div>
               <p class="svk-q">Want to stand out and build patient trust?</p>
               <p class="svk-p">Our professional production team comes to your practice and handles everything from script development to filming and editing, creating original content that showcases your expertise.</p>
@@ -4972,10 +4985,9 @@
           </article>
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a href="dental-seo.html">Dental SEO &amp; AI SEO</a></h3>
+              <h3 class="svk-t"><a href="dental-seo.html">Dental SEO &amp; AI SEO</a><span class="svk-ln" aria-hidden="true"><i class="ph-fill ph-magnifying-glass"></i></span></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/siteimages/dental-seo.webp" alt="" width="1280" height="720" style="object-position: 60% 40%" loading="lazy" decoding="async" /></div>
-                <span class="svk-tile" aria-hidden="true"><i class="ph-fill ph-magnifying-glass"></i></span>
               </div>
               <p class="svk-q">Want more patients to find you organically?</p>
               <p class="svk-p">We strengthen your online visibility across Google Search, Maps and AI-powered search platforms, helping prospective patients discover your practice.</p>
@@ -4983,10 +4995,9 @@
           </article>
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a href="dental-website-design.html">Dental Website Design</a></h3>
+              <h3 class="svk-t"><a href="dental-website-design.html">Dental Website Design</a><span class="svk-ln" aria-hidden="true"><i class="ph-fill ph-browser"></i></span></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/svc/dental-website-design-card.webp" alt="" width="1920" height="1280" style="object-position: 50% 50%" loading="lazy" decoding="async" /></div>
-                <span class="svk-tile" aria-hidden="true"><i class="ph-fill ph-browser"></i></span>
               </div>
               <p class="svk-q">Is your website turning visitors into patients?</p>
               <p class="svk-p">We design and build professional, patient-focused websites that establish trust, showcase your treatments and generate more appointment inquiries.</p>
@@ -4994,10 +5005,9 @@
           </article>
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a href="dental-call-centre.html">Dental Call Centre</a></h3>
+              <h3 class="svk-t"><a href="dental-call-centre.html">Dental Call Centre</a><span class="svk-ln" aria-hidden="true"><i class="ph-fill ph-phone-call"></i></span></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/svc/dental-call-centre-card.webp" alt="" width="1920" height="1282" style="object-position: 68% 40%" loading="lazy" decoding="async" /></div>
-                <span class="svk-tile" aria-hidden="true"><i class="ph-fill ph-phone-call"></i></span>
               </div>
               <p class="svk-q">Don’t have time to chase leads?</p>
               <p class="svk-p">Our dedicated in-house call centre handles patient inquiries, qualification, ongoing follow-up and appointment booking directly into your schedule.</p>
@@ -5005,10 +5015,9 @@
           </article>
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a href="treatment-coordinator-training.html">Treatment Coordinator Training</a></h3>
+              <h3 class="svk-t"><a href="treatment-coordinator-training.html">Treatment Coordinator Training</a><span class="svk-ln" aria-hidden="true"><i class="ph-fill ph-chalkboard-teacher"></i></span></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/siteimages/treatment-coordinator-training.webp" alt="" width="1280" height="720" style="object-position: 50% 30%" loading="lazy" decoding="async" /></div>
-                <span class="svk-tile" aria-hidden="true"><i class="ph-fill ph-chalkboard-teacher"></i></span>
               </div>
               <p class="svk-q">Want more patients to accept treatment?</p>
               <p class="svk-p">We help your team communicate treatment value, navigate patient objections and confidently guide patients toward treatment acceptance.</p>
@@ -5705,21 +5714,29 @@
               }
             });
             row.addEventListener("click", (e) => moved && e.preventDefault(), true);
-            // the notch: the card's bottom-left corner cut around its icon tile, the team cards' cut exactly (a 10px
-            // gap, every corner of the cut min(R, 22))
-            const cut = (card) => {
-              const box = $(".svk-ph", card),
-                tile = $(".svk-tile", card),
-                W = box.offsetWidth,
-                H = box.offsetHeight,
-                R = parseFloat(getComputedStyle(box).borderTopLeftRadius) || 28,
-                r = Math.min(R, 22),
-                tw = tile.offsetWidth + 10,
-                th = tile.offsetHeight + 10;
-              box.style.setProperty("--cut", `path("M${R},0 H${W - R} A${R},${R} 0 0 1 ${W},${R} V${H - R} A${R},${R} 0 0 1 ${W - R},${H} H${tw + r} A${r},${r} 0 0 1 ${tw},${H - r} V${H - th + r} A${r},${r} 0 0 0 ${tw - r},${H - th} H${r} A${r},${r} 0 0 1 0,${H - th - r} V${R} A${R},${R} 0 0 1 ${R},0 Z")`);
-            };
             const cards = $$(".svk", row);
-            cards.forEach(cut);
+            // a two-line name: the pink line moves up beside its last word when there is room (at least 64px)
+            const fitLn = () =>
+              cards.forEach((c) => {
+                const t = $(".svk-t", c),
+                  a = $("a", t),
+                  ln = $(".svk-ln", t);
+                t.classList.remove("ln-in");
+                const rs = a.getClientRects();
+                if (rs.length < 2) return;
+                const z = t.getBoundingClientRect().width / t.offsetWidth || 1, // the laptop zoom
+                  tr = t.getBoundingClientRect(),
+                  last = rs[rs.length - 1],
+                  lx = (last.right - tr.left) / z + 12,
+                  room = t.offsetWidth - 20 - lx;
+                if (room < 64) return;
+                t.style.setProperty("--lx", lx + "px");
+                t.style.setProperty("--ly", ((last.top + last.bottom) / 2 - tr.top) / z + "px");
+                t.classList.add("ln-in");
+              });
+            fitLn();
+            addEventListener("resize", fitLn);
+            document.fonts && document.fonts.ready.then(fitLn);
             // the whole card is the link (user); a drag's click is already cancelled by the row
             cards.forEach((c) =>
               c.addEventListener("click", (e) => {
@@ -5727,10 +5744,6 @@
                 location.href = $(".svk-t a", c).href;
               }),
             );
-            if (window.ResizeObserver) {
-              const ro = new ResizeObserver((es) => es.forEach((e) => cut(e.target.closest(".svk"))));
-              cards.forEach((c) => ro.observe($(".svk-ph", c)));
-            }
             // after a while on its own the row moves on one card, and from the last card back to the first (user). It
             // waits while the pointer or keyboard focus is on it, while it is off screen, and never runs with reduced
             // motion.
