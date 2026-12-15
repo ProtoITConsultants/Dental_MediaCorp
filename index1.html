@@ -2027,6 +2027,14 @@
         margin: var(--sec-head) auto 0;
         padding-inline: var(--side);
       }
+      /* desktop: narrower cards, 26% of the content width each, the row centred under the heading, which stays on the
+         page's left edge; 32px between the cards, across and down (user 2026-12-15) */
+      @media (min-width: 1200px) {
+        .svk-grid {
+          gap: 32px;
+          max-width: calc(0.78 * (min(1920px / var(--z), 100 * var(--uvw)) - 2 * var(--side)) + 64px + 2 * var(--side));
+        }
+      }
       @media (max-width: 1199px) {
         .svk-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2071,7 +2079,7 @@
         right: 0;
         z-index: 2;
         --r: 22px;
-        max-width: 78%;
+        max-width: 90%; /* the narrower cards: names take fewer lines on laptops */
         padding: 10px 24px 14px 26px;
         border-bottom-left-radius: var(--r);
         background: #fff;
