@@ -1072,8 +1072,8 @@
           radial-gradient(30% 32% at 82% 30%, rgba(255, 191, 215, 0.4), transparent 70%);
       }
       /* the DMC mark, sculpted from stacked contour layers */
-      /* the DMC mark: the preloader's left-facing tooth (mark-hero-3d-c.webp, modelled in three.js from scratch), small on the right, in its original
-         colours, fading to the page at the bottom only (user 2026-12-14) */
+      /* the DMC mark: the preloader's left-facing tooth (mark-hero-3d-i.webp), on the right, fading to the page at the bottom only; at 1200px
+         and up it takes the loader's size and place (see the desktop block in the responsive rules) */
       .h-obj {
         position: absolute;
         top: clamp(110px, calc(14 * var(--uvh)), 150px);
@@ -1145,7 +1145,6 @@
         font-size: var(--fs-lead);
         line-height: 1.45;
         color: var(--body); /* a step darker than the old side copy: it crosses the tooth's stripes */
-        text-shadow: 0 0 14px rgba(247, 247, 247, 0.9), 0 0 3px rgba(247, 247, 247, 0.9); /* a soft page-grey halo keeps it clear of the stripes */
       }
       .h-side .cta {
         margin-top: 0;
@@ -1879,19 +1878,19 @@
         font-variant-numeric: tabular-nums;
         color: var(--teal);
       }
-      /* the title = the testimonial name (.q-who b), the text = the testimonial quote (.q blockquote) (user) */
+      /* the title = the service cards' names (.svk-t) (user 2026-12-15), the text = the intro beside the card (.pain-sub) */
       .pn-s h3 {
-        margin-top: 10px;
-        font-size: var(--fs-h5);
+        margin-top: 12px;
+        font-size: 29px;
         font-weight: 600;
-        letter-spacing: -0.02em;
-        line-height: 1.5;
+        letter-spacing: -0.035em;
+        line-height: 1.12;
         color: var(--ink);
       }
       .pn-s p {
         margin-top: 12px;
-        font-size: var(--fs-body);
-        line-height: 1.6;
+        font-size: var(--fs-lead); /* the intro beside the card (.pain-sub) (user 2026-12-15) */
+        line-height: 1.5;
         letter-spacing: 0;
         color: var(--body);
       }
@@ -1967,9 +1966,8 @@
          around the "View details" button (a compact .cta): the cut hugs the pill (its radius + the gap) and curves into
          the card's edges, drawn by the script for each card's size. */
       .svk-sec {
-        /* the row's width: the cards 10% smaller than a full-width row of four (user 2026-12-07), at any screen width.
-           Four cards fill (width - 2 x side - 3 gaps); 90% of that, plus the gaps and gutters back */
-        --svk-w: calc(0.9 * min(100%, var(--max) + 2 * var(--side)) + 0.1 * (66px + 2 * var(--side)));
+        /* the row's width: the page's content width, edge to edge with every other section (user 2026-12-15) */
+        --svk-w: calc(var(--max) + 2 * var(--side));
         padding: var(--sec-y) 0;
         /* the mint runs to the screen's edges on a wide screen too (as the .sbreak glows): the section reaches out by
            --bleed each side and pads the content back in, so the content stays in the page box */
@@ -2019,11 +2017,11 @@
         justify-content: center;
         margin-top: 40px;
       }
-      /* every service on one screen (client 2026-12-08): four cards a row, the last row from the left;
+      /* every service on one screen (client 2026-12-08): three cards a row, two full rows (user 2026-12-15);
          two on tablets, one on phones */
       .svk-grid {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 22px;
         max-width: var(--svk-w);
         margin: var(--sec-head) auto 0;
@@ -2040,7 +2038,7 @@
         }
       }
       /* the card (user 2026-12-08): the site's white card, the photo 6px in at the top (no bottom notch since
-         2026-12-14), the name, pink line and icon in the photo's top-right tab, then the question and the line on white */
+         2026-12-14), the name in the photo's top-right tab, then the question, the line and the button on white */
       .svk-in {
         display: flex;
         flex-direction: column;
@@ -2074,47 +2072,23 @@
         z-index: 2;
         --r: 22px;
         max-width: 78%;
-        padding: 4px 20px 12px 22px; /* less air above the name (user 2026-12-14) */
+        padding: 10px 24px 14px 26px;
         border-bottom-left-radius: var(--r);
         background: #fff;
-        font-size: var(--fs-h4);
+        font-size: 29px; /* the clinic cards' "$255k" tab (.cs-tab) (user 2026-12-15) */
         font-weight: 600;
         letter-spacing: -0.035em;
         line-height: 1.12;
         color: var(--ink);
       }
+      /* the pink highlighter behind the name, as behind the clinic cards' "$255k" (.cs-tab em) (user 2026-12-15) */
       .svk-t a {
+        padding: 0 3px;
+        margin-left: -3px;
         color: inherit;
-      }
-      /* under the name (user 2026-12-14): the section heads' pink rule (.sh-rule: 4px, --acc, rounded) from the first
-         letter to the end, then the service's icon in teal */
-      .svk-ln {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 8px;
-      }
-      .svk-ln::before {
-        content: "";
-        flex: 1;
-        height: 3px;
-        border-radius: 3px;
-        background: var(--acc);
-      }
-      /* the icon at the line's end, larger (user 2026-12-14) */
-      .svk-ln i {
-        font-size: 26px;
-        color: var(--teal);
-      }
-      /* a name on two lines: the line starts right after the last word and runs to the tab's end (user 2026-12-14);
-         the script sets --lx (where the last word ends) and --ly (that line's middle) */
-      .svk-t.ln-in .svk-ln {
-        position: absolute;
-        left: var(--lx);
-        right: 20px;
-        top: var(--ly);
-        margin: 0;
-        transform: translateY(-50%);
+        background: linear-gradient(180deg, transparent 52%, var(--acc) 52%, var(--acc) 94%, transparent 94%);
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
       }
       .svk-t::before,
       .svk-t::after {
@@ -2134,7 +2108,7 @@
         right: var(--inset); /* the photo's right edge */
         height: calc(var(--r) + 1px);
       }
-      /* the whole card opens the service (user); no "View details" button */
+      /* the whole card opens the service (user), and so does its "View details" button */
       .svk-in {
         position: relative;
         overflow: hidden; /* the card's own corner clips the tab, as on the clinic cards */
@@ -2160,6 +2134,22 @@
         font-size: var(--fs-body);
         line-height: 1.6;
         color: var(--body);
+      }
+      /* "View details" (user 2026-12-15): the site's black CTA, compact, on the card's foot so the row's buttons line up */
+      .svk-go.cta {
+        align-self: flex-start;
+        margin: auto calc(var(--pad-card) - var(--inset)) calc(var(--pad-card) - var(--inset));
+        height: var(--btn);
+        padding: 0 6px 0 20px;
+        gap: 14px;
+        font-size: var(--fs-small);
+      }
+      .svk-go .cta-i {
+        width: 36px;
+        height: 36px;
+      }
+      .svk-go .cta-i i {
+        font-size: 15px;
       }
       .arw {
         display: flex;
@@ -2203,12 +2193,23 @@
         color: var(--fade);
       }
 
-      /* ---------- 6. the DMC Method: the five steps in one row, centred, a timeline under them ----------
+      /* ---------- 6. the DMC Method: the five steps in one row, centred, a line from step to step ----------
          (client 2026-12-08, after a clean five-column reference: our icon tiles, our type; the pinned mark on the
          left and the scroll-filled list were removed) */
+      /* on the dashboards band's deep teal (.dc), screen edge to screen edge (user 2026-12-15) */
       .meth {
         position: relative;
-        padding: var(--sec-y) 0;
+        margin: var(--sec-y) calc(-1 * var(--bleed));
+        padding: calc(2 * var(--sec-y)) var(--bleed);
+        color: #fff;
+        background: radial-gradient(60% 120% at 100% 100%, rgba(73, 184, 166, 0.6), rgba(42, 148, 136, 0.18) 55%, transparent 75%),
+          linear-gradient(115deg, var(--ink) 0%, #12302c 45%, var(--deep) 70%, var(--teal) 130%);
+      }
+      .meth .t-h2 {
+        color: #fff;
+      }
+      .meth .hl {
+        color: var(--mint-2);
       }
       .mcard {
         --mg: clamp(20px, calc(2 * var(--uvw)), 40px);
@@ -2225,98 +2226,153 @@
       }
       /* desktop: each step centred in its column */
       .mstep {
+        --ih: 120px; /* the drawing's height */
+        position: relative;
         text-align: center;
       }
-      /* the services' icon tile (.svk-tile / .rb-i): 60px --teal-3 rounded square, ink icon */
+      /* the drawings (user 2026-12-15, after an SVGator timeline: white outline, flat colour set a little off it). Each tells a
+         small story when its turn comes (script "the DMC Method"); without motion they show how the story ends */
       .mstep-i {
-        display: grid;
-        place-items: center;
-        width: 60px;
-        height: 60px;
+        display: block;
+        width: calc(var(--ih) * 1.2);
+        height: var(--ih);
         margin-inline: auto;
-        border-radius: calc(60px * 0.24);
-        background: var(--teal-3);
-        color: var(--ink);
-        font-size: 32px;
       }
-      /* title and text = the hero review card's name (.q-who b) and quote (.q blockquote), token for token (user 2026-12-14) */
+      :is(.mstep-i, .dc-i) svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      :is(.mstep-i, .dc-i) .o {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      :is(.mstep-i, .dc-i) .a {
+        fill: var(--teal-3);
+      }
+      :is(.mstep-i, .dc-i) .d {
+        fill: var(--teal);
+      }
+      :is(.mstep-i, .dc-i) .m {
+        fill: var(--mint-2);
+      }
+      :is(.mstep-i, .dc-i) .p {
+        fill: var(--acc);
+      }
+      :is(.mstep-i, .dc-i) .k {
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      :is(.mstep-i, .dc-i) text {
+        fill: var(--ink);
+        font: 700 17px/1 var(--f);
+        text-anchor: middle;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .mstep-i .dts {
+          opacity: 0;
+        }
+        .mstep-i .dr {
+          transform-box: view-box;
+          transform-origin: 38px 51px;
+          transform: skewY(7deg) scaleX(0.24);
+        }
+      }
+      /* the line under the drawings: a dot per step, the mint runs from dot to dot. --p is how far it has come (0 to 1),
+         set by the script; full without motion */
+      .mdot {
+        position: relative;
+        z-index: 1;
+        display: block;
+        width: 12px;
+        height: 12px;
+        margin: 22px auto 0;
+        border-radius: 50%;
+        background: #4d6a65;
+      }
+      .mdot::after {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: 50%;
+        background: var(--mint-2);
+        transform: scale(var(--on, 1));
+      }
+      .mln {
+        --p: 1;
+        position: absolute;
+        top: calc(var(--ih) + 22px + 4.5px);
+        left: 50%;
+        width: calc(100% + var(--mg));
+        height: 3px;
+        background: #4d6a65;
+      }
+      .mln i {
+        position: absolute;
+        inset: 0;
+        background: var(--mint-2);
+        transform: scaleX(var(--p));
+        transform-origin: 0 0;
+      }
+      /* title = the service cards' names (.svk-t), size for size (user 2026-12-15); text = the hero review card's quote */
       .mstep h3 {
         margin-top: 22px;
-        font-size: var(--fs-h5);
+        font-size: 29px;
         font-weight: 600;
-        letter-spacing: -0.02em;
-        line-height: 1.5;
+        letter-spacing: -0.035em;
+        line-height: 1.12;
+        text-wrap: balance;
       }
       .mstep p {
         margin-top: 10px;
         font-size: var(--fs-body);
         line-height: 1.6;
         letter-spacing: 0;
-        color: var(--body);
+        color: rgba(255, 255, 255, 0.76); /* the dashboards band's body text */
       }
-      /* desktop: the testimonial cards pin 20px / 17px and scale with the screen (--qs), so these titles and texts use the
-         exact same sizes, on screen as well as in tokens, at every desktop width (user 2026-12-14) */
+      /* desktop: the testimonial cards pin their quote at 17px and scale it with the screen (--qs), so these texts use the
+         exact same size, on screen as well as in tokens, at every desktop width (user 2026-12-14) */
       @media (min-width: 1200px) {
-        .mstep h3,
-        .pn-s h3 {
-          font-size: calc(20px * var(--qs, 1));
-        }
-        .mstep p,
-        .pn-s p {
+        .mstep p {
           font-size: calc(17px * var(--qs, 1));
         }
       }
-      /* the timeline: a hairline from the first step's dot to the last, drawn in teal as it scrolls in */
-      .mtrack {
-        position: relative;
-        display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: var(--mg);
-        margin-top: 36px;
+      /* desktop: the steps share their rows, so the texts start on one line however the titles wrap */
+      @media (min-width: 1200px) {
+        .mlist {
+          row-gap: 0;
+        }
+        .mstep {
+          display: grid;
+          grid-row: span 4;
+          grid-template-rows: subgrid;
+        }
       }
-      .mtrack::before,
-      .mtrack i {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: calc((100% - 4 * var(--mg)) / 10);
-        right: calc((100% - 4 * var(--mg)) / 10);
-        height: 2px;
-        margin-top: -1px;
-        border-radius: 2px;
-        background: rgba(13, 19, 18, 0.1);
-      }
-      .mtrack i {
-        background: var(--teal);
-        transform-origin: left;
-      }
-      .mtrack b {
-        position: relative;
-        width: 10px;
-        height: 10px;
-        justify-self: center;
-        border-radius: 50%;
-        background: var(--teal);
-      }
-      /* below desktop: one step per row, the tile on the left, hairlines between; no timeline */
+      /* below desktop: one step per row, the drawing on the left, the line runs down from drawing to drawing */
       @media (max-width: 1199px) {
         .mlist {
           grid-template-columns: minmax(0, 1fr);
           gap: 0;
         }
         .mstep {
+          --ih: 90px;
           display: grid;
           grid-template-columns: auto minmax(0, 1fr);
-          gap: 0 20px;
-          padding: 24px 0;
-          border-top: 1px solid rgba(13, 19, 18, 0.1);
+          align-content: start;
+          gap: 0 28px;
+          min-height: calc(var(--ih) + 56px);
+          padding-bottom: 44px;
           text-align: left;
         }
-        .mstep:first-child {
-          border-top: 0;
-          padding-top: 0;
-        }
         .mstep:last-child {
+          min-height: 0;
           padding-bottom: 0;
         }
         .mstep-i {
@@ -2331,16 +2387,24 @@
         .mstep h3 {
           margin-top: 0;
         }
-        .mtrack {
+        .mdot {
           display: none;
+        }
+        .mln {
+          top: calc(var(--ih) + 10px);
+          bottom: 10px;
+          left: calc(var(--ih) * 0.6 - 1px);
+          width: 2px;
+          height: auto;
+        }
+        .mln i {
+          transform: scaleY(var(--p));
         }
       }
       @media (max-width: 899px) {
-        .mstep-i {
-          width: 44px;
-          height: 44px;
-          border-radius: calc(44px * 0.24);
-          font-size: 24px;
+        .mstep {
+          --ih: 62px;
+          gap: 0 18px;
         }
       }
 
@@ -2970,7 +3034,7 @@
         line-height: 1.55;
         color: rgba(255, 255, 255, 0.76);
       }
-      /* the row of what the dashboard shows: an icon, a line with a dot and an arrow, a ringed circle */
+      /* the row of what the dashboard shows: a drawing, a line with a dot and an arrow, a drawing */
       .dc-flow {
         display: flex;
         align-items: center;
@@ -2987,50 +3051,54 @@
       }
       .dc-node b {
         display: block;
-        font-size: var(--fs-body);
+        font-size: 29px; /* the service cards' names (.svk-t) (user 2026-12-15) */
         font-weight: 600;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.035em;
+        line-height: 1.12;
+        text-wrap: balance;
       }
-      .dc-node small {
-        display: block;
-        margin-top: 2px;
-        font-size: var(--fs-small);
-        color: rgba(255, 255, 255, 0.64);
+      /* side by side: every name on two lines, so both slides match and the row stays clear of the phone */
+      @media (min-width: 600px) {
+        .dc-node b {
+          max-width: 5.5em;
+        }
+        .dc-flow .dc-link {
+          width: 84px;
+        }
       }
-      /* the row draws itself each time its slide comes in (user: "some SVG animation"): the first ring draws round
-         its icon, the line draws to the arrow, the second ring draws and its content appears; then the dot keeps
-         running along the line, from the first circle to the second, while the slide is on */
-      .dc-ic,
-      .dc-av {
-        position: relative;
+      /* the DMC Method's drawings (styles under .mstep-i). The row plays once each time its slide comes in: the first drawing
+         tells its story, the line draws to the arrow, the second one tells its own; then the dot keeps running along
+         the line. The plain styles are the stories' endings, so a slide leaves, and reduced motion rests, complete */
+      .dc-i {
+        --t: 0.35s; /* when this drawing's story starts */
         flex: none;
-        display: grid;
-        place-items: center;
-        width: 48px;
-        height: 48px;
+        width: 84px;
+        height: 70px;
       }
-      .dc-ic i {
-        font-size: 22px;
-        color: var(--mint-2);
+      .dc-node:last-child .dc-i {
+        --t: 2.6s;
       }
-      .dc-av b {
-        font-size: var(--fs-small);
-        font-weight: 600;
-        letter-spacing: 0.02em;
-        color: #fff;
+      .dc-i .dts {
+        opacity: 0;
       }
-      .dc-rg {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        overflow: visible;
-        transform: rotate(-90deg); /* draws from 12 o'clock */
-        fill: none;
-        stroke: rgba(191, 230, 220, 0.55);
-        stroke-width: 1.2;
+      .dc-i .dr {
+        transform-box: view-box;
+        transform-origin: 38px 51px;
+        transform: skewY(7deg) scaleX(0.24);
+      }
+      .dc-i :is(.hs, .bb, .day, .pt, .bd, .cn) {
+        transform-box: fill-box;
+        transform-origin: 50% 50%;
+      }
+      .dc-i .bb {
+        transform-origin: 10% 100%;
+      }
+      .dc-i .bar {
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+      }
+      .dc-i :is(.tk, .ln) {
         stroke-dasharray: 1;
-        stroke-dashoffset: 1;
       }
       .dc-link {
         flex: none;
@@ -3045,49 +3113,121 @@
       }
       .dc-link path {
         stroke-dasharray: 1;
-        stroke-dashoffset: 1;
       }
       .dc-link circle {
         fill: var(--mint-2);
         stroke: none;
         opacity: 0;
       }
-      .dc-ic i,
-      .dc-av b {
-        display: block;
+      .dc-flow:not(.play) {
         opacity: 0;
-        transform: scale(0.7);
       }
-      .dc-pane.on .dc-node:first-child .dc-rg {
-        animation: dc-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.35s forwards;
-      }
-      .dc-pane.on .dc-node:first-child i {
-        animation: dc-pop 0.8s var(--ease) 0.6s forwards;
-      }
-      .dc-pane.on .dc-link .ln {
-        animation: dc-draw 0.8s cubic-bezier(0.65, 0, 0.35, 1) 1.05s forwards;
-      }
-      .dc-pane.on .dc-link .hd {
-        animation: dc-draw 0.35s ease-out 1.75s forwards;
-      }
-      .dc-pane.on .dc-node:last-child .dc-rg {
-        animation: dc-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) 1.95s forwards;
-      }
-      .dc-pane.on .dc-av b {
-        animation: dc-pop 0.8s var(--ease) 2.25s forwards;
-      }
-      .dc-pane.on .dc-link circle {
-        animation: dc-run 2.2s cubic-bezier(0.45, 0, 0.55, 1) 2.4s infinite;
+      .dc-flow.play {
+        .dc-node {
+          animation: dc-in 0.9s var(--ease) 0.2s both;
+        }
+        .dc-node:last-child {
+          animation-delay: 2.3s;
+        }
+        .hs {
+          animation: dc-nod 0.9s ease-in-out calc(var(--t) + 0.2s) both;
+        }
+        :is(.bb, .day, .bd, .cn) {
+          animation: dc-pop 0.7s var(--ease) calc(var(--t) + 0.6s) both;
+        }
+        .dts {
+          animation: dc-out 0.25s ease-out calc(var(--t) + 1.3s) both;
+        }
+        .ok {
+          animation: dc-in0 0.35s ease-out calc(var(--t) + 1.3s) both;
+        }
+        .tk {
+          animation: dc-draw 0.5s ease-in-out calc(var(--t) + 1s) both;
+        }
+        .bb .tk {
+          animation-delay: calc(var(--t) + 1.4s);
+        }
+        .dr {
+          animation: dc-door 1s cubic-bezier(0.65, 0, 0.35, 1) var(--t) both;
+        }
+        .pt {
+          animation: dc-pop 0.8s var(--ease) calc(var(--t) + 0.4s) both;
+        }
+        .bar {
+          animation: dc-grow 0.8s var(--ease) var(--t) both;
+        }
+        .dc-i .ln {
+          animation: dc-draw 0.8s ease-in-out calc(var(--t) + 0.4s) both;
+        }
+        .ah {
+          animation: dc-in0 0.25s ease-out calc(var(--t) + 1.1s) both;
+        }
+        .cn {
+          animation-delay: calc(var(--t) + 1.2s);
+        }
+        .dc-link .ln {
+          animation: dc-draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) 1.7s both;
+        }
+        .dc-link .hd {
+          animation: dc-draw 0.3s ease-out 2.2s both;
+        }
+        .dc-link circle {
+          animation: dc-run 2.2s cubic-bezier(0.45, 0, 0.55, 1) 3.4s infinite;
+        }
       }
       @keyframes dc-draw {
+        from {
+          stroke-dashoffset: 1;
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
         to {
           stroke-dashoffset: 0;
         }
       }
-      @keyframes dc-pop {
-        to {
+      @keyframes dc-in {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+      }
+      @keyframes dc-in0 {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes dc-out {
+        from {
           opacity: 1;
-          transform: none;
+        }
+      }
+      @keyframes dc-pop {
+        from {
+          opacity: 0;
+          transform: scale(0.3);
+        }
+      }
+      @keyframes dc-grow {
+        from {
+          transform: scaleY(0.25);
+        }
+      }
+      @keyframes dc-door {
+        from {
+          transform: skewY(0) scaleX(1);
+        }
+      }
+      @keyframes dc-nod {
+        20% {
+          transform: rotate(-8deg);
+        }
+        45% {
+          transform: rotate(7deg);
+        }
+        70% {
+          transform: rotate(-4deg);
         }
       }
       @keyframes dc-run {
@@ -3180,7 +3320,7 @@
         }
         .dc-link {
           width: 44px;
-          margin: 4px 0 4px 2px;
+          margin: 4px 0 4px 20px; /* centred under the drawing */
           transform: rotate(90deg);
         }
         .dc-media {
@@ -3338,6 +3478,7 @@
          padding is the gap above the band, and the band sits above the booking content */
       .book > .dc {
         z-index: 1;
+        overflow-x: clip; /* the laptop waits 80px to the right before it slides in: that must not widen the page */
         margin-top: 0;
         margin-bottom: calc(var(--sec-y) * 2 + 70px); /* the phone pokes 70px out, then the usual two-section gap */
       }
@@ -3492,10 +3633,17 @@
       }
 
       /* ---------- footer ---------- */
+      /* on the dashboards band's deep teal (.dc, .meth), screen edge to screen edge (user 2026-12-15) */
       .foot {
         position: relative;
-        color: var(--ink);
-        padding-top: var(--sec-y); /* the same space as every section (user: consistent) */
+        margin: var(--sec-y) calc(-1 * var(--bleed)) 0;
+        padding: calc(2 * var(--sec-y)) var(--bleed) 0;
+        color: #fff;
+        background: radial-gradient(60% 120% at 100% 100%, rgba(73, 184, 166, 0.6), rgba(42, 148, 136, 0.18) 55%, transparent 75%),
+          linear-gradient(115deg, var(--ink) 0%, #12302c 45%, var(--deep) 70%, var(--teal) 130%);
+      }
+      .foot .brand small {
+        color: var(--mint-2);
       }
       .f-g {
         display: grid;
@@ -3514,7 +3662,7 @@
         max-width: 250px;
         font-size: var(--fs-small);
         line-height: 1.35;
-        color: var(--teal);
+        color: var(--mint-2);
       }
       .f-cols {
         display: flex;
@@ -3533,17 +3681,17 @@
         gap: 14px;
         margin: 14px 0 0;
         padding-left: 14px;
-        border-left: 1px solid rgba(13, 19, 18, 0.16);
+        border-left: 1px solid rgba(255, 255, 255, 0.2);
       }
       .f-sub a {
-        color: rgba(13, 19, 18, 0.62);
+        color: rgba(255, 255, 255, 0.76);
       }
       .f-cols a {
         opacity: 0.92;
         transition: color 0.3s;
       }
       .f-cols a:hover {
-        color: var(--acc-ink);
+        color: var(--acc);
       }
       /* contact strip: its own full-width line under the brand + links, so it never collides */
       .f-big {
@@ -3554,7 +3702,7 @@
         justify-content: space-between;
         gap: 12px 40px;
         padding-top: 40px;
-        border-top: 1px solid rgba(13, 19, 18, 0.12);
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
         font-size: clamp(22px, calc(3.6 * var(--uvw)), 52px);
         font-weight: 600;
         letter-spacing: -0.035em;
@@ -3564,13 +3712,13 @@
         font-size: var(--fs-h5);
         font-weight: 400;
         letter-spacing: -0.01em;
-        color: rgba(13, 19, 18, 0.6);
+        color: rgba(255, 255, 255, 0.76);
       }
       .f-big a {
         transition: color 0.3s;
       }
       .f-big a:hover {
-        color: var(--acc-ink);
+        color: var(--acc);
       }
       .f-bot {
         display: flex;
@@ -3581,16 +3729,16 @@
         padding: 26px var(--side) 60px;
         box-sizing: content-box;
         font-size: var(--fs-xs);
-        color: rgba(13, 19, 18, 0.5);
+        color: rgba(255, 255, 255, 0.76);
         background:
-          linear-gradient(90deg, transparent, rgba(13, 19, 18, 0.16) 18%, rgba(13, 19, 18, 0.16) 82%, transparent) top / 100% 1px no-repeat;
+          linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2) 18%, rgba(255, 255, 255, 0.2) 82%, transparent) top / 100% 1px no-repeat;
       }
       .f-bot nav {
         display: flex;
         gap: 18px;
       }
       .f-bot a:hover {
-        color: var(--ink);
+        color: #fff;
       }
 
       .btn {
@@ -3733,6 +3881,27 @@
         .h-badges,
         .h-stat {
           zoom: 1.4;
+        }
+      }
+      /* desktop: the tooth is 90% of the preloader's tooth, at the user's own values: left 900, top 94, 961 wide at 1920
+         (2026-12-15); it is already in place when the loader lifts, with no entrance (see heroIn). --lu is one pixel of the 1920x1080 loader render as it covers
+         the screen (object-fit: cover, 68% 50%); the numbers are the tooth's place in that render */
+      @media (min-width: 1200px) {
+        .h-obj {
+          --lu: max(calc(100 * var(--uvw) / 1920), calc(100 * var(--uvh) / 1080));
+          right: auto;
+          left: calc((100 * var(--uvw) - 1920 * var(--lu)) * 0.68 + 900 * var(--lu) - var(--bleed));
+          top: calc(94 * var(--lu));
+          width: calc(961 * var(--lu));
+        }
+        /* plain ink text, no haze behind it (user 2026-12-15) */
+        .h-sub {
+          color: var(--ink);
+        }
+        /* it reaches lower now, so it is gone before the review cards */
+        .h-obj img {
+          -webkit-mask-image: linear-gradient(to top, transparent 35%, rgba(0, 0, 0, 0.14) 42%, rgba(0, 0, 0, 0.5) 51%, rgba(0, 0, 0, 0.88) 60%, #000 67%);
+          mask-image: linear-gradient(to top, transparent 35%, rgba(0, 0, 0, 0.14) 42%, rgba(0, 0, 0, 0.5) 51%, rgba(0, 0, 0, 0.88) 60%, #000 67%);
         }
       }
       /* tablet landscape: the subline and button stack, the tooth tucks further into the corner */
@@ -3963,9 +4132,6 @@
         }
         .fq-in {
           padding: 0 16px 22px;
-        }
-        .foot {
-          padding-top: 80px;
         }
         .f-g {
           grid-template-columns: 1fr;
@@ -4939,37 +5105,37 @@
           </div>
           <!-- one problem at a time in a white card (user 2026-12-14): its icon in the card's bottom-left notch (index.html's
                problem cards), arrows and dots under it, and it moves on by itself.
-               Elementor: Loop Carousel (Repeater: icon, title, text), one slide, arrows + dots, autoplay 6s. -->
+               Elementor: Loop Carousel (Repeater: icon, title, text), one slide, arrows + dots, autoplay 10s. -->
           <div class="pn" id="pn" aria-roledescription="carousel" aria-label="The problems">
             <div class="pn-card">
               <div class="pn-s on" role="group" aria-roledescription="slide" aria-label="1 of 5">
                 <span class="pn-n">01</span>
                 <h3>Poor-quality leads</h3>
-                <p>Too many inquiries from patients who aren’t suitable for treatment.</p>
+                <p>Too many inquiries come from people who aren’t suitable for treatment. They’re only comparing prices, or they need something you don’t offer, and your team spends the day on calls that never become patients.</p>
                 <span class="pn-t" aria-hidden="true"><span class="pn-i"><i class="ph-fill ph-funnel"></i></span></span>
               </div>
               <div class="pn-s" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true">
                 <span class="pn-n">02</span>
                 <h3>Missed opportunities</h3>
-                <p>Delayed responses and inconsistent follow-up allow prospective patients to slip through the cracks.</p>
+                <p>When someone reaches out, they’re ready to talk. If the reply comes late, or nobody follows up after the first call, they slip through the cracks and book with the practice that got back to them.</p>
                 <span class="pn-t" aria-hidden="true"><span class="pn-i"><i class="ph-fill ph-phone-x"></i></span></span>
               </div>
               <div class="pn-s" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true">
                 <span class="pn-n">03</span>
                 <h3>Overwhelmed front desks</h3>
-                <p>Your team doesn’t have the time to contact, qualify and book every marketing inquiry.</p>
+                <p>Your front desk is already looking after the patients in the room. They don’t have the time to contact, qualify and book every marketing inquiry too, so good leads wait, and so do the people at the counter.</p>
                 <span class="pn-t" aria-hidden="true"><span class="pn-i"><i class="ph-fill ph-hourglass-high"></i></span></span>
               </div>
               <div class="pn-s" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true">
                 <span class="pn-n">04</span>
-                <h3>Cancellations and no-shows</h3>
-                <p>Empty chairs, wasted time and lost revenue opportunities.</p>
+                <h3>Cancellations and <span style="white-space: nowrap">no-shows</span></h3>
+                <p>A full schedule only helps if patients walk in. When they cancel late or forget to come, you’re left with an empty chair, a team with nothing to do and revenue you were counting on.</p>
                 <span class="pn-t" aria-hidden="true"><span class="pn-i"><i class="ph-fill ph-calendar-x"></i></span></span>
               </div>
               <div class="pn-s" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true">
                 <span class="pn-n">05</span>
                 <h3>Lack of accountability</h3>
-                <p>Marketing agencies reporting clicks and leads instead of appointments and treatment outcomes.</p>
+                <p>Many agencies send a report full of clicks and leads, and leave you to work out the rest. What you really want to know is simple: how many patients came in, and how many went ahead with treatment?</p>
                 <span class="pn-t" aria-hidden="true"><span class="pn-i"><i class="ph-fill ph-eye-slash"></i></span></span>
               </div>
             </div>
@@ -4985,7 +5151,7 @@
 
       <div class="sbreak" aria-hidden="true"></div>
 
-      <!-- ============ 6. THE DMC METHOD (the five steps in one row, centred, a timeline under them) ============ -->
+      <!-- ============ 6. THE DMC METHOD (the five steps in one row, centred, a line from step to step) ============ -->
       <section class="meth" id="dmc" aria-labelledby="dmc-title">
         <div class="wrap">
           <div class="sh">
@@ -4994,37 +5160,45 @@
               <span class="sh-l2"><span class="sh-rule" aria-hidden="true"></span><span class="ln-m"><span class="hl">We handle the patient acquisition.</span></span></span>
             </h2>
           </div>
-          <!-- Elementor: Container > Loop Grid of 5 (Repeater: icon, title, text) +
-               an HTML widget for the timeline under it -->
+          <!-- Elementor: Container > Loop Grid of 5 (Repeater: icon, title, text). The icons are inline SVGs in
+               an HTML widget, with the line to the next step (.mln) and the script that plays them in turn -->
           <div class="mcard">
             <ol class="mlist" id="mList">
               <li class="mstep">
-                <span class="mstep-i" aria-hidden="true"><i class="ph-fill ph-megaphone"></i></span>
+                <span class="mstep-i" aria-hidden="true"><svg viewBox="0 0 120 100"><g class="mg"><g transform="translate(4 4)"><path class="a" d="M36 38L66 20V76L36 58z"/><path class="d" d="M36 38H26a8 8 0 0 0-8 8v4a8 8 0 0 0 8 8h10z"/><path class="d" d="M28 58l5 22h10l-5-21z"/></g><path class="o" d="M36 38L66 20V76L36 58z"/><path class="o" d="M36 38H26a8 8 0 0 0-8 8v4a8 8 0 0 0 8 8h10z"/><path class="o" d="M28 58l5 22h10l-5-21"/></g><path class="o wv" d="M74 40a11 11 0 0 1 0 16"/><path class="o wv" d="M82 32a23 23 0 0 1 0 32"/><path class="o wv" d="M90 24a35 35 0 0 1 0 48"/><g transform="translate(101 16)"><g class="ht"><path class="p" d="M0 9C-15 -1 -9 -12 0 -5C9 -12 15 -1 0 9z" transform="translate(2 2)"/><path class="o" d="M0 9C-15 -1 -9 -12 0 -5C9 -12 15 -1 0 9z"/></g></g></svg></span>
+                <span class="mdot" aria-hidden="true"></span>
+                <span class="mln" aria-hidden="true"><i></i></span>
                 <h3>We attract the right patients.</h3>
                 <p>Through emotionally compelling video content, targeted Google and Meta advertising, and custom landing pages, we build complete patient acquisition campaigns around the treatments you want to grow.</p>
               </li>
               <li class="mstep">
-                <span class="mstep-i" aria-hidden="true"><i class="ph-fill ph-headset"></i></span>
+                <span class="mstep-i" aria-hidden="true"><svg viewBox="0 0 120 100"><g class="hs"><g transform="translate(4 4)"><rect class="a" x="12" y="50" width="14" height="24" rx="6"/><rect class="a" x="58" y="50" width="14" height="24" rx="6"/></g><path class="o" d="M19 50v-4a23 23 0 0 1 46 0v4M65 74v4a9 9 0 0 1-9 9H46"/><rect class="o" x="12" y="50" width="14" height="24" rx="6"/><rect class="o" x="58" y="50" width="14" height="24" rx="6"/><circle class="p" cx="43" cy="87" r="4"/></g><g class="bb"><path class="d" d="M76 10h26a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H90l-9 9v-9h-5a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z" transform="translate(4 4)"/><path class="p ok" d="M76 10h26a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H90l-9 9v-9h-5a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z" transform="translate(4 4)"/><path class="o" d="M76 10h26a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H90l-9 9v-9h-5a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z"/><g class="dts"><circle class="m dt" cx="79" cy="26" r="3"/><circle class="m dt" cx="90" cy="26" r="3"/><circle class="m dt" cx="101" cy="26" r="3"/></g><path class="k tk" pathLength="1" d="M81 26l6.5 6.5 12-13"/></g></svg></span>
+                <span class="mdot" aria-hidden="true"></span>
+                <span class="mln" aria-hidden="true"><i></i></span>
                 <h3>We turn inquiries into opportunities.</h3>
                 <p>Our dedicated in-house call centre promptly contacts prospective patients, answers their questions and provides ongoing follow-up and long-term nurturing.</p>
               </li>
               <li class="mstep">
-                <span class="mstep-i" aria-hidden="true"><i class="ph-fill ph-calendar-check"></i></span>
+                <span class="mstep-i" aria-hidden="true"><svg viewBox="0 0 120 100"><g class="cl"><rect class="d" x="27" y="24" width="72" height="62" rx="9"/><path class="a" d="M27 40v-7a9 9 0 0 1 9-9h54a9 9 0 0 1 9 9v7z"/><rect class="o" x="23" y="20" width="72" height="62" rx="9"/><path class="o" d="M23 37h72M41 13v13M77 13v13"/><rect class="m cell" x="34" y="46" width="9" height="9" rx="2.5"/><rect class="m cell" x="49" y="46" width="9" height="9" rx="2.5"/><rect class="m cell" x="64" y="46" width="9" height="9" rx="2.5"/><rect class="m cell" x="79" y="46" width="9" height="9" rx="2.5"/><rect class="m cell" x="34" y="62" width="9" height="9" rx="2.5"/><rect class="m cell" x="49" y="62" width="9" height="9" rx="2.5"/><rect class="m cell" x="64" y="62" width="9" height="9" rx="2.5"/><rect class="m cell" x="79" y="62" width="9" height="9" rx="2.5"/></g><g class="day"><rect class="p" x="59" y="56" width="26" height="26" rx="7" transform="translate(3 3)"/><rect class="o" x="59" y="56" width="26" height="26" rx="7"/><path class="k tk" pathLength="1" d="M67.5 71.5l5 5 9.5-10.5"/></g></svg></span>
+                <span class="mdot" aria-hidden="true"></span>
+                <span class="mln" aria-hidden="true"><i></i></span>
                 <h3>We qualify and book your patients.</h3>
                 <p>We screen prospective patients, understand their treatment needs and schedule qualified consultations directly into your calendar.</p>
               </li>
               <li class="mstep">
-                <span class="mstep-i" aria-hidden="true"><i class="ph-fill ph-users"></i></span>
+                <span class="mstep-i" aria-hidden="true"><svg viewBox="0 0 120 100"><rect class="m" x="38" y="16" width="44" height="70"/><g class="pt"><circle cx="60" cy="43" r="8.5" fill="var(--deep)"/><path d="M45 86V72a15 15 0 0 1 30 0v14z" fill="var(--deep)"/></g><g class="dr"><rect class="d" x="38" y="16" width="44" height="70"/><rect class="o" x="38" y="16" width="44" height="70"/><circle class="m" cx="74" cy="53" r="3"/></g><path class="o" d="M38 86V16h44v70M16 86h88"/><g class="bd"><circle class="p" cx="97" cy="29" r="14"/><circle class="o" cx="94" cy="26" r="14"/><path class="k tk" pathLength="1" d="M90 29l5 5 9.5-10.5"/></g></svg></span>
+                <span class="mdot" aria-hidden="true"></span>
+                <span class="mln" aria-hidden="true"><i></i></span>
                 <h3>We help patients show up.</h3>
                 <p>Through appointment confirmations, reminders and ongoing patient communication, we help reduce cancellations and no-shows.</p>
               </li>
               <li class="mstep">
-                <span class="mstep-i" aria-hidden="true"><i class="ph-fill ph-chart-line-up"></i></span>
+                <span class="mstep-i" aria-hidden="true"><svg viewBox="0 0 120 100"><rect class="d" x="22" y="24" width="80" height="58" rx="9"/><rect class="o" x="18" y="20" width="80" height="58" rx="9"/><path class="o" d="M58 78v9M42 87h32"/><rect class="a bar" x="30" y="58" width="10" height="14" rx="2"/><rect class="a bar" x="46" y="48" width="10" height="24" rx="2"/><rect class="a bar" x="62" y="52" width="10" height="20" rx="2"/><rect class="a bar" x="78" y="38" width="10" height="34" rx="2"/><path class="o ln" pathLength="1" style="stroke-width:3" d="M28 54l18-13 15 5 25-19"/><path class="o ah" style="stroke-width:3" d="M76 26h11v11"/><g class="cn"><circle class="p" cx="103" cy="21" r="14"/><circle class="o" cx="100" cy="18" r="14"/><text x="102.5" y="26">$</text></g></svg></span>
+                <span class="mdot" aria-hidden="true"></span>
                 <h3>We measure what matters.</h3>
                 <p>Our proprietary Dental Connect dashboard gives you visibility into your marketing performance, from booked and attended consultations to accepted treatment value.</p>
               </li>
             </ol>
-            <div class="mtrack" aria-hidden="true"><i></i><b></b><b></b><b></b><b></b><b></b></div>
           </div>
         </div>
       </section>
@@ -5095,62 +5269,68 @@
         <div class="svk-grid" id="vGrid">
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a href="dental-marketing.html">Dental Marketing</a><span class="svk-ln" aria-hidden="true"><i class="ph-fill ph-megaphone"></i></span></h3>
+              <h3 class="svk-t"><a href="dental-marketing.html">Dental Marketing</a></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/siteimages/dental-marketing.webp" alt="" width="1280" height="720" style="object-position: 52% 40%" loading="lazy" decoding="async" /></div>
               </div>
               <p class="svk-q">Need more patients?</p>
               <p class="svk-p">We create and manage targeted Google and Meta advertising campaigns to attract patients for the treatments you want to grow.</p>
+              <a class="cta svk-go" href="dental-marketing.html" aria-label="View details: Dental Marketing"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a href="dental-video-marketing.html">Dental Video Marketing</a><span class="svk-ln" aria-hidden="true"><i class="ph-fill ph-video-camera"></i></span></h3>
+              <h3 class="svk-t"><a href="dental-video-marketing.html">Dental Video Marketing</a></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/siteimages/dental-video-marketing.webp" alt="" width="3840" height="2560" style="object-position: 50% 55%" loading="lazy" decoding="async" /></div>
               </div>
               <p class="svk-q">Want to stand out and build patient trust?</p>
               <p class="svk-p">Our professional production team comes to your practice and handles everything from script development to filming and editing, creating original content that showcases your expertise.</p>
+              <a class="cta svk-go" href="dental-video-marketing.html" aria-label="View details: Dental Video Marketing"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a href="dental-seo.html">Dental SEO &amp; AI SEO</a><span class="svk-ln" aria-hidden="true"><i class="ph-fill ph-magnifying-glass"></i></span></h3>
+              <h3 class="svk-t"><a href="dental-seo.html">Dental SEO &amp; AI SEO</a></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/siteimages/dental-seo.webp" alt="" width="1280" height="720" style="object-position: 60% 40%" loading="lazy" decoding="async" /></div>
               </div>
               <p class="svk-q">Want more patients to find you organically?</p>
               <p class="svk-p">We strengthen your online visibility across Google Search, Maps and AI-powered search platforms, helping prospective patients discover your practice.</p>
+              <a class="cta svk-go" href="dental-seo.html" aria-label="View details: Dental SEO &amp; AI SEO"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a href="dental-website-design.html">Dental Website Design</a><span class="svk-ln" aria-hidden="true"><i class="ph-fill ph-browser"></i></span></h3>
+              <h3 class="svk-t"><a href="dental-website-design.html">Dental Website Design</a></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/svc/dental-website-design-card.webp" alt="" width="1920" height="1280" style="object-position: 50% 50%" loading="lazy" decoding="async" /></div>
               </div>
               <p class="svk-q">Is your website turning visitors into patients?</p>
               <p class="svk-p">We design and build professional, patient-focused websites that establish trust, showcase your treatments and generate more appointment inquiries.</p>
+              <a class="cta svk-go" href="dental-website-design.html" aria-label="View details: Dental Website Design"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a href="dental-call-centre.html">Dental Call Centre</a><span class="svk-ln" aria-hidden="true"><i class="ph-fill ph-phone-call"></i></span></h3>
+              <h3 class="svk-t"><a href="dental-call-centre.html">Dental Call Centre</a></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/svc/dental-call-centre-card.webp" alt="" width="1920" height="1282" style="object-position: 68% 40%" loading="lazy" decoding="async" /></div>
               </div>
               <p class="svk-q">Don’t have time to chase leads?</p>
               <p class="svk-p">Our dedicated in-house call centre handles patient inquiries, qualification, ongoing follow-up and appointment booking directly into your schedule.</p>
+              <a class="cta svk-go" href="dental-call-centre.html" aria-label="View details: Dental Call Centre"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a href="treatment-coordinator-training.html">Treatment Coordinator Training</a><span class="svk-ln" aria-hidden="true"><i class="ph-fill ph-chalkboard-teacher"></i></span></h3>
+              <h3 class="svk-t"><a href="treatment-coordinator-training.html">Treatment Coordinator Training</a></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/siteimages/treatment-coordinator-training.webp" alt="" width="1280" height="720" style="object-position: 50% 30%" loading="lazy" decoding="async" /></div>
               </div>
               <p class="svk-q">Want more patients to accept treatment?</p>
               <p class="svk-p">We help your team communicate treatment value, navigate patient objections and confidently guide patients toward treatment acceptance.</p>
+              <a class="cta svk-go" href="treatment-coordinator-training.html" aria-label="View details: Treatment Coordinator Training"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
         </div>
@@ -5165,7 +5345,7 @@
            sits inside the booking section, user 2026-12-15, so the phone and its shadow never meet a section edge)
            (inspo: clairvo.io "They call back"; our colours, type and the four Dental Connect mockups)
            Elementor: full-width Container (the deep-teal band) > two slides (Bookings, then Reporting) that change by themselves; each tab holds a
-           Heading, Text, Button and an HTML widget for the icon > line > initials row. The laptop and phone mockups are
+           Heading, Text, Button and an HTML widget for the drawing > line > drawing row. The laptop and phone mockups are
            Image widgets in an HTML widget so they can crossfade (ACF: dc_laptop, dc_phone per tab); the three story notes per tab
            and the pink ring are part of that HTML widget (ACF repeater dc_notes: icon, title, line). -->
       <div class="dc" id="dashboards" role="region" aria-labelledby="dc-title">
@@ -5181,9 +5361,9 @@
                   <p class="dc-lead">A patient sees your ad and calls. Our team answers, qualifies them and books the consultation, and it shows in your Dental Connect bookings straight away: who is coming in, when and for which treatment.</p>
                   <a class="cta mag" href="dental-reporting-dashboard.html"><span class="cta-t">Explore the dashboard</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
                   <div class="dc-flow">
-                    <div class="dc-node"><span class="dc-ic" aria-hidden="true"><svg class="dc-rg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23.3" pathLength="1" /></svg><i class="ph ph-phone-incoming"></i></span><span><b>A patient calls</b><small>From your ads and videos</small></span></div>
+                    <div class="dc-node"><span class="dc-i" aria-hidden="true"><svg viewBox="0 0 120 100"><g class="hs"><g transform="translate(4 4)"><rect class="a" x="12" y="50" width="14" height="24" rx="6"/><rect class="a" x="58" y="50" width="14" height="24" rx="6"/></g><path class="o" d="M19 50v-4a23 23 0 0 1 46 0v4M65 74v4a9 9 0 0 1-9 9H46"/><rect class="o" x="12" y="50" width="14" height="24" rx="6"/><rect class="o" x="58" y="50" width="14" height="24" rx="6"/><circle class="p" cx="43" cy="87" r="4"/></g><g class="bb"><path class="d" d="M76 10h26a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H90l-9 9v-9h-5a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z" transform="translate(4 4)"/><path class="p ok" d="M76 10h26a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H90l-9 9v-9h-5a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z" transform="translate(4 4)"/><path class="o" d="M76 10h26a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H90l-9 9v-9h-5a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z"/><g class="dts"><circle class="m dt" cx="79" cy="26" r="3"/><circle class="m dt" cx="90" cy="26" r="3"/><circle class="m dt" cx="101" cy="26" r="3"/></g><path class="k tk" pathLength="1" d="M81 26l6.5 6.5 12-13"/></g></svg></span><b>A patient calls</b></div>
                     <svg class="dc-link" viewBox="0 0 104 20" aria-hidden="true"><path class="ln" d="M2,10 H100" pathLength="1" /><path class="hd" d="M93,3 L100,10 L93,17" pathLength="1" /><circle cx="4" cy="10" r="3.5" /></svg>
-                    <div class="dc-node"><span class="dc-av" aria-hidden="true"><svg class="dc-rg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23.3" pathLength="1" /></svg><b>MB</b></span><span><b>Booked by our team</b><small>Into your schedule</small></span></div>
+                    <div class="dc-node"><span class="dc-i" aria-hidden="true"><svg viewBox="0 0 120 100"><g class="cl"><rect class="d" x="27" y="24" width="72" height="62" rx="9"/><path class="a" d="M27 40v-7a9 9 0 0 1 9-9h54a9 9 0 0 1 9 9v7z"/><rect class="o" x="23" y="20" width="72" height="62" rx="9"/><path class="o" d="M23 37h72M41 13v13M77 13v13"/><rect class="m cell" x="34" y="46" width="9" height="9" rx="2.5"/><rect class="m cell" x="49" y="46" width="9" height="9" rx="2.5"/><rect class="m cell" x="64" y="46" width="9" height="9" rx="2.5"/><rect class="m cell" x="79" y="46" width="9" height="9" rx="2.5"/><rect class="m cell" x="34" y="62" width="9" height="9" rx="2.5"/><rect class="m cell" x="49" y="62" width="9" height="9" rx="2.5"/><rect class="m cell" x="64" y="62" width="9" height="9" rx="2.5"/><rect class="m cell" x="79" y="62" width="9" height="9" rx="2.5"/></g><g class="day"><rect class="p" x="59" y="56" width="26" height="26" rx="7" transform="translate(3 3)"/><rect class="o" x="59" y="56" width="26" height="26" rx="7"/><path class="k tk" pathLength="1" d="M67.5 71.5l5 5 9.5-10.5"/></g></svg></span><b>Booked by our team</b></div>
                   </div>
                 </div>
                 <div class="dc-pane" id="dc-rep" aria-hidden="true">
@@ -5194,9 +5374,9 @@
                   <p class="dc-lead">After the visit, Dental Connect tracks who attended, which treatments were accepted and the revenue your campaigns bring in. No waiting for a monthly report.</p>
                   <a class="cta mag" href="dental-reporting-dashboard.html" tabindex="-1"><span class="cta-t">Explore the dashboard</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
                   <div class="dc-flow">
-                    <div class="dc-node"><span class="dc-ic" aria-hidden="true"><svg class="dc-rg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23.3" pathLength="1" /></svg><i class="ph ph-check-circle"></i></span><span><b>The patient attends</b><small>We update your dashboard</small></span></div>
+                    <div class="dc-node"><span class="dc-i" aria-hidden="true"><svg viewBox="0 0 120 100"><rect class="m" x="38" y="16" width="44" height="70"/><g class="pt"><circle cx="60" cy="43" r="8.5" fill="var(--deep)"/><path d="M45 86V72a15 15 0 0 1 30 0v14z" fill="var(--deep)"/></g><g class="dr"><rect class="d" x="38" y="16" width="44" height="70"/><rect class="o" x="38" y="16" width="44" height="70"/><circle class="m" cx="74" cy="53" r="3"/></g><path class="o" d="M38 86V16h44v70M16 86h88"/><g class="bd"><circle class="p" cx="97" cy="29" r="14"/><circle class="o" cx="94" cy="26" r="14"/><path class="k tk" pathLength="1" d="M90 29l5 5 9.5-10.5"/></g></svg></span><b>The patient attends</b></div>
                     <svg class="dc-link" viewBox="0 0 104 20" aria-hidden="true"><path class="ln" d="M2,10 H100" pathLength="1" /><path class="hd" d="M93,3 L100,10 L93,17" pathLength="1" /><circle cx="4" cy="10" r="3.5" /></svg>
-                    <div class="dc-node"><span class="dc-av" aria-hidden="true"><svg class="dc-rg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23.3" pathLength="1" /></svg><b>$</b></span><span><b>Treatment accepted</b><small>Revenue, month by month</small></span></div>
+                    <div class="dc-node"><span class="dc-i" aria-hidden="true"><svg viewBox="0 0 120 100"><rect class="d" x="22" y="24" width="80" height="58" rx="9"/><rect class="o" x="18" y="20" width="80" height="58" rx="9"/><path class="o" d="M58 78v9M42 87h32"/><rect class="a bar" x="30" y="58" width="10" height="14" rx="2"/><rect class="a bar" x="46" y="48" width="10" height="24" rx="2"/><rect class="a bar" x="62" y="52" width="10" height="20" rx="2"/><rect class="a bar" x="78" y="38" width="10" height="34" rx="2"/><path class="o ln" pathLength="1" style="stroke-width:3" d="M28 54l18-13 15 5 25-19"/><path class="o ah" style="stroke-width:3" d="M76 26h11v11"/><g class="cn"><circle class="p" cx="103" cy="21" r="14"/><circle class="o" cx="100" cy="18" r="14"/><text x="102.5" y="26">$</text></g></svg></span><b>Treatment accepted</b></div>
                   </div>
                 </div>
               </div>
@@ -5717,9 +5897,12 @@
         $(".mnav-x").addEventListener("click", () => closeMnav());
 
         /* ---------- preloader (no counter: it slides up once every image on the page has loaded) + hero build ---------- */
-        const heroIn = () => {
+        // after the loader on desktop the tooth has no entrance: it is simply there, in its place, as the loader lifts (user)
+        const float = motion && gsap.to(".h-obj-in", { y: -14, duration: 4.2, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true });
+        const heroIn = (held) => {
           const tl = gsap.timeline();
-          tl.from(".h-obj img", { yPercent: 30, scale: 0.88, opacity: 0, filter: "blur(16px)", duration: 1.9, ease: "expo.out", clearProps: "filter" }, 0)
+          if (!held) tl.from(".h-obj img", { yPercent: 30, scale: 0.88, opacity: 0, filter: "blur(16px)", duration: 1.9, ease: "expo.out", clearProps: "filter" }, 0);
+          tl.add(() => float.play(), 0.6)
             .from("#hero-title .ln-m > span", { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09 }, 0.15)
             .from(".nav > *", { y: -16, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.07 }, 0.25)
             .from(".h-sub", { y: 18, opacity: 0, duration: 1, ease: "power3.out" }, 0.45)
@@ -5748,7 +5931,7 @@
               .to(pre, { clipPath: "inset(0 0 100% 0)", duration: 1.1, ease: "expo.inOut" }, 0.2)
               .set("#preEdge", { opacity: 1 }, 0.2)
               .to("#preEdge", { y: -innerHeight / (parseFloat(getComputedStyle(root).zoom) || 1), duration: 1.1, ease: "expo.inOut" }, 0.2)
-              .add(heroIn(), 0.75);
+              .add(heroIn(innerWidth >= 1200), 0.75);
           });
         } else {
           root.classList.remove("is-pre");
@@ -5758,7 +5941,6 @@
 
         /* ---------- hero: object floats and follows the pointer ---------- */
         if (motion) {
-          gsap.to(".h-obj-in", { y: -14, duration: 4.2, ease: "sine.inOut", yoyo: true, repeat: -1 });
           gsap.to(".h-obj-in", { yPercent: 14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
           if (fine) {
             const ox = gsap.quickTo(".h-obj img", "x", { duration: 1.4, ease: "power3" }),
@@ -5792,9 +5974,11 @@
                 $$("a", pn).forEach((a) => (a.tabIndex = on ? 0 : -1));
               });
               $$(".dc-media img").forEach((im) => im.classList.toggle("on", im.dataset.k === k));
-              $$(".dc-notes, .dc-ring").forEach((n) => n.classList.remove("play"));
+              const row = $("#dc-" + k + " .dc-flow");
+              [...$$(".dc-notes, .dc-ring"), row].forEach((n) => n.classList.remove("play"));
               void p.offsetWidth; // restart the transitions
               $$(`.dc-notes[data-k="${k}"], .dc-ring[data-k="${k}"]`).forEach((n) => n.classList.add("play"));
+              row.classList.add("play");
               clearTimeout(timer);
               timer = setTimeout(() => show((i + 1) % keys.length), DWELL);
             };
@@ -5822,7 +6006,7 @@
               seen = false;
             const plan = () => {
               clearTimeout(timer);
-              if (auto && seen && !hold) timer = setTimeout(() => go(cur + 1), 6000);
+              if (auto && seen && !hold) timer = setTimeout(() => go(cur + 1), 10000); // long enough to read three lines
             };
             const go = (i) => {
               cur = (i + sl.length) % sl.length;
@@ -5858,8 +6042,7 @@
           }
         }
 
-        /* ---------- services grid: the whole card opens its service; a two-line name gets the pink line beside its
-           last word (index.html's cards, user 2026-12-14) ---------- */
+        /* ---------- services grid: the whole card opens its service ---------- */
         {
           const grid = $("#vGrid");
           if (grid) {
@@ -5870,26 +6053,6 @@
                 location.href = $(".svk-t a", c).href;
               }),
             );
-            const fitLn = () =>
-              cards.forEach((c) => {
-                const t = $(".svk-t", c),
-                  a = $("a", t);
-                t.classList.remove("ln-in");
-                const rs = a.getClientRects();
-                if (rs.length < 2) return;
-                const z = t.getBoundingClientRect().width / t.offsetWidth || 1, // the laptop zoom
-                  tr = t.getBoundingClientRect(),
-                  last = rs[rs.length - 1],
-                  lx = (last.right - tr.left) / z + 12,
-                  room = t.offsetWidth - 20 - lx;
-                if (room < 64) return;
-                t.style.setProperty("--lx", lx + "px");
-                t.style.setProperty("--ly", ((last.top + last.bottom) / 2 - tr.top) / z + "px");
-                t.classList.add("ln-in");
-              });
-            fitLn();
-            addEventListener("resize", fitLn);
-            document.fonts && document.fonts.ready.then(fitLn);
           }
         }
 
@@ -6811,10 +6974,93 @@
         gsap.set(".fq", { opacity: 0, y: 30 });
         ScrollTrigger.batch(".fq", { start: "top 94%", once: true, onEnter: (bt) => gsap.to(bt, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.06 }) });
 
-        // the DMC Method: the steps rise in one after another, then the timeline draws and its dots appear
+        // the DMC Method: the steps rise in, then the drawings play in turn (user 2026-12-15): the line reaches a dot, the dot
+        // lights, its drawing tells its story and ends on the result, the line runs on; a rest, then again, only on screen
         gsap.from(".mstep", { y: 50, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.1, clearProps: "opacity,transform", scrollTrigger: st("#mList", "top 85%") });
-        gsap.from(".mtrack i", { scaleX: 0, duration: 1.4, ease: "expo.inOut", delay: 0.3, clearProps: "opacity,transform", scrollTrigger: st("#mList", "top 85%") });
-        gsap.from(".mtrack b", { scale: 0, duration: 0.6, ease: "power3.out", stagger: 0.18, delay: 0.35, scrollTrigger: st("#mList", "top 85%") });
+        {
+          const list = $("#mList"),
+            q = (sel) => $$(sel, list),
+            lines = q(".mln"),
+            dots = q(".mdot"),
+            pop = { scale: 1, opacity: 1, duration: 0.7, ease: "expo.out" },
+            draw = (d) => ({ strokeDashoffset: 0, opacity: 1, duration: d, ease: "power2.inOut" });
+          // before the stories
+          gsap.set(lines, { "--p": 0 });
+          gsap.set(dots, { "--on": 0 });
+          gsap.set(q(".wv"), { opacity: 0, scale: 0.6, svgOrigin: "66 48" });
+          gsap.set(q(".ht"), { opacity: 0, scale: 0.3, y: 22, x: -16 });
+          gsap.set(q(".bb"), { opacity: 0, scale: 0.3, svgOrigin: "80 50" });
+          gsap.set(q(".ok"), { opacity: 0 });
+          gsap.set(q(".tk, .ln"), { strokeDasharray: 1, strokeDashoffset: 1, opacity: 0 });
+          gsap.set(q(".day"), { opacity: 0, scale: 0.3, svgOrigin: "72 69" });
+          gsap.set(q(".pt"), { opacity: 0, scale: 0.7, svgOrigin: "60 86" });
+          gsap.set(q(".bd"), { opacity: 0, scale: 0.3, svgOrigin: "94 26" });
+          gsap.set(q(".bar"), { scaleY: 0.25, transformOrigin: "50% 100%" });
+          gsap.set(q(".ah"), { opacity: 0 });
+          gsap.set(q(".cn"), { opacity: 0, scale: 0.3, svgOrigin: "100 18" });
+          const tk = (n) => q(".mstep")[n].querySelector(".tk"),
+            stories = [
+              // the megaphone calls out, its waves travel, and a heart comes back
+              () =>
+                gsap
+                  .timeline()
+                  .to(q(".mg"), { keyframes: { rotation: [0, 7, -10, -6, -10, -6, -10, 0] }, svgOrigin: "34 60", duration: 1.9, ease: "sine.inOut" }, 0)
+                  .to(q(".wv"), { scale: 1, duration: 0.6, ease: "expo.out", stagger: 0.12 }, 0.35)
+                  .to(q(".wv"), { keyframes: { opacity: [0, 1, 0.15, 1, 0.15, 1] }, duration: 1.5, ease: "none", stagger: 0.12 }, 0.35)
+                  .to(q(".ht"), { ...pop, x: 0, y: 0, duration: 1 }, 1.5),
+              // the headset rings, the conversation starts, and it turns into a yes
+              () =>
+                gsap
+                  .timeline()
+                  .to(q(".hs"), { keyframes: { rotation: [0, -8, 7, -5, 3, 0] }, svgOrigin: "42 50", duration: 0.9, ease: "sine.inOut" }, 0)
+                  .to(q(".bb"), pop, 0.55)
+                  .to(q(".dt"), { keyframes: { y: [0, -5, 0] }, duration: 0.45, ease: "sine.inOut", stagger: 0.12, repeat: 1 }, 0.85)
+                  .to(q(".dts"), { opacity: 0, duration: 0.25 }, 2)
+                  .to(q(".ok"), { opacity: 1, duration: 0.4 }, 2)
+                  .to(q(".bb"), { keyframes: { scale: [1, 1.12, 1] }, duration: 0.6, ease: "sine.inOut" }, 2)
+                  .to(tk(1), draw(0.5), 2.15),
+              // the calendar looks through the days, and one is booked
+              () =>
+                gsap
+                  .timeline()
+                  .to(q(".cell"), { keyframes: { opacity: [1, 0.25, 1] }, duration: 0.4, ease: "sine.inOut", stagger: 0.11 }, 0)
+                  .to(q(".day"), pop, 1.05)
+                  .to(q(".cl"), { keyframes: { y: [0, 3, 0] }, duration: 0.5, ease: "sine.inOut" }, 1.1)
+                  .to(tk(2), draw(0.5), 1.3),
+              // the clinic's door opens, and the patient is there
+              () =>
+                gsap
+                  .timeline()
+                  .to(q(".dr"), { scaleX: 0.24, skewY: 7, svgOrigin: "38 51", duration: 1, ease: "power3.inOut" }, 0)
+                  .to(q(".pt"), { scale: 1, opacity: 1, duration: 0.9, ease: "power3.out" }, 0.55)
+                  .to(q(".pt"), { keyframes: { y: [0, -3, 0] }, duration: 0.5, ease: "sine.inOut" }, 1.35)
+                  .to(q(".bd"), pop, 1.4)
+                  .to(tk(3), draw(0.5), 1.6),
+              // the bars grow, the line climbs over them, and it pays
+              () =>
+                gsap
+                  .timeline()
+                  .to(q(".bar"), { scaleY: 1, duration: 0.8, ease: "expo.out", stagger: 0.1 }, 0)
+                  .to(q(".ln"), draw(0.9), 0.6)
+                  .to(q(".ah"), { opacity: 1, duration: 0.25 }, 1.4)
+                  .to(q(".cn"), pop, 1.5)
+                  .to(q(".cn"), { keyframes: { scaleX: [1, -1, 1] }, duration: 1.1, ease: "sine.inOut" }, 2),
+            ];
+          const run = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.5 });
+          run.to(dots[0], { "--on": 1, duration: 0.4, ease: "power3.out" });
+          stories.forEach((f, i) => {
+            run.add(f(), i ? "<" : ">-0.2");
+            if (!lines[i]) return;
+            run.to(lines[i], { "--p": 1, duration: 1, ease: "power2.inOut" }, ">-0.35").to(dots[i + 1], { "--on": 1, duration: 0.4, ease: "power3.out" }, ">-0.12");
+          });
+          // the rest, then the results fade, the door closes and the bars settle for the next round
+          run
+            .to(q(".wv, .ht, .bb, .day, .pt, .bd, .ln, .ah, .cn, .mln i"), { opacity: 0, duration: 0.7, ease: "power2.inOut" }, "+=2.8")
+            .to(dots, { "--on": 0, duration: 0.7, ease: "power2.inOut" }, "<")
+            .to(q(".dr"), { scaleX: 1, skewY: 0, duration: 0.7, ease: "power2.inOut" }, "<")
+            .to(q(".bar"), { scaleY: 0.25, duration: 0.7, ease: "power2.inOut" }, "<");
+          ScrollTrigger.create({ trigger: list, start: "top 72%", end: "bottom 12%", onToggle: (t) => (t.isActive ? gsap.delayedCall(run.time() ? 0 : 0.9, () => t.isActive && run.play()) : run.pause()) });
+        }
 
         // case studies: cards slide in from the right, renders settle
         // services: the cards rise in, row by row
