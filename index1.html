@@ -2027,108 +2027,71 @@
         margin: var(--sec-head) auto 0;
         padding-inline: var(--side);
       }
-      /* desktop: narrower cards, 26% of the content width each, the row centred under the heading, which stays on the
-         page's left edge; 32px between the cards, across and down (user 2026-12-15) */
-      @media (min-width: 1200px) {
-        .svk-grid {
-          gap: 32px;
-          max-width: calc(0.78 * (min(1920px / var(--z), 100 * var(--uvw)) - 2 * var(--side)) + 64px + 2 * var(--side));
-        }
-      }
       @media (max-width: 1199px) {
         .svk-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
-      @media (max-width: 599px) {
+      @media (max-width: 899px) {
         .svk-grid {
           grid-template-columns: minmax(0, 1fr);
         }
       }
-      /* the card (user 2026-12-08): the site's white card, the photo 6px in at the top (no bottom notch since
-         2026-12-14), the name in the photo's top-right tab, then the question, the line and the button on white */
+      /* the card, after the hero's review cards (.q) (user 2026-12-15): the name, the question and the line on the
+         left, the photo on the right, flush with the card's edges and as tall as the card, the button on it. The whole card opens
+         the service (user). On phones the photo goes on top */
       .svk-in {
-        display: flex;
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 40%;
+        grid-template-rows: auto auto 1fr;
         height: 100%;
-        padding: var(--inset);
+        overflow: hidden;
         border-radius: var(--r-card);
         background: #fff; /* no shadow (user): flat white cards on the mint, nothing for the row's edge to cut */
+        cursor: pointer;
       }
       .svk-media {
         position: relative;
-        aspect-ratio: 4 / 3; /* back to the earlier height (user 2026-12-14) */
-      }
-      .svk-ph {
-        position: absolute;
-        inset: 0;
-        overflow: hidden;
-        border-radius: var(--r-inner);
+        grid-area: 1 / 2 / -1 / 3;
         background: var(--soft);
       }
       .svk-ph img {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
       }
-      /* the service's name in a notch in the photo's top-right corner (user 2026-12-09): the "Real clinics" results tab
-         (.cs-tab) in the card's own white, two concave corners so the photo curves around it, the name in ink */
+      .svk-t,
+      .svk-q,
+      .svk-p {
+        grid-column: 1;
+        margin-inline: var(--pad-card) 20px;
+      }
+      @media (max-width: 599px) {
+        .svk-in {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: auto;
+        }
+        .svk-media {
+          grid-area: 1 / 1;
+        }
+        .svk-media {
+          aspect-ratio: 16 / 9;
+        }
+      }
       .svk-t {
-        position: absolute;
-        top: 0;
-        right: 0;
-        z-index: 2;
-        --r: 22px;
-        max-width: 90%; /* the narrower cards: names take fewer lines on laptops */
-        padding: 10px 24px 14px 26px;
-        border-bottom-left-radius: var(--r);
-        background: #fff;
-        font-size: 29px; /* the clinic cards' "$255k" tab (.cs-tab) (user 2026-12-15) */
+        margin-top: var(--pad-card);
+        text-wrap: balance;
+        font-size: 29px; /* the name itself is the headings' teal italic (.hl, 1.1em), always (user 2026-12-15) */
         font-weight: 600;
         letter-spacing: -0.035em;
         line-height: 1.12;
         color: var(--ink);
       }
-      /* the pink highlighter behind the name, as behind the clinic cards' "$255k" (.cs-tab em) (user 2026-12-15) */
-      .svk-t a {
-        padding: 0 3px;
-        margin-left: -3px;
-        color: inherit;
-        background: linear-gradient(180deg, transparent 52%, var(--acc) 52%, var(--acc) 94%, transparent 94%);
-        -webkit-box-decoration-break: clone;
-        box-decoration-break: clone;
-      }
-      .svk-t::before,
-      .svk-t::after {
-        content: "";
-        position: absolute;
-        width: var(--r);
-        height: var(--r);
-        background: radial-gradient(circle at 0 100%, transparent calc(var(--r) - 0.5px), #fff calc(var(--r) + 0.5px));
-      }
-      .svk-t::before {
-        top: var(--inset); /* the photo's top edge (the card's inset) */
-        right: calc(100% - 1px);
-        width: calc(var(--r) + 1px);
-      }
-      .svk-t::after {
-        top: calc(100% - 1px);
-        right: var(--inset); /* the photo's right edge */
-        height: calc(var(--r) + 1px);
-      }
-      /* the whole card opens the service (user), and so does its "View details" button */
-      .svk-in {
-        position: relative;
-        overflow: hidden; /* the card's own corner clips the tab, as on the clinic cards */
-        cursor: pointer;
-      }
-      .svk-q,
-      .svk-p {
-        margin-inline: calc(var(--pad-card) - var(--inset));
-      }
       /* the question: the hero reviews' name (.q-who b) */
       .svk-q {
-        margin-top: 18px;
+        margin-top: 16px;
         font-size: var(--fs-h5);
         font-weight: 600;
         letter-spacing: -0.02em;
@@ -2137,27 +2100,55 @@
       }
       /* the line: the hero reviews' quote (.q blockquote) */
       .svk-p {
-        margin-top: 12px;
-        margin-bottom: calc(var(--pad-card) - var(--inset));
+        margin-top: 10px;
+        margin-bottom: var(--pad-card);
         font-size: var(--fs-body);
         line-height: 1.6;
         color: var(--body);
       }
-      /* "View details" (user 2026-12-15): the site's black CTA, compact, on the card's foot so the row's buttons line up */
+      /* opens the service: the hero review cards' play button (.q-play) with an arrow, on the photo, bottom right
+         (user 2026-12-15: no words, only the arrow; the link's aria-label says the rest) */
       .svk-go.cta {
-        align-self: flex-start;
-        margin: auto calc(var(--pad-card) - var(--inset)) calc(var(--pad-card) - var(--inset));
+        z-index: 1;
+        grid-area: 1 / 2 / -1 / 3;
+        place-self: end;
+        justify-content: center;
+        margin: 12px;
+        width: var(--btn);
         height: var(--btn);
-        padding: 0 6px 0 20px;
-        gap: 14px;
-        font-size: var(--fs-small);
+        padding: 0;
+        box-shadow: 0 10px 24px -10px rgba(13, 19, 18, 0.45);
+        transition:
+          transform 0.4s var(--ease),
+          background-color 0.3s;
       }
       .svk-go .cta-i {
-        width: 36px;
-        height: 36px;
+        width: 100%;
+        height: 100%;
+        background: none;
+        color: var(--ink);
+        transition: color 0.3s;
       }
       .svk-go .cta-i i {
-        font-size: 15px;
+        font-size: 19px;
+      }
+      /* hovering the card: the circle turns teal (user 2026-12-15) */
+      @media (hover: hover) {
+        .svk-in:hover .svk-go.cta {
+          background: var(--teal);
+        }
+        .svk-in:hover .svk-go .cta-i {
+          background: none;
+          color: #fff;
+        }
+        .svk-go.cta:hover {
+          transform: scale(1.1);
+        }
+      }
+      @media (max-width: 599px) {
+        .svk-go.cta {
+          grid-area: 1 / 1;
+        }
       }
       .arw {
         display: flex;
@@ -5265,7 +5256,7 @@
 
       <!-- ============ 3. SERVICES: ALL SEVEN SERVICES IN ONE GRID (client 2026-12-08: every service on one screen, no arrows
            to click; replaces the carousel). Elementor: Container > Heading + Loop Grid over Services (photo, icon, name,
-           question, text, link). Each white card holds its photo 6px in, the icon tile in the photo's bottom-left notch. -->
+           question, text, link). Each white card: text on the left, the photo on the right (the hero's review card). -->
       <section class="svk-sec" id="services" aria-labelledby="svk-title">
         <span id="treatments" class="sr-anchor"></span>
         <div class="svk-head">
@@ -5277,68 +5268,68 @@
         <div class="svk-grid" id="vGrid">
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a href="dental-marketing.html">Dental Marketing</a></h3>
+              <h3 class="svk-t"><a class="hl" href="dental-marketing.html">Dental Marketing</a></h3>
               <div class="svk-media">
-                <div class="svk-ph"><img src="assets/img/siteimages/dental-marketing.webp" alt="" width="1280" height="720" style="object-position: 52% 40%" loading="lazy" decoding="async" /></div>
+                <div class="svk-ph"><img src="assets/img/siteimages/dental-marketing.webp" alt="" width="1280" height="720" style="object-position: 39% 50%" loading="lazy" decoding="async" /></div>
               </div>
               <p class="svk-q">Need more patients?</p>
               <p class="svk-p">We create and manage targeted Google and Meta advertising campaigns to attract patients for the treatments you want to grow.</p>
-              <a class="cta svk-go" href="dental-marketing.html" aria-label="View details: Dental Marketing"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
+              <a class="cta light svk-go" href="dental-marketing.html" aria-label="View details: Dental Marketing"><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a href="dental-video-marketing.html">Dental Video Marketing</a></h3>
+              <h3 class="svk-t"><a class="hl" href="dental-video-marketing.html">Dental Video Marketing</a></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/siteimages/dental-video-marketing.webp" alt="" width="3840" height="2560" style="object-position: 50% 55%" loading="lazy" decoding="async" /></div>
               </div>
               <p class="svk-q">Want to stand out and build patient trust?</p>
               <p class="svk-p">Our professional production team comes to your practice and handles everything from script development to filming and editing, creating original content that showcases your expertise.</p>
-              <a class="cta svk-go" href="dental-video-marketing.html" aria-label="View details: Dental Video Marketing"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
+              <a class="cta light svk-go" href="dental-video-marketing.html" aria-label="View details: Dental Video Marketing"><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a href="dental-seo.html">Dental SEO &amp; AI SEO</a></h3>
+              <h3 class="svk-t"><a class="hl" href="dental-seo.html">Dental SEO &amp; AI SEO</a></h3>
               <div class="svk-media">
-                <div class="svk-ph"><img src="assets/img/siteimages/dental-seo.webp" alt="" width="1280" height="720" style="object-position: 60% 40%" loading="lazy" decoding="async" /></div>
+                <div class="svk-ph"><img src="assets/img/siteimages/dental-seo.webp" alt="" width="1280" height="720" style="object-position: 64% 50%" loading="lazy" decoding="async" /></div>
               </div>
               <p class="svk-q">Want more patients to find you organically?</p>
               <p class="svk-p">We strengthen your online visibility across Google Search, Maps and AI-powered search platforms, helping prospective patients discover your practice.</p>
-              <a class="cta svk-go" href="dental-seo.html" aria-label="View details: Dental SEO &amp; AI SEO"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
+              <a class="cta light svk-go" href="dental-seo.html" aria-label="View details: Dental SEO &amp; AI SEO"><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a href="dental-website-design.html">Dental Website Design</a></h3>
+              <h3 class="svk-t"><a class="hl" href="dental-website-design.html">Dental Website Design</a></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/svc/dental-website-design-card.webp" alt="" width="1920" height="1280" style="object-position: 50% 50%" loading="lazy" decoding="async" /></div>
               </div>
               <p class="svk-q">Is your website turning visitors into patients?</p>
               <p class="svk-p">We design and build professional, patient-focused websites that establish trust, showcase your treatments and generate more appointment inquiries.</p>
-              <a class="cta svk-go" href="dental-website-design.html" aria-label="View details: Dental Website Design"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
+              <a class="cta light svk-go" href="dental-website-design.html" aria-label="View details: Dental Website Design"><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a href="dental-call-centre.html">Dental Call Centre</a></h3>
+              <h3 class="svk-t"><a class="hl" href="dental-call-centre.html">Dental Call Centre</a></h3>
               <div class="svk-media">
-                <div class="svk-ph"><img src="assets/img/svc/dental-call-centre-card.webp" alt="" width="1920" height="1282" style="object-position: 68% 40%" loading="lazy" decoding="async" /></div>
+                <div class="svk-ph"><img src="assets/img/svc/dental-call-centre-card.webp" alt="" width="1920" height="1282" style="object-position: 74% 50%" loading="lazy" decoding="async" /></div>
               </div>
               <p class="svk-q">Don’t have time to chase leads?</p>
               <p class="svk-p">Our dedicated in-house call centre handles patient inquiries, qualification, ongoing follow-up and appointment booking directly into your schedule.</p>
-              <a class="cta svk-go" href="dental-call-centre.html" aria-label="View details: Dental Call Centre"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
+              <a class="cta light svk-go" href="dental-call-centre.html" aria-label="View details: Dental Call Centre"><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a href="treatment-coordinator-training.html">Treatment Coordinator Training</a></h3>
+              <h3 class="svk-t"><a class="hl" href="treatment-coordinator-training.html">Coordinator Training</a></h3>
               <div class="svk-media">
-                <div class="svk-ph"><img src="assets/img/siteimages/treatment-coordinator-training.webp" alt="" width="1280" height="720" style="object-position: 50% 30%" loading="lazy" decoding="async" /></div>
+                <div class="svk-ph"><img src="assets/img/siteimages/treatment-coordinator-training.webp" alt="" width="1280" height="720" style="object-position: 47% 50%" loading="lazy" decoding="async" /></div>
               </div>
               <p class="svk-q">Want more patients to accept treatment?</p>
               <p class="svk-p">We help your team communicate treatment value, navigate patient objections and confidently guide patients toward treatment acceptance.</p>
-              <a class="cta svk-go" href="treatment-coordinator-training.html" aria-label="View details: Treatment Coordinator Training"><span class="cta-t">View details</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
+              <a class="cta light svk-go" href="treatment-coordinator-training.html" aria-label="View details: Coordinator Training"><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
           </article>
         </div>
