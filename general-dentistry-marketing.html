@@ -3920,7 +3920,7 @@
          Row 3 (#more): the statement and the CTA on the left, a checklist on the right. */
       .svh {
         position: relative;
-        --fs-h1: clamp(38px, calc(4.2 * var(--uvw)), 68px); /* the home hero's size */
+        --fs-h1: var(--fs-h2); /* the home hero's headline: the section heading size (user) */
         padding: clamp(118px, calc(16 * var(--uvh)), 150px) 0 var(--sec-y); /* every section ends with --sec-y, as on the home page */
         background: radial-gradient(30% 26% at 84% 12%, rgba(255, 191, 215, 0.34), transparent 70%);
       }
@@ -3928,11 +3928,9 @@
         max-width: var(--max);
         margin-inline: auto;
       }
+      /* row 1, centred (user): the headline, the intro under it, the button under that; no label */
       .svh-top {
-        display: grid;
-        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-        gap: 40px clamp(40px, calc(6 * var(--uvw)), 120px);
-        align-items: start;
+        text-align: center;
       }
       /* the small label with a pink dot (row 1 and row 3) */
       .eyb {
@@ -3954,13 +3952,19 @@
         margin-bottom: 22px;
       }
       .svh-txt {
-        padding-top: calc(var(--fs-small) * 1.4 + 22px); /* level with the H1, under the label */
+        max-width: 46rem;
+        margin: 28px auto 0;
       }
-      /* the same as the home hero's subline (.h-side p): lead size, 1.45, grey */
+      /* the same as the home hero's subline (.h-sub): lead size, 1.45, --body; plain ink on desktop (user) */
       .svh-txt p {
         font-size: var(--fs-lead);
         line-height: 1.45;
-        color: var(--grey);
+        color: var(--body);
+      }
+      @media (min-width: 1200px) {
+        .svh-txt p {
+          color: var(--ink);
+        }
       }
       .svh-txt p + p {
         margin-top: 18px;
@@ -4337,13 +4341,8 @@
       }
 
       @media (max-width: 1199px) {
-        .svh-top,
         .svs {
           grid-template-columns: 1fr;
-        }
-        .svh-txt {
-          padding-top: 0;
-          max-width: 640px;
         }
         .hp-g {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4351,8 +4350,8 @@
       }
       @media (max-width: 899px) {
         /* phones: the headline keeps its two lines; the statement's label sits above it instead of in its indent */
-        .svh {
-          --fs-h1: clamp(28px, 7.8vw, 38px);
+        .svh-txt {
+          margin-top: 16px;
         }
         .svb {
           height: auto;
@@ -4580,7 +4579,6 @@
           <div class="svh-in">
             <div class="svh-top">
               <div>
-                <p class="eyb">General Dentistry &amp; New Patient Marketing</p>
                 <h1 class="t-h1" id="svc-title">
                   <span class="ln-m"><span>Grow your patient base.</span></span>
                   <span class="ln-m"><span>Build a thriving <span class="hl">dental practice.</span></span></span>
@@ -4594,7 +4592,7 @@
             </div>
             <div class="svb-w">
             <div class="svb" id="svb">
-              <div class="svb-img"><img src="assets/img/clients/wye-photo.webp" alt="A dental clinic team outdoors" width="2048" height="1066" style="--pos: 50% 40%; --pos-m: 50% 40%" fetchpriority="high" decoding="async" /></div>
+              <div class="svb-img"><img src="assets/img/services/general-dentistry.webp" alt="A smiling patient in the dental chair" width="1280" height="720" style="--pos: 55% 35%; --pos-m: 55% 35%" fetchpriority="high" decoding="async" /></div>
               <div class="h-stat svb-stat">
                 <div class="h-num"><b><em>5,000+</em></b><small>Consultations attended</small></div>
                 <div class="h-num"><b><em>$10M+</em></b><small>In accepted treatment</small></div>
@@ -4606,9 +4604,6 @@
             <div class="svs" id="more">
               <div class="svs-l">
                 <p class="svs-q">A new patient is worth more than their <span class="hl">first appointment.</span></p>
-                <p class="svs-p">Do you know the first-visit, annual and lifetime value of a new patient at your practice?</p>
-                <p class="svs-p">Every new patient represents an opportunity to build a long-term relationship, generate recurring treatment revenue and attract additional patients through referrals.</p>
-                <p class="svs-p">Our focus isn’t simply filling your schedule today. It’s helping you build a loyal patient base that supports the long-term growth of your practice.</p>
                 <a class="cta mag" href="index.html#contact"><span class="cta-t">Book a Strategy Call</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
               </div>
               <div>
@@ -4638,6 +4633,9 @@
                   <span class="ln-m"><span>From local awareness to</span></span>
                   <span class="ln-m"><span>long-term <span class="hl">patients.</span></span></span>
                 </h2>
+                <p class="svs-p">Do you know the first-visit, annual and lifetime value of a new patient at your practice?</p>
+                <p class="svs-p">Every new patient represents an opportunity to build a long-term relationship, generate recurring treatment revenue and attract additional patients through referrals.</p>
+                <p class="svs-p">Our focus isn’t simply filling your schedule today. It’s helping you build a loyal patient base that supports the long-term growth of your practice.</p>
               </div>
               <a class="cta mag" href="index.html#contact"><span class="cta-t">Book a Strategy Call</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
@@ -5241,7 +5239,6 @@
         gsap
           .timeline()
           .from(".nav > *", { y: -16, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.07 }, 0)
-          .from(".svh-top .eyb", { y: 14, opacity: 0, duration: 0.9, ease: "power3.out" }, 0.1)
           .from("#svc-title .ln-m > span", { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09 }, 0.15)
           .from(".svh-txt p", { y: 18, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.1 }, 0.4)
           .from(".svb", { y: 60, opacity: 0, duration: 1.3, ease: "expo.out" }, 0.45)
@@ -5252,7 +5249,7 @@
         $$(".t-h2").forEach((h) => gsap.from($$(".ln-m > span", h), { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09, scrollTrigger: st(h, "top 86%") }));
         $$(".sh-rule").forEach((r) => gsap.from(r, { scaleX: 0, duration: 1.4, ease: "expo.inOut", scrollTrigger: st(r, "top 90%") }));
 
-        gsap.from([".help-hd .eyb", ".help-hd .cta"], { y: 16, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1, scrollTrigger: st(".help-hd", "top 88%") });
+        gsap.from([".help-hd .eyb", ".help-hd .svs-p", ".help-hd .cta"], { y: 16, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1, scrollTrigger: st(".help-hd", "top 88%") });
         gsap.set(".hp", { opacity: 0, y: 50 });
         ScrollTrigger.batch(".hp", { start: "top 94%", once: true, onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, clearProps: "opacity,transform" }) });
 

@@ -3914,7 +3914,7 @@
          Row 3 (#more): the statement and the CTA on the left, a checklist on the right. */
       .svh {
         position: relative;
-        --fs-h1: clamp(38px, calc(4.2 * var(--uvw)), 68px); /* the home hero's size */
+        --fs-h1: var(--fs-h2); /* the home hero's headline: the section heading size (user) */
         padding: clamp(118px, calc(16 * var(--uvh)), 150px) 0 var(--sec-y); /* every section ends with --sec-y, as on the home page */
         background: radial-gradient(30% 26% at 84% 12%, rgba(255, 191, 215, 0.34), transparent 70%);
       }
@@ -3922,11 +3922,9 @@
         max-width: var(--max);
         margin-inline: auto;
       }
+      /* row 1, centred (user): the headline, the intro under it, the button under that; no label */
       .svh-top {
-        display: grid;
-        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-        gap: 40px clamp(40px, calc(6 * var(--uvw)), 120px);
-        align-items: start;
+        text-align: center;
       }
       /* the small label with a pink dot (row 1 and row 3) */
       .eyb {
@@ -3948,13 +3946,19 @@
         margin-bottom: 22px;
       }
       .svh-txt {
-        padding-top: calc(var(--fs-small) * 1.4 + 22px); /* level with the H1, under the label */
+        max-width: 46rem;
+        margin: 28px auto 0;
       }
-      /* the same as the home hero's subline (.h-side p): lead size, 1.45, grey */
+      /* the same as the home hero's subline (.h-sub): lead size, 1.45, --body; plain ink on desktop (user) */
       .svh-txt p {
         font-size: var(--fs-lead);
         line-height: 1.45;
-        color: var(--grey);
+        color: var(--body);
+      }
+      @media (min-width: 1200px) {
+        .svh-txt p {
+          color: var(--ink);
+        }
       }
       .svh-txt p + p {
         margin-top: 18px;
@@ -4011,11 +4015,17 @@
       }
       /* row 3 (#more): the statement and its CTA on the left, the checklist on the right (no label: user request) */
       .svs {
-        display: grid;
-        grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-        gap: 48px clamp(40px, calc(6 * var(--uvw)), 120px);
-        align-items: start;
         padding-top: var(--sec-y);
+      }
+      /* the statement left, its CTA right on the baseline (the help head's layout) */
+      .svs-l {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 32px;
+      }
+      .svs-q {
+        max-width: 15em;
       }
       .svs-q {
         font-size: var(--fs-h2); /* the home section headings' size */
@@ -4035,7 +4045,25 @@
         color: var(--grey);
       }
       .svs-l .cta {
-        margin-top: 36px;
+        flex: none;
+      }
+      .svs-r {
+        margin-top: var(--sec-head);
+      }
+      /* the blog page's numbers bar (user request): glass pill, teal icons, bold line over a small one.
+         Five items at most, so it stays one calm row on desktop. */
+      .svs-bar {
+        margin-top: 16px;
+        padding: 20px 6px;
+      }
+      .svs-bar b {
+        font-size: var(--fs-h5);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+      }
+      .svs-bar i {
+        color: var(--teal);
       }
       .ck-cap {
         font-size: var(--fs-small);
@@ -4323,13 +4351,17 @@
       }
 
       @media (max-width: 1199px) {
-        .svh-top,
-        .svs {
-          grid-template-columns: 1fr;
+        .svs-bar {
+          flex-wrap: wrap;
+          row-gap: 18px;
         }
-        .svh-txt {
-          padding-top: 0;
-          max-width: 640px;
+        .svs-bar li {
+          flex: 1 1 30%;
+          justify-content: flex-start;
+          padding: 0 18px;
+        }
+        .svs-bar li + li {
+          border-left: 0;
         }
         .hp-g {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4337,8 +4369,8 @@
       }
       @media (max-width: 899px) {
         /* phones: the headline keeps its two lines; the statement's label sits above it instead of in its indent */
-        .svh {
-          --fs-h1: clamp(28px, 7.8vw, 38px);
+        .svh-txt {
+          margin-top: 16px;
         }
         .svb {
           height: auto;
@@ -4367,9 +4399,14 @@
           right: 12px;
           bottom: 12px;
         }
-        .help-hd {
+        .help-hd,
+        .svs-l {
           flex-direction: column;
           align-items: flex-start;
+        }
+        .svs-bar li {
+          flex-basis: 100%; /* the labels are long: one per row reads as a tidy list */
+          padding: 0 14px;
         }
         .hp-g {
           grid-template-columns: 1fr;
@@ -4566,7 +4603,6 @@
           <div class="svh-in">
             <div class="svh-top">
               <div>
-                <p class="eyb">Dental Website Design</p>
                 <h1 class="t-h1" id="svc-title">
                   <span class="ln-m"><span>Websites that turn</span></span>
                   <span class="ln-m"><span>visitors into <span class="hl">patients.</span></span></span>
@@ -4592,22 +4628,17 @@
             <div class="svs" id="more">
               <div class="svs-l">
                 <p class="svs-q">How many patients visit your website and leave <span class="hl">without booking?</span></p>
-                <p class="svs-p">Your website should do more than showcase your practice. It should answer patients’ questions, build confidence in your team and encourage them to take the next step.</p>
-                <p class="svs-p">We create websites that turn patient interest into appointment opportunities while positioning your practice as a trusted provider.</p>
                 <a class="cta mag" href="index.html#contact"><span class="cta-t">Book a Strategy Call</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
               </div>
-              <div>
+              <!-- Elementor: Repeater (icon, bold line, small line) in the blog page's numbers-bar style. Max 5 items. -->
+              <div class="svs-r">
                 <p class="ck-cap">What we handle</p>
-                <ul class="ck">
-                  <li><i class="ph-bold ph-check" aria-hidden="true"></i>Custom dental website design</li>
-                  <li><i class="ph-bold ph-check" aria-hidden="true"></i>Professional copywriting</li>
-                  <li><i class="ph-bold ph-check" aria-hidden="true"></i>Treatment-specific pages</li>
-                  <li><i class="ph-bold ph-check" aria-hidden="true"></i>Mobile-first development</li>
-                  <li><i class="ph-bold ph-check" aria-hidden="true"></i>Website speed optimization</li>
-                  <li><i class="ph-bold ph-check" aria-hidden="true"></i>Online booking and patient inquiry forms</li>
-                  <li><i class="ph-bold ph-check" aria-hidden="true"></i>SEO and AI search foundations</li>
-                  <li><i class="ph-bold ph-check" aria-hidden="true"></i>Analytics and conversion tracking</li>
-                  <li><i class="ph-bold ph-check" aria-hidden="true"></i>Website maintenance and support</li>
+                <ul class="h-badges svs-bar" aria-label="What we handle">
+                  <li><i class="ph-fill ph-paint-brush" aria-hidden="true"></i><span><b>Custom design</b> Dental website</span></li>
+                  <li><i class="ph-fill ph-pen-nib" aria-hidden="true"></i><span><b>Professional</b> Copywriting</span></li>
+                  <li><i class="ph-fill ph-device-mobile" aria-hidden="true"></i><span><b>Mobile-first</b> Development</span></li>
+                  <li><i class="ph-fill ph-calendar-check" aria-hidden="true"></i><span><b>Online booking</b> And patient inquiry forms</span></li>
+                  <li><i class="ph-fill ph-magnifying-glass" aria-hidden="true"></i><span><b>SEO &amp; AI search</b> Foundations</span></li>
                 </ul>
               </div>
             </div>
@@ -4629,6 +4660,8 @@
                   <span class="ln-m"><span>Designed to build trust.</span></span>
                   <span class="ln-m"><span>Built to <span class="hl">convert.</span></span></span>
                 </h2>
+                <p class="svs-p">Your website should do more than showcase your practice. It should answer patients’ questions, build confidence in your team and encourage them to take the next step.</p>
+                <p class="svs-p">We create websites that turn patient interest into appointment opportunities while positioning your practice as a trusted provider.</p>
               </div>
               <a class="cta mag" href="index.html#contact"><span class="cta-t">Book a Strategy Call</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
             </div>
@@ -5232,18 +5265,17 @@
         gsap
           .timeline()
           .from(".nav > *", { y: -16, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.07 }, 0)
-          .from(".svh-top .eyb", { y: 14, opacity: 0, duration: 0.9, ease: "power3.out" }, 0.1)
           .from("#svc-title .ln-m > span", { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09 }, 0.15)
           .from(".svh-txt p", { y: 18, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.1 }, 0.4)
           .from(".svb", { y: 60, opacity: 0, duration: 1.3, ease: "expo.out" }, 0.45)
           .from(".svb-img img", { scale: 1.25, duration: 1.8, ease: "expo.out" }, 0.45)
           .from([".svb-tab", ".svb-stat"], { y: 16, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1 }, 1);
 
-        gsap.from([".svs-l > *", ".svs > div:last-child > *"], { y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".svs", "top 86%") });
+        gsap.from([".svs-l > *", ".svs-r > *"], { y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".svs", "top 86%") });
         $$(".t-h2").forEach((h) => gsap.from($$(".ln-m > span", h), { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09, scrollTrigger: st(h, "top 86%") }));
         $$(".sh-rule").forEach((r) => gsap.from(r, { scaleX: 0, duration: 1.4, ease: "expo.inOut", scrollTrigger: st(r, "top 90%") }));
 
-        gsap.from([".help-hd .eyb", ".help-hd .cta"], { y: 16, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1, scrollTrigger: st(".help-hd", "top 88%") });
+        gsap.from([".help-hd .eyb", ".help-hd .svs-p", ".help-hd .cta"], { y: 16, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1, scrollTrigger: st(".help-hd", "top 88%") });
         gsap.set(".hp", { opacity: 0, y: 50 });
         ScrollTrigger.batch(".hp", { start: "top 94%", once: true, onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, clearProps: "opacity,transform" }) });
 
