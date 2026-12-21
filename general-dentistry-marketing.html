@@ -4471,6 +4471,13 @@
           font-size: 29px;
         }
       }
+      /* tablets: the hero photo keeps a calm 16:9 (the desktop height made a thin strip at 1024, the phone 4:5 a tower at 768) */
+      @media (min-width: 600px) and (max-width: 1199px) {
+        .svh .svb {
+          height: auto;
+          aspect-ratio: 16 / 9;
+        }
+      }
     </style>
   </head>
   <body>

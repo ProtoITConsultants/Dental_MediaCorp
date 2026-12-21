@@ -4376,12 +4376,13 @@
       }
 
       @media (max-width: 1199px) {
+        /* tablets: the bar becomes tidy columns, so a short last row still lines up under the one above */
         .svs-bar {
-          flex-wrap: wrap;
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
           row-gap: 18px;
         }
         .svs-bar li {
-          flex: 1 1 30%;
           justify-content: flex-start;
           padding: 0 18px;
         }
@@ -4429,8 +4430,10 @@
           flex-direction: column;
           align-items: flex-start;
         }
+        .svs-bar {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
         .svs-bar li {
-          flex-basis: 100%; /* the labels are long: one per row reads as a tidy list */
           padding: 0 14px;
         }
         .hp-g {
@@ -4483,6 +4486,19 @@
           height: 52px;
           border-radius: 12px; /* 24%, as on desktop */
           font-size: 29px;
+        }
+      }
+      /* tablets: the hero photo keeps a calm 16:9 (the desktop height made a thin strip at 1024, the phone 4:5 a tower at 768) */
+      @media (min-width: 600px) and (max-width: 1199px) {
+        .svh .svb {
+          height: auto;
+          aspect-ratio: 16 / 9;
+        }
+      }
+      /* phones: the labels are long, one per row reads as a tidy list */
+      @media (max-width: 599px) {
+        .svs-bar {
+          grid-template-columns: 1fr;
         }
       }
     </style>
