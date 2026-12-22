@@ -4145,10 +4145,17 @@
         column-gap: clamp(24px, calc(2.4 * var(--uvw)), 48px);
         margin-top: var(--sec-head);
       }
-      /* this page has four steps: two rows of two, so none is left alone */
+      /* the same on every service page (user): three in a row; a card left alone on the last row sits in the middle */
       @media (min-width: 1200px) {
-        .hp-g {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+        .hp-g > .hp:last-child:nth-child(3n + 1) {
+          grid-column: 2;
+        }
+      }
+      @media (min-width: 900px) and (max-width: 1199px) {
+        .hp-g > .hp:last-child:nth-child(odd) {
+          grid-column: 1 / -1;
+          justify-self: center;
+          width: calc((100% - clamp(24px, calc(2.4 * var(--uvw)), 48px)) / 2);
         }
       }
       .hp {
@@ -4172,31 +4179,30 @@
         transform: scaleX(1);
         transform-origin: left;
       }
-      /* the DMC Method's sizes (user request): the tile is as tall as a step number (--fs-stat), the title is a step
-         title (--fs-list), the line is the step text (--fs-lead, 1.45, --body). Icons: Phosphor Fill (solid, modern; duotone read as thin outlines on the green tile). */
+      /* the DMC Method's sizes (user request): the tile is 1.5x the card title, the title is a card
+         title (--fs-h3), the line is the step text (--fs-lead, 1.45, --body). Icons: Phosphor Fill (solid, modern; duotone read as thin outlines on the green tile). */
       .hp-i {
         display: grid;
         flex: none;
         place-items: center;
-        width: var(--fs-stat);
-        height: var(--fs-stat);
-        border-radius: calc(var(--fs-stat) * 0.24); /* crisp rounded square (user: 38% was too round) */
+        width: calc(var(--fs-h3) * 1.5); /* sized to the card title (--fs-h3) beside it (user) */
+        height: calc(var(--fs-h3) * 1.5);
+        border-radius: calc(var(--fs-h3) * 0.36); /* crisp rounded square, 24% (user: 38% was too round) */
         background: var(--teal-3);
         color: var(--ink);
-        font-size: calc(var(--fs-stat) * 0.56);
+        font-size: calc(var(--fs-h3) * 0.84);
       }
       .hp h3 {
         display: flex;
         align-items: center;
         gap: clamp(14px, calc(1.2 * var(--uvw)), 22px);
-        font-size: var(--fs-list);
+        font-size: var(--fs-h3); /* card titles (user) */
         font-weight: 600;
         letter-spacing: -0.035em;
         line-height: 1.09;
       }
       .hp p {
-        max-width: 34rem;
-        margin-top: 14px;
+        margin-top: 14px; /* the full card width, as the title (user) */
         font-size: var(--fs-lead); /* the same as the hero text (.svh-txt p) */
         line-height: 1.45;
         color: var(--grey);
@@ -4485,12 +4491,6 @@
         .hp {
           padding: 32px 0;
         }
-        .hp-i {
-          width: 52px;
-          height: 52px;
-          border-radius: 12px; /* 24%, as on desktop */
-          font-size: 29px;
-        }
       }
       /* tablets: the hero photo keeps a calm 16:9 (the desktop height made a thin strip at 1024, the phone 4:5 a tower at 768) */
       @media (min-width: 600px) and (max-width: 1199px) {
@@ -4503,6 +4503,21 @@
       @media (max-width: 599px) {
         .svs-bar {
           grid-template-columns: 1fr;
+        }
+      }
+      /* every description reads like the hero's (user): lead size, 1.45, --body; plain ink on desktop */
+      .svs-p,
+      .hp p,
+      .fq-in p {
+        font-size: var(--fs-lead);
+        line-height: 1.45;
+        color: var(--body);
+      }
+      @media (min-width: 1200px) {
+        .svs-p,
+        .hp p,
+        .fq-in p {
+          color: var(--ink);
         }
       }
     </style>
