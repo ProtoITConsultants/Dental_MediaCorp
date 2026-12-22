@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Treatment Coordinator Training: More Patients Saying Yes to Treatment | Dental Media Corp</title>
+    <title>In-Clinic Training: More Patients Saying Yes to Treatment | Dental Media Corp</title>
     <meta
       name="description"
-      content="We coach your treatment coordinators to lead confident, patient-focused consultations that improve case acceptance and support practice growth."
+      content="We train your team, in your own clinic, to lead confident, patient-focused consultations that improve case acceptance and support practice growth."
     />
     <link rel="canonical" href="https://dentalmediacorp.com/treatment-coordinator-training/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#0F1716" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Dental Media Corp" />
-    <meta property="og:title" content="Treatment Coordinator Training | Dental Media Corp" />
-    <meta property="og:description" content="We coach your treatment coordinators to lead confident, patient-focused consultations that improve case acceptance and support practice growth." />
+    <meta property="og:title" content="In-Clinic Training | Dental Media Corp" />
+    <meta property="og:description" content="We train your team, in your own clinic, to lead confident, patient-focused consultations that improve case acceptance and support practice growth." />
     <meta property="og:url" content="https://dentalmediacorp.com/treatment-coordinator-training/" />
     <meta property="og:locale" content="en_CA" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -52,10 +52,10 @@
         "@graph": [
           {
             "@type": "Service",
-            "name": "Treatment Coordinator Training",
-            "serviceType": "Treatment Coordinator Training",
+            "name": "In-Clinic Training",
+            "serviceType": "In-Clinic Training",
             "url": "https://dentalmediacorp.com/treatment-coordinator-training/",
-            "description": "We coach your treatment coordinators to lead confident, patient-focused consultations that improve case acceptance and support practice growth.",
+            "description": "We train your team, in your own clinic, to lead confident, patient-focused consultations that improve case acceptance and support practice growth.",
             "provider": {
               "@type": "ProfessionalService",
               "name": "Dental Media Corp",
@@ -84,7 +84,7 @@
               {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "Treatment Coordinator Training",
+                "name": "In-Clinic Training",
                 "item": "https://dentalmediacorp.com/treatment-coordinator-training/"
               }
             ]
@@ -94,7 +94,7 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "Who is treatment coordinator training for?",
+                "name": "Who is in-clinic training for?",
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "Our training is designed for treatment coordinators, dentists and front desk team members involved in patient consultations, treatment presentations and follow-up."
@@ -126,7 +126,7 @@
               },
               {
                 "@type": "Question",
-                "name": "How long does treatment coordinator training take?",
+                "name": "How long does in-clinic training take?",
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "Training is tailored to your team’s experience, consultation process and growth objectives. We’ll recommend a training structure based on your practice’s needs."
@@ -2825,9 +2825,9 @@
         gap: 12px 40px;
         padding-top: 40px;
         border-top: 1px solid rgba(13, 19, 18, 0.12);
-        font-size: clamp(22px, calc(3.6 * var(--uvw)), 52px);
-        font-weight: 600;
-        letter-spacing: -0.035em;
+        font-size: var(--fs-h5); /* small (client): the address is there for those who need it, not a headline */
+        font-weight: 500;
+        letter-spacing: -0.01em;
         line-height: 1.1;
       }
       .f-big span {
@@ -4062,11 +4062,10 @@
       .svb-nums b em {
         padding: 0;
         background: none;
-        font-family: var(--f-accent);
-        font-style: italic;
-        font-weight: 400;
-        font-size: 1.5em; /* the figures lead (user: larger) */
-        letter-spacing: -0.01em;
+        font-style: normal; /* regular bold (client: the italic serif was hard to read) */
+        font-weight: 700;
+        font-size: 1.4em; /* the figures lead (user: larger) */
+        letter-spacing: -0.035em;
         color: var(--teal);
       }
       .svb-nums small {
@@ -4586,7 +4585,15 @@
         if (e.persisted && !location.hash) scrollTo(0, 0);
       });
       // preloader only runs when the motion stack is going to run it
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("is-pre");
+      // and only on the first page of a visit (client): moving between pages then opens each one straight away
+      {
+        let seen = false;
+        try {
+          seen = sessionStorage.getItem("dmc-pre") === "1";
+          sessionStorage.setItem("dmc-pre", "1");
+        } catch (e) {}
+        if (!seen && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("is-pre");
+      }
       // it waits for every image on the page (the lazy ones load now too), at most 8s; the ones in view are also decoded
       window.__preWait = () => {
         const imgs = [...document.images];
@@ -4646,7 +4653,7 @@
               <a href="dental-seo.html">Dental SEO &amp; AI SEO</a>
               <a href="dental-website-design.html">Dental Website Design</a>
               <a href="dental-call-centre.html">Dental Call Centre</a>
-              <a href="treatment-coordinator-training.html">Treatment Coordinator Training</a>
+              <a href="treatment-coordinator-training.html">In-Clinic Training</a>
               <a href="dental-reporting-dashboard.html">Dental Reporting Dashboard</a>
             </div>
           </div>
@@ -4690,7 +4697,7 @@
           <li><a href="dental-seo.html">Dental SEO &amp; AI SEO</a></li>
           <li><a href="dental-website-design.html">Dental Website Design</a></li>
           <li><a href="dental-call-centre.html">Dental Call Centre</a></li>
-          <li><a href="treatment-coordinator-training.html">Treatment Coordinator Training</a></li>
+          <li><a href="treatment-coordinator-training.html">In-Clinic Training</a></li>
           <li><a href="dental-reporting-dashboard.html">Dental Reporting Dashboard</a></li>
         </ul>
         <div class="mnav-rule"></div>
@@ -4724,7 +4731,7 @@
               </div>
               <div class="svh-txt">
                 <p>A successful consultation is about more than presenting a treatment plan. It’s about understanding the patient’s motivations, building trust and communicating the value of treatment.</p>
-                <p>We coach your treatment coordinators to lead confident, patient-focused consultations that improve case acceptance and support practice growth.</p>
+                <p>We train your team, in your own clinic, to lead confident, patient-focused consultations that improve case acceptance and support practice growth.</p>
                 <div class="hd-cta"><a class="cta mag" href="index.html#contact"><span class="cta-t">Book a Strategy Call</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a></div>
               </div>
             </div>
@@ -4861,13 +4868,13 @@
         <div class="wrap">
           <div class="sh">
             <h2 class="t-h2" id="faq-title">
-              <span class="ln-m"><span>Treatment coordinator training,</span></span>
+              <span class="ln-m"><span>In-clinic training,</span></span>
               <span class="sh-l2"><span class="sh-rule" aria-hidden="true"></span><span class="ln-m"><span class="hl">answered.</span></span></span>
             </h2>
           </div>
           <div class="fq-list">
             <div class="fq">
-              <h3><button class="fq-q" type="button" id="fqq01" aria-expanded="false" aria-controls="fqa01"><span class="fq-n">01</span><span class="fq-t">Who is treatment coordinator training for?</span><span class="fq-i" aria-hidden="true"><i class="ph ph-plus"></i></span></button></h3>
+              <h3><button class="fq-q" type="button" id="fqq01" aria-expanded="false" aria-controls="fqa01"><span class="fq-n">01</span><span class="fq-t">Who is in-clinic training for?</span><span class="fq-i" aria-hidden="true"><i class="ph ph-plus"></i></span></button></h3>
               <div class="fq-a" id="fqa01" role="region" aria-labelledby="fqq01"><div class="fq-in"><p>Our training is designed for treatment coordinators, dentists and front desk team members involved in patient consultations, treatment presentations and follow-up.</p></div></div>
             </div>
             <div class="fq">
@@ -4883,7 +4890,7 @@
               <div class="fq-a" id="fqa04" role="region" aria-labelledby="fqq04"><div class="fq-in"><p>Our training focuses on practical application, including role-play, real patient scenarios, consultation guides and communication techniques your team can implement immediately.</p></div></div>
             </div>
             <div class="fq">
-              <h3><button class="fq-q" type="button" id="fqq05" aria-expanded="false" aria-controls="fqa05"><span class="fq-n">05</span><span class="fq-t">How long does treatment coordinator training take?</span><span class="fq-i" aria-hidden="true"><i class="ph ph-plus"></i></span></button></h3>
+              <h3><button class="fq-q" type="button" id="fqq05" aria-expanded="false" aria-controls="fqa05"><span class="fq-n">05</span><span class="fq-t">How long does in-clinic training take?</span><span class="fq-i" aria-hidden="true"><i class="ph ph-plus"></i></span></button></h3>
               <div class="fq-a" id="fqa05" role="region" aria-labelledby="fqq05"><div class="fq-in"><p>Training is tailored to your team’s experience, consultation process and growth objectives. We’ll recommend a training structure based on your practice’s needs.</p></div></div>
             </div>
             <div class="fq">
@@ -4930,7 +4937,7 @@
           <nav aria-label="More services"><ul>
             <li><a href="dental-website-design.html">Website Design</a></li>
             <li><a href="dental-call-centre.html">Call Centre</a></li>
-            <li><a href="treatment-coordinator-training.html">Coordinator Training</a></li>
+            <li><a href="treatment-coordinator-training.html">In-Clinic Training</a></li>
           </ul></nav>
           <nav aria-label="Company"><ul>
             <li><a href="case-studies.html">Case Studies</a></li>

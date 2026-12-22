@@ -2761,9 +2761,9 @@
         gap: 12px 40px;
         padding-top: 40px;
         border-top: 1px solid rgba(13, 19, 18, 0.12);
-        font-size: clamp(22px, calc(3.6 * var(--uvw)), 52px);
-        font-weight: 600;
-        letter-spacing: -0.035em;
+        font-size: var(--fs-h5); /* small (client): the address is there for those who need it, not a headline */
+        font-weight: 500;
+        letter-spacing: -0.01em;
         line-height: 1.1;
       }
       .f-big span {
@@ -4925,7 +4925,15 @@
         if (e.persisted && !location.hash) scrollTo(0, 0);
       });
       // preloader only runs when the motion stack is going to run it
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("is-pre");
+      // and only on the first page of a visit (client): moving between pages then opens each one straight away
+      {
+        let seen = false;
+        try {
+          seen = sessionStorage.getItem("dmc-pre") === "1";
+          sessionStorage.setItem("dmc-pre", "1");
+        } catch (e) {}
+        if (!seen && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("is-pre");
+      }
       // it waits for every image on the page (the lazy ones load now too), at most 8s; the ones in view are also decoded
       window.__preWait = () => {
         const imgs = [...document.images];
@@ -4985,7 +4993,7 @@
               <a href="dental-seo.html">Dental SEO &amp; AI SEO</a>
               <a href="dental-website-design.html">Dental Website Design</a>
               <a href="dental-call-centre.html">Dental Call Centre</a>
-              <a href="treatment-coordinator-training.html">Treatment Coordinator Training</a>
+              <a href="treatment-coordinator-training.html">In-Clinic Training</a>
               <a href="dental-reporting-dashboard.html">Dental Reporting Dashboard</a>
             </div>
           </div>
@@ -5029,7 +5037,7 @@
           <li><a href="dental-seo.html">Dental SEO &amp; AI SEO</a></li>
           <li><a href="dental-website-design.html">Dental Website Design</a></li>
           <li><a href="dental-call-centre.html">Dental Call Centre</a></li>
-          <li><a href="treatment-coordinator-training.html">Treatment Coordinator Training</a></li>
+          <li><a href="treatment-coordinator-training.html">In-Clinic Training</a></li>
           <li><a href="dental-reporting-dashboard.html">Dental Reporting Dashboard</a></li>
         </ul>
         <div class="mnav-rule"></div>
@@ -5429,7 +5437,7 @@
           <nav aria-label="More services"><ul>
             <li><a href="dental-website-design.html">Website Design</a></li>
             <li><a href="dental-call-centre.html">Call Centre</a></li>
-            <li><a href="treatment-coordinator-training.html">Coordinator Training</a></li>
+            <li><a href="treatment-coordinator-training.html">In-Clinic Training</a></li>
           </ul></nav>
           <nav aria-label="Company"><ul>
             <li><a href="case-studies.html">Case Studies</a></li>

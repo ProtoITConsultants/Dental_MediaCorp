@@ -2763,9 +2763,9 @@
         gap: 12px 40px;
         padding-top: 40px;
         border-top: 1px solid rgba(13, 19, 18, 0.12);
-        font-size: clamp(22px, calc(3.6 * var(--uvw)), 52px);
-        font-weight: 600;
-        letter-spacing: -0.035em;
+        font-size: var(--fs-h5); /* small (client): the address is there for those who need it, not a headline */
+        font-weight: 500;
+        letter-spacing: -0.01em;
         line-height: 1.1;
       }
       .f-big span {
@@ -4363,7 +4363,15 @@
         if (e.persisted && !location.hash) scrollTo(0, 0);
       });
       // preloader only runs when the motion stack is going to run it
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("is-pre");
+      // and only on the first page of a visit (client): moving between pages then opens each one straight away
+      {
+        let seen = false;
+        try {
+          seen = sessionStorage.getItem("dmc-pre") === "1";
+          sessionStorage.setItem("dmc-pre", "1");
+        } catch (e) {}
+        if (!seen && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("is-pre");
+      }
       // it waits for every image on the page (the lazy ones load now too), at most 8s; the ones in view are also decoded
       window.__preWait = () => {
         const imgs = [...document.images];
@@ -4413,7 +4421,7 @@
               <a href="dental-seo.html">Dental SEO &amp; AI SEO</a>
               <a href="dental-website-design.html">Dental Website Design</a>
               <a href="dental-call-centre.html">Dental Call Centre</a>
-              <a href="treatment-coordinator-training.html">Treatment Coordinator Training</a>
+              <a href="treatment-coordinator-training.html">In-Clinic Training</a>
               <a href="dental-reporting-dashboard.html">Dental Reporting Dashboard</a>
             </div>
           </div>
@@ -4457,7 +4465,7 @@
           <li><a href="dental-seo.html">Dental SEO &amp; AI SEO</a></li>
           <li><a href="dental-website-design.html">Dental Website Design</a></li>
           <li><a href="dental-call-centre.html">Dental Call Centre</a></li>
-          <li><a href="treatment-coordinator-training.html">Treatment Coordinator Training</a></li>
+          <li><a href="treatment-coordinator-training.html">In-Clinic Training</a></li>
           <li><a href="dental-reporting-dashboard.html">Dental Reporting Dashboard</a></li>
         </ul>
         <div class="mnav-rule"></div>
@@ -4514,17 +4522,17 @@
               </a>
             </article>
             <article class="bc">
-              <a class="bc-in" href="case-riverbend-denture-implant.html" aria-label="Riverbend Denture &amp; Implant: $255,000 in revenue from a $19,000 ad spend. View the case study">
+              <a class="bc-in" href="case-riverbend-denture-implant.html" aria-label="Riverbend Denture &amp; Implant: $250,000 in revenue from a $22,500 ad spend. View the case study">
                 <div class="bc-fig">
-                  <div class="bc-media"><img src="assets/img/clients/riverbend-photo.webp" alt="Riverbend Denture &amp; Implant Clinic reception" width="1500" height="1000" loading="lazy" decoding="async" /></div>
-                  <span class="bc-nt" aria-hidden="true"><span class="bc-by"><span class="cc-sp"><b>$19k</b> ad spend</span></span></span>
+                  <div class="bc-media"><img src="assets/img/clients/riverbend-storefront.webp" alt="Riverbend Denture &amp; Implant Clinic storefront sign" width="1638" height="933" loading="lazy" decoding="async" /></div>
+                  <span class="bc-nt" aria-hidden="true"><span class="bc-by"><span class="cc-sp"><b>$22.5k</b> ad spend</span></span></span>
                 </div>
                 <div class="cc">
                   <p class="cc-tags"><span class="cc-tag">Case study</span></p>
                   <h3>Riverbend Denture &amp; Implant</h3>
                   <div class="cc-st">
-                    <p class="cc-roas"><b>13.4×</b><small>Return on ad spend</small></p>
-                    <p class="cc-rev"><b>$255k</b><small>Revenue from ads</small></p>
+                    <p class="cc-roas"><b>11.1×</b><small>Return on ad spend</small></p>
+                    <p class="cc-rev"><b>$250k</b><small>Revenue from ads</small></p>
                   </div>
                   <span class="cc-go">View full case study <i class="ph ph-arrow-right" aria-hidden="true"></i></span>
                 </div>
@@ -4612,7 +4620,7 @@
           <nav aria-label="More services"><ul>
             <li><a href="dental-website-design.html">Website Design</a></li>
             <li><a href="dental-call-centre.html">Call Centre</a></li>
-            <li><a href="treatment-coordinator-training.html">Coordinator Training</a></li>
+            <li><a href="treatment-coordinator-training.html">In-Clinic Training</a></li>
           </ul></nav>
           <nav aria-label="Company"><ul>
             <li><a href="case-studies.html">Case Studies</a></li>

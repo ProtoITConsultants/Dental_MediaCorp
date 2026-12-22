@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Riverbend Denture &amp; Implant Case Study: $255,000 in Revenue | Dental Media Corp</title>
-    <meta name="description" content="How Dental Media Corp turned a $19,000 ad spend into $255,000 in accepted treatment for Riverbend Denture &amp; Implant." />
+    <title>Riverbend Denture &amp; Implant Case Study: $250,000 in Revenue | Dental Media Corp</title>
+    <meta name="description" content="How Dental Media Corp turned a $22,500 ad spend into $250,000 in accepted treatment for Riverbend Denture &amp; Implant." />
     <link rel="canonical" href="https://dentalmediacorp.com/case-studies/riverbend-denture-implant/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#0F1716" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Dental Media Corp" />
-    <meta property="og:title" content="Riverbend Denture &amp; Implant: $255,000 in revenue from a $19,000 ad spend" />
-    <meta property="og:description" content="How Dental Media Corp turned a $19,000 ad spend into $255,000 in accepted treatment for Riverbend Denture &amp; Implant." />
+    <meta property="og:title" content="Riverbend Denture &amp; Implant: $250,000 in revenue from a $22,500 ad spend" />
+    <meta property="og:description" content="How Dental Media Corp turned a $22,500 ad spend into $250,000 in accepted treatment for Riverbend Denture &amp; Implant." />
     <meta property="og:url" content="https://dentalmediacorp.com/case-studies/riverbend-denture-implant/" />
     <meta property="og:locale" content="en_CA" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -49,8 +49,8 @@
         "@graph": [
           {
             "@type": "Article",
-            "headline": "Riverbend Denture & Implant: $255,000 in revenue from a $19,000 ad spend",
-            "image": "https://dentalmediacorp.com/assets/img/clients/riverbend-photo.webp",
+            "headline": "Riverbend Denture & Implant: $250,000 in revenue from a $22,500 ad spend",
+            "image": "https://dentalmediacorp.com/assets/img/clients/riverbend-storefront.webp",
             "url": "https://dentalmediacorp.com/case-studies/riverbend-denture-implant/",
             "author": {
               "@type": "Organization",
@@ -2761,9 +2761,9 @@
         gap: 12px 40px;
         padding-top: 40px;
         border-top: 1px solid rgba(13, 19, 18, 0.12);
-        font-size: clamp(22px, calc(3.6 * var(--uvw)), 52px);
-        font-weight: 600;
-        letter-spacing: -0.035em;
+        font-size: var(--fs-h5); /* small (client): the address is there for those who need it, not a headline */
+        font-weight: 500;
+        letter-spacing: -0.01em;
         line-height: 1.1;
       }
       .f-big span {
@@ -4723,6 +4723,10 @@
         padding-top: 24px;
         border-top: 1px solid rgba(13, 19, 18, 0.1);
       }
+      /* four facts (Riverbend adds the show rate) sit two by two instead of leaving one alone on a row */
+      .cso-m:has(> div:nth-child(4)) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
       .cso-m dt {
         font-size: var(--fs-small);
         color: var(--grey);
@@ -4925,7 +4929,15 @@
         if (e.persisted && !location.hash) scrollTo(0, 0);
       });
       // preloader only runs when the motion stack is going to run it
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("is-pre");
+      // and only on the first page of a visit (client): moving between pages then opens each one straight away
+      {
+        let seen = false;
+        try {
+          seen = sessionStorage.getItem("dmc-pre") === "1";
+          sessionStorage.setItem("dmc-pre", "1");
+        } catch (e) {}
+        if (!seen && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("is-pre");
+      }
       // it waits for every image on the page (the lazy ones load now too), at most 8s; the ones in view are also decoded
       window.__preWait = () => {
         const imgs = [...document.images];
@@ -4985,7 +4997,7 @@
               <a href="dental-seo.html">Dental SEO &amp; AI SEO</a>
               <a href="dental-website-design.html">Dental Website Design</a>
               <a href="dental-call-centre.html">Dental Call Centre</a>
-              <a href="treatment-coordinator-training.html">Treatment Coordinator Training</a>
+              <a href="treatment-coordinator-training.html">In-Clinic Training</a>
               <a href="dental-reporting-dashboard.html">Dental Reporting Dashboard</a>
             </div>
           </div>
@@ -5029,7 +5041,7 @@
           <li><a href="dental-seo.html">Dental SEO &amp; AI SEO</a></li>
           <li><a href="dental-website-design.html">Dental Website Design</a></li>
           <li><a href="dental-call-centre.html">Dental Call Centre</a></li>
-          <li><a href="treatment-coordinator-training.html">Treatment Coordinator Training</a></li>
+          <li><a href="treatment-coordinator-training.html">In-Clinic Training</a></li>
           <li><a href="dental-reporting-dashboard.html">Dental Reporting Dashboard</a></li>
         </ul>
         <div class="mnav-rule"></div>
@@ -5060,15 +5072,15 @@
               <div class="csh-tab">
                 <p class="eyb">Riverbend Denture &amp; Implant</p>
                 <h1 class="t-h1" id="case-title">
-                  <span class="ln-m"><span>$255,000 in revenue</span></span>
-                  <span class="ln-m"><span>from a <span class="hl">$19,000 ad spend.</span></span></span>
+                  <span class="ln-m"><span>$250,000 in revenue</span></span>
+                  <span class="ln-m"><span>from a <span class="hl">$22,500 ad spend.</span></span></span>
                 </h1>
               </div>
               <div class="svb csb" id="svb">
-                <div class="svb-img"><img src="assets/img/clients/riverbend-photo.webp" alt="Riverbend Denture &amp; Implant Clinic reception" width="1500" height="1000" style="--pos: 50% 50%; --pos-m: 50% 50%" fetchpriority="high" decoding="async" /></div>
+                <div class="svb-img"><img src="assets/img/clients/riverbend-storefront.webp" alt="Riverbend Denture &amp; Implant Clinic storefront sign" width="1638" height="933" style="--pos: 50% 50%; --pos-m: 50% 50%" fetchpriority="high" decoding="async" /></div>
                 <div class="h-stat svb-stat">
-                  <div class="h-num"><b><em>$255,000</em></b><small>In accepted treatment</small></div>
-                  <div class="h-num"><b><em>13.4×</em></b><small>Return on ad spend</small></div>
+                  <div class="h-num"><b><em>$250,000</em></b><small>In accepted treatment</small></div>
+                  <div class="h-num"><b><em>11.1×</em></b><small>Return on ad spend</small></div>
                 </div>
               </div>
             </div>
@@ -5086,7 +5098,8 @@
                 <dl class="cso-m">
                   <div><dt>Client</dt><dd>Riverbend Denture &amp; Implant</dd></div>
                   <div><dt>Service</dt><dd>Dental Marketing</dd></div>
-                  <div><dt>Ad spend</dt><dd>$19,000</dd></div>
+                  <div><dt>Ad spend</dt><dd>$22,500 (est.)</dd></div>
+                  <div><dt>Show rate</dt><dd>About 90%</dd></div>
                 </dl>
               </div>
             </div>
@@ -5428,7 +5441,7 @@
           <nav aria-label="More services"><ul>
             <li><a href="dental-website-design.html">Website Design</a></li>
             <li><a href="dental-call-centre.html">Call Centre</a></li>
-            <li><a href="treatment-coordinator-training.html">Coordinator Training</a></li>
+            <li><a href="treatment-coordinator-training.html">In-Clinic Training</a></li>
           </ul></nav>
           <nav aria-label="Company"><ul>
             <li><a href="case-studies.html">Case Studies</a></li>
