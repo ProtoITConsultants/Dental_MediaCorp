@@ -4023,6 +4023,58 @@
         left: 0;
         z-index: 2;
       }
+      /* the notch holds the photo's two figures, moved up from the glass panel and set exactly as they were (.h-stat:
+         the figure on the pink highlighter, its label under it, a hairline between them), only without the glass (user) */
+      .svb-nums.h-stat {
+        justify-content: flex-start;
+        padding: 12px 28px 14px 22px; /* room on both sides (user) */
+        background: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        white-space: nowrap;
+      }
+      /* one figure per line, its label starting right where the figure ends (user: no column, no extra space) */
+      .svb-nums.h-stat {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px; /* more air between the two lines (user) */
+      }
+      .svb-nums .h-num {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      .svb-nums .h-num + .h-num {
+        padding-left: 0;
+        border-left: 0;
+      }
+      /* swapped (user): the figure in the italic teal accent (no highlighter), the word in the plain title type; both
+         at the home case cards' tab size (.cs-tab, --fs-h4), so the notch stays small and quiet */
+      .svb-nums b {
+        font-size: var(--fs-h4);
+        line-height: 1;
+      }
+      .svb-nums b em {
+        padding: 0;
+        background: none;
+        font-family: var(--f-accent);
+        font-style: italic;
+        font-weight: 400;
+        font-size: 1.5em; /* the figures lead (user: larger) */
+        letter-spacing: -0.01em;
+        color: var(--teal);
+      }
+      .svb-nums small {
+        margin-top: 0;
+        font-size: calc(var(--fs-h4) * 1.2); /* larger, to sit with the figures (user) */
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        line-height: 1;
+        color: var(--ink);
+      }
       /* every button on the page is the home page's CTA as it is: same height, its width follows its text */
       /* the numbers: the home hero's stats panel (.h-stat: glass, two figures with the pink highlighter, a hairline
          between them), placed on the photo's quiet side */
@@ -4677,13 +4729,9 @@
             <div class="svb-w">
             <div class="svb" id="svb">
               <div class="svb-img"><img src="assets/img/services/dental-implants.webp" alt="A smiling patient checking his teeth in a hand mirror" width="1280" height="720" style="--pos: 50% 38%; --pos-m: 50% 38%" fetchpriority="high" decoding="async" /></div>
-              <div class="h-stat svb-stat">
-                <div class="h-num"><b><em>5,000+</em></b><small>Consultations attended</small></div>
-                <div class="h-num"><b><em>$10M+</em></b><small>In accepted treatment</small></div>
-              </div>
             </div>
-              <!-- the button sits outside the clipped banner, in the notch the script cuts for it -->
-            <div class="svb-tab"><a class="cta" href="#more"><span class="cta-t">Tell me more</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a></div>
+              <!-- the results sit outside the clipped banner, in the notch the script cuts for them (as the home case cards' tab) -->
+            <div class="svb-tab"><div class="h-stat svb-nums"><div class="h-num"><b><em>5k+</em></b><small>Consultations</small></div><div class="h-num"><b><em>$10M+</em></b><small>Treatments</small></div></div></div>
             </div>
             <!-- Elementor: Repeater (icon, bold line, small line) in the blog page's numbers-bar style. Max 5 items. -->
             <ul class="h-badges svs-bar" aria-label="Dental implant campaigns">
@@ -5210,7 +5258,7 @@
           .from(".svh-txt p", { y: 18, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.1 }, 0.4)
           .from(".svb", { y: 60, opacity: 0, duration: 1.3, ease: "expo.out" }, 0.45)
           .from(".svb-img img", { scale: 1.25, duration: 1.8, ease: "expo.out" }, 0.45)
-          .from([".svb-tab", ".svb-stat"], { y: 16, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1 }, 1)
+          .from(".svb-tab", { y: 16, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1 }, 1)
           .from(".svh .svs-bar", { y: 30, opacity: 0, duration: 1.1, ease: "expo.out" }, 0.8);
 
         $$(".t-h2").forEach((h) => gsap.from($$(".ln-m > span", h), { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09, scrollTrigger: st(h, "top 86%") }));
