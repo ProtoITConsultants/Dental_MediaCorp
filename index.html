@@ -2762,21 +2762,31 @@
         height: auto;
         filter: drop-shadow(0 40px 40px rgba(0, 0, 0, 0.45));
       }
+      /* the renders are cropped tight to the devices, so they fill the stage (client: they read too small) */
       .vz-duo .lp {
-        top: 10%;
+        top: 3%;
         left: 0;
-        width: 90%;
+        width: 94%;
       }
       .vz-duo .mb {
         right: 0;
-        bottom: 2%;
-        width: 33%;
+        bottom: 0;
+        width: 27%;
       }
       .vz.play .vz-duo .lp {
         animation: vzSettle 1.4s var(--ease) both;
       }
       .vz.play .vz-duo .mb {
         animation: vzRise 1.2s var(--ease) 0.25s both;
+      }
+      /* Attract and Remind: one photoreal iPhone render (cropped tight), as tall as the stage, rising in like the duo's phone */
+      .vz-one {
+        width: 38%;
+        height: auto;
+        filter: drop-shadow(0 40px 40px rgba(0, 0, 0, 0.45));
+      }
+      .vz.play .vz-one {
+        animation: vzRise 1.2s var(--ease) both;
       }
       @keyframes vzRise {
         from {
@@ -5746,12 +5756,10 @@
                 </div>
               </div>
               <div class="mx-viz">
-                <!-- 01 Attract: one of our ads on a phone.
-                     REPLACE assets/img/dmc/ad-screenshot.webp with the real ad screenshot (portrait, about 9:19.5, at least
-                     600px wide; any portrait size works, the screen crops it from the top), then set width/height below to
-                     the new file's size. Today it is a placeholder: a frame of our clinic video. -->
+                <!-- 01 Attract: one of our ads on a phone, a photoreal iPhone render (client, Claude Design; the screen is a
+                     frame of our clinic video until the real ad screenshot arrives: re-render with it) -->
                 <div class="vz on" aria-hidden="true">
-                  <div class="vz-ph"><span class="vz-scr"><img src="assets/img/dmc/ad-screenshot.webp" alt="" width="600" height="1300" loading="lazy" decoding="async" /></span></div>
+                  <img class="vz-one" src="assets/img/dmc/dc-attract-phone.webp" alt="" width="680" height="1488" loading="lazy" decoding="async" />
                   <span class="vz-chip c1"><i class="ph-fill ph-user-plus"></i><span><b>New lead</b><small>From your Meta ad</small></span></span>
                 </div>
                 <!-- 02 Respond: our call centre agent -->
@@ -5761,17 +5769,17 @@
                 </div>
                 <!-- 03 Book: Dental Connect bookings, laptop and phone -->
                 <div class="vz" aria-hidden="true">
-                  <div class="vz-duo"><img class="lp" src="assets/img/dmc/dc-bookings-laptop.webp" alt="" width="1600" height="985" loading="lazy" decoding="async" /><img class="mb" src="assets/img/dmc/dc-bookings-phone.webp" alt="" width="600" height="876" loading="lazy" decoding="async" /></div>
+                  <div class="vz-duo"><img class="lp" src="assets/img/dmc/dc-bookings-laptop.webp" alt="" width="2000" height="1568" loading="lazy" decoding="async" /><img class="mb" src="assets/img/dmc/dc-bookings-phone.webp" alt="" width="694" height="1519" loading="lazy" decoding="async" /></div>
                   <span class="vz-chip c3"><i class="ph-fill ph-calendar-check"></i><span><b>Consultation booked</b><small>Straight into your calendar</small></span></span>
                 </div>
-                <!-- 04 Remind: the patient's lock screen with our reminder -->
+                <!-- 04 Remind: the patient's lock screen with our reminder, a photoreal iPhone render (client) -->
                 <div class="vz" aria-hidden="true">
-                  <div class="vz-ph"><div class="vz-lock"><small>Wednesday, October 28</small><b>9:41</b><p class="vz-nt"><i class="ph-fill ph-chat-circle-text"></i><b>Riverdale Dental</b><time>now</time><span>Hi Maya, see you tomorrow at 9:00 AM for your implant consultation. Reply YES to confirm.</span></p><p class="vz-nt pk"><i class="ph-fill ph-calendar-check"></i><b>Calendar</b><time>9:00</time><span>Implant consultation, tomorrow</span></p></div></div>
+                  <img class="vz-one" src="assets/img/dmc/dc-remind-phone.webp" alt="" width="680" height="1488" loading="lazy" decoding="async" />
                   <span class="vz-chip c4"><i class="ph-fill ph-bell-ringing"></i><span><b>Reminder sent</b><small>Maya confirmed</small></span></span>
                 </div>
                 <!-- 05 Measure: Dental Connect reporting, laptop and phone -->
                 <div class="vz" aria-hidden="true">
-                  <div class="vz-duo"><img class="lp" src="assets/img/dmc/dc-reporting-laptop.webp" alt="" width="1600" height="985" loading="lazy" decoding="async" /><img class="mb" src="assets/img/dmc/dc-reporting-phone.webp" alt="" width="600" height="878" loading="lazy" decoding="async" /></div>
+                  <div class="vz-duo"><img class="lp" src="assets/img/dmc/dc-reporting-laptop.webp" alt="" width="2000" height="1568" loading="lazy" decoding="async" /><img class="mb" src="assets/img/dmc/dc-reporting-phone.webp" alt="" width="694" height="1519" loading="lazy" decoding="async" /></div>
                   <span class="vz-chip c5"><i class="ph-fill ph-chart-line-up"></i><span><b>Every dollar tracked</b><small>From lead to treatment</small></span></span>
                 </div>
               </div>
