@@ -4558,6 +4558,135 @@
           grid-template-columns: 1fr;
         }
       }
+      /* How we help as a horizontal accordion (client, after an "accordion menu" reference; our cards, colours and motion).
+         >=1200px, switched on by the script (.acc; without JS, and below 1200px, the grid stays). One card is always open
+         and stays open: hover (after a short pause), click or keyboard focus opens another.
+         Every card has its icon tile in a notch cut out of its top-left corner (the team cards' notch: the surface is cut
+         by a clip-path the script draws from the card's size, a 10px gap, the inner corner = tile radius + gap, the
+         outer curves 22px; redrawn while the card changes width). Closed: a white card, the name at the foot (--fs-h5).
+         Open: the deep teal of the home bands fades in, the tile turns pink, the white title (--fs-h3) and text fade in
+         at the foot once the card has opened. Only the widths change (flex-basis, an even in-out, 0.75s); every text
+         keeps one fixed width (--tw open, --cw closed) so nothing re-wraps, and the script sets the row's height (--h),
+         so nothing above or below moves. */
+      .hp-s {
+        display: none;
+      }
+      @media (min-width: 1200px) {
+        .hp-g.acc {
+          --g: 14px;
+          --p: var(--pad-card);
+          --cmin: 12rem;
+          --tw: min(calc(100cqw - (var(--n) - 1) * (var(--cmin) + var(--g)) - 2 * var(--p)), 34rem);
+          --a: calc(var(--tw) + 2 * var(--p));
+          --cw: calc((100cqw - var(--a) - (var(--n) - 1) * var(--g)) / (var(--n) - 1));
+          --swap: cubic-bezier(0.76, 0, 0.24, 1);
+          container-type: inline-size;
+          display: flex;
+          gap: var(--g);
+        }
+        .hp-g.acc > .hp {
+          flex: 0 0 var(--cw);
+          min-width: 0; /* the fixed-width text inside must not stretch a closed card */
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+          height: var(--h, 340px);
+          padding: var(--p);
+          border: 0;
+          cursor: pointer;
+          transition: flex-basis 0.75s var(--swap);
+        }
+        .hp-g.acc > .hp::before,
+        .hp-g.acc > .hp::after,
+        .hp-g.acc > .hp:hover::after {
+          content: "";
+          display: block;
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          height: auto;
+          border-radius: var(--r-card);
+          clip-path: var(--cut, none);
+          transform: none;
+        }
+        .hp-g.acc > .hp {
+          isolation: isolate;
+        }
+        .hp-g.acc > .hp::before {
+          background: #fff;
+        }
+        .hp-g.acc > .hp::after,
+        .hp-g.acc > .hp:hover::after {
+          background: radial-gradient(90% 80% at 100% 100%, rgba(73, 184, 166, 0.34), transparent 62%),
+            linear-gradient(115deg, var(--ink) 0%, #12302c 38%, var(--deep) 72%, var(--teal) 130%);
+          opacity: 0;
+          transition: opacity 0.6s var(--ease);
+        }
+        .hp-g.acc > .hp.on {
+          flex-basis: var(--a);
+          cursor: default;
+        }
+        .hp-g.acc > .hp.on::after {
+          opacity: 1;
+        }
+        .hp-g.acc > .hp:focus-visible {
+          outline: 2px solid var(--teal-2);
+          outline-offset: 3px;
+          border-radius: var(--r-card);
+        }
+        .hp-g.acc .hp-i {
+          position: absolute;
+          top: 0;
+          left: 0;
+          transition: background-color 0.5s var(--ease);
+        }
+        .hp-g.acc .hp.on .hp-i {
+          background: var(--acc);
+        }
+        .hp-g.acc .hp-c {
+          display: grid;
+          align-items: end;
+          overflow: hidden;
+        }
+        .hp-g.acc .hp-s,
+        .hp-g.acc .hp-w {
+          grid-area: 1 / 1;
+        }
+        .hp-g.acc .hp-s {
+          display: block;
+          width: calc(var(--cw) - 2 * var(--p));
+          font-size: var(--fs-h5);
+          font-weight: 600;
+          line-height: 1.2;
+          letter-spacing: -0.02em;
+          color: var(--ink);
+          hyphens: auto;
+          transition: opacity 0.35s var(--ease) 0.4s;
+        }
+        .hp-g.acc .hp.on .hp-s {
+          opacity: 0;
+          transition: opacity 0.2s var(--ease);
+        }
+        .hp-g.acc .hp-w {
+          width: var(--tw);
+        }
+        .hp-g.acc .hp h3 {
+          color: #fff;
+        }
+        .hp-g.acc .hp p {
+          color: rgba(255, 255, 255, 0.76);
+        }
+        .hp-g.acc .hp-tt,
+        .hp-g.acc .hp p {
+          opacity: 0;
+          transition: opacity 0.2s var(--ease);
+        }
+        .hp-g.acc .hp.on .hp-tt,
+        .hp-g.acc .hp.on p {
+          opacity: 1;
+          transition: opacity 0.6s var(--ease) 0.4s;
+        }
+      }
       /* every description reads like the hero's (user): lead size, 1.45, --body; plain ink on desktop */
       .svs-p,
       .hp p,
@@ -5291,6 +5420,86 @@
         gsap.from(".f-g > *", { y: 30, opacity: 0, duration: 1.1, ease: "power3.out", stagger: 0.1, scrollTrigger: st(".foot", "top 85%") });
 
         addEventListener("load", () => ScrollTrigger.refresh());
+      })();
+    </script>
+    <script>
+      // How we help as a horizontal accordion (>=1200px, client): one card open at a time; hover (after a short pause),
+      // click or focus opens one and it stays open. Each card's top-left corner is cut into a notch for its icon tile.
+      (() => {
+        const g = document.querySelector(".hp-g");
+        if (!g) return;
+        const cards = [...g.querySelectorAll(":scope > .hp")];
+        if (cards.length < 2) return;
+        let wait;
+        const open = (c) => cards.forEach((o) => o.classList.toggle("on", o === c));
+        cards.forEach((c) => {
+          const h = c.querySelector("h3");
+          const t = document.createElement("span");
+          t.className = "hp-tt";
+          [...h.childNodes].forEach((n) => {
+            if (!(n.nodeType === 1 && n.classList.contains("hp-i"))) t.appendChild(n);
+          });
+          h.appendChild(t);
+          const w = document.createElement("div");
+          w.className = "hp-w";
+          while (c.firstChild) w.appendChild(c.firstChild);
+          const s = document.createElement("span");
+          s.className = "hp-s";
+          s.setAttribute("aria-hidden", "true");
+          s.textContent = t.textContent.trim();
+          const box = document.createElement("div");
+          box.className = "hp-c";
+          box.append(s, w);
+          c.append(box);
+          c.tabIndex = 0;
+          c.addEventListener("mouseenter", () => {
+            clearTimeout(wait);
+            wait = setTimeout(() => open(c), 120);
+          });
+          c.addEventListener("mouseleave", () => clearTimeout(wait));
+          c.addEventListener("click", () => {
+            clearTimeout(wait);
+            open(c);
+          });
+          c.addEventListener("focus", () => open(c));
+        });
+        open(cards[0]);
+        g.style.setProperty("--n", cards.length);
+        g.classList.add("acc");
+        const wide = () => matchMedia("(min-width: 1200px)").matches;
+        // the notch: the card's outline with its top-left corner cut round the tile (team cards' path, mirrored up)
+        const cut = (c) => {
+          if (!wide()) return c.style.removeProperty("--cut");
+          const W = c.offsetWidth,
+            H = c.offsetHeight,
+            tile = c.querySelector(".hp-i"),
+            R = parseFloat(getComputedStyle(c, "::before").borderTopLeftRadius) || 38,
+            gap = 10,
+            N = tile.offsetWidth + gap,
+            k = Math.min(22, R),
+            ri = Math.min((parseFloat(getComputedStyle(tile).borderTopLeftRadius) || 12) + gap, N - k);
+          c.style.setProperty(
+            "--cut",
+            `path("M${N + k} 0H${W - R}A${R} ${R} 0 0 1 ${W} ${R}V${H - R}A${R} ${R} 0 0 1 ${W - R} ${H}H${R}A${R} ${R} 0 0 1 0 ${H - R}V${N + k}A${k} ${k} 0 0 1 ${k} ${N}H${N - ri}A${ri} ${ri} 0 0 0 ${N} ${N - ri}V${k}A${k} ${k} 0 0 1 ${N + k} 0Z")`
+          );
+        };
+        let last = -1;
+        const fit = () => {
+          const c0 = cards[0],
+            N = c0.querySelector(".hp-i").offsetWidth + 10,
+            p = parseFloat(getComputedStyle(c0).paddingBottom) || 24;
+          let m = 0;
+          cards.forEach((c) => {
+            m = Math.max(m, c.querySelector(".hp-w").offsetHeight, c.querySelector(".hp-s").offsetHeight);
+          });
+          m = Math.round(N + 28 + m + p);
+          if (m !== last) g.style.setProperty("--h", (last = m) + "px");
+        };
+        fit();
+        const ro = new ResizeObserver((es) => es.forEach((e) => (e.target === g ? fit() : cut(e.target))));
+        ro.observe(g);
+        cards.forEach((c) => ro.observe(c));
+        if (document.fonts) document.fonts.ready.then(() => (fit(), cards.forEach(cut)));
       })();
     </script>
   </body>
