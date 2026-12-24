@@ -4653,10 +4653,11 @@
         .hp-g.acc .hp-s {
           display: block;
           width: calc(var(--cw) - 2 * var(--p));
-          font-size: var(--fs-h5);
+          /* the open card's title size, stepped down per page only as far as needed for the longest word to fit (set by the script) */
+          font-size: var(--hs, var(--fs-h5));
           font-weight: 600;
-          line-height: 1.2;
-          letter-spacing: -0.02em;
+          line-height: 1.1;
+          letter-spacing: -0.035em;
           color: var(--ink);
           hyphens: auto;
           transition: opacity 0.35s var(--ease) 0.4s;
@@ -4939,6 +4940,14 @@
                 <blockquote>For every dollar I spend, DMC makes sure that I get at least $6 to $10 back.</blockquote>
               </div>
               <div class="q-media"><img src="assets/img/testimonials/broyde.webp" alt="Dr. Greg Broyde" loading="lazy" draggable="false" /><button class="q-play" type="button" data-video="xulePDv7Zt8" aria-label="Play Dr. Greg Broyde’s video testimonial"><i class="ph-fill ph-play" aria-hidden="true"></i></button></div>
+            </figure>
+            <figure class="q">
+              <div class="q-body">
+                <div class="q-top"><i class="ph-fill ph-quotes" aria-hidden="true"></i><span class="q-stars" role="img" aria-label="Rated 5 out of 5"><i class="ph-fill ph-star" aria-hidden="true"></i><i class="ph-fill ph-star" aria-hidden="true"></i><i class="ph-fill ph-star" aria-hidden="true"></i><i class="ph-fill ph-star" aria-hidden="true"></i><i class="ph-fill ph-star" aria-hidden="true"></i></span></div>
+                <div class="q-who"><b>Carson Dudley</b><span>Riverbend Denture &amp; Implant</span></div>
+                <blockquote>Since partnering with DMC for the last nine months, we’ve seen our clinic generate about $250,000 worth of work.</blockquote>
+              </div>
+              <div class="q-media"><img src="assets/img/testimonials/carson.webp" alt="Carson Dudley" loading="lazy" draggable="false" /><button class="q-play" type="button" data-video="i30AqnaFqr8" aria-label="Play Carson Dudley’s video testimonial"><i class="ph-fill ph-play" aria-hidden="true"></i></button></div>
             </figure>
             <figure class="q">
               <div class="q-body">
@@ -5476,7 +5485,27 @@
           );
         };
         let last = -1;
+        // closed names at the open title's size (client); one size per page, smaller only if a word would not fit
+        const sizeNames = () => {
+          const max = parseFloat(getComputedStyle(cards[0].querySelector("h3")).fontSize),
+            t = document.createElement("span");
+          t.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap";
+          g.style.setProperty("--hs", max + "px");
+          let r = 0;
+          cards.forEach((c) => {
+            const s = c.querySelector(".hp-s"),
+              words = s.textContent.trim().split(/\s+|(?<=-)/); // a line can break after a hyphen
+            s.appendChild(t);
+            words.forEach((w) => {
+              t.textContent = w;
+              r = Math.max(r, t.offsetWidth / s.clientWidth);
+            });
+            t.remove();
+          });
+          if (r > 1) g.style.setProperty("--hs", Math.max(20, Math.floor(max / r)) + "px");
+        };
         const fit = () => {
+          sizeNames();
           const c0 = cards[0],
             N = c0.querySelector(".hp-i").offsetWidth + 10,
             p = parseFloat(getComputedStyle(c0).paddingBottom) || 24;
