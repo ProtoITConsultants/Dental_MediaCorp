@@ -1,0 +1,80 @@
+// Footer "Write your query" form: emails the query to MAIL_TO through the SMTP account in .env.
+// Works as a Vercel function (api/query.js) and through server.js for local runs.
+const nodemailer = require("nodemailer");
+const path = require("path");
+const template = require("./email-template");
+
+const MAX = 2000;
+
+module.exports = async (req, res) => {
+  const send = (code, body) => {
+    res.statusCode = code;
+    res.setHeader("Content-Type", "application/json");
+    res.end(JSON.stringify(body));
+  };
+  if (req.method !== "POST") return send(405, { ok: false, error: "Method not allowed." });
+
+  let b = req.body || {};
+  if (typeof b === "string") {
+    try { b = JSON.parse(b); } catch { b = {}; }
+  }
+  if (b.website) return send(200, { ok: true }); // hidden field: only bots fill it
+  const q = String(b.q || "").trim();
+  const page = String(b.page || "").slice(0, 200);
+  if (!q) return send(400, { ok: false, error: "Please write your query." });
+  if (q.length > MAX) return send(400, { ok: false, error: `Please keep it under ${MAX} characters.` });
+  const email = String(b.email || "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254)
+    return send(400, { ok: false, error: "Please enter a valid email address." });
+
+  const { SMTP_USER, SMTP_PASS, MAIL_TO } = process.env;
+  if (!SMTP_USER || !SMTP_PASS) {
+    console.error("query: SMTP_USER or SMTP_PASS is empty in .env");
+    return send(500, { ok: false, error: "Email isn't set up yet. Please try again later." });
+  }
+
+  const message = {
+    from: `"Dental Media Corp website" <${SMTP_USER}>`,
+    to: MAIL_TO || "Brad@dentalmediacorp.com",
+    replyTo: email, // the sender must stay the SMTP account (servers refuse anything else); Reply goes to the visitor
+    subject: `New query from the website: ${email}`,
+    text: `From: ${email}\n\n${q}\n\n---\nSent from the footer form${page ? ` on ${page}` : ""}.`,
+    html: template({ q, email, page }),
+    attachments: [{ filename: "dmc-mark.png", path: path.join(__dirname, "..", "assets", "dmc-mark.png"), cid: "dmc-mark" }],
+  };
+  const auth = { user: SMTP_USER, pass: SMTP_PASS };
+  let last;
+  for (const s of await servers(SMTP_USER)) {
+    try {
+      await nodemailer.createTransport({ ...s, secure: s.port === 465, auth, connectionTimeout: 10000 }).sendMail(message);
+      return send(200, { ok: true });
+    } catch (err) {
+      last = err;
+      if (err.code === "EAUTH" || err.responseCode === 535) break; // wrong user/password: another server won't help
+    }
+  }
+  console.error("query: send failed:", last && last.message, last && last.rejected ? `(rejected: ${last.rejected.join(", ")}, to: ${JSON.stringify(message.to)})` : "");
+  send(502, { ok: false, error: "Couldn't send right now. Please try again." });
+};
+
+// The SMTP server is worked out from SMTP_USER's domain (its MX records), so .env needs only the user and password.
+// Optional override: SMTP_HOST (+ SMTP_PORT) in the environment.
+async function servers(user) {
+  const { SMTP_HOST, SMTP_PORT } = process.env;
+  if (SMTP_HOST) return [{ host: SMTP_HOST, port: Number(SMTP_PORT) || 587 }];
+  const domain = user.split("@")[1].toLowerCase();
+  let mx = "";
+  try {
+    mx = (await require("dns").promises.resolveMx(domain)).map((r) => r.exchange.toLowerCase()).join(" ");
+  } catch {}
+  if (/google|googlemail/.test(mx) || /^(gmail|googlemail)\.com$/.test(domain)) return [{ host: "smtp.gmail.com", port: 465 }];
+  if (/outlook|microsoft/.test(mx) || /^(outlook|hotmail|live)\.com$/.test(domain)) return [{ host: "smtp.office365.com", port: 587 }];
+  if (/zoho/.test(mx)) return [{ host: "smtp.zoho.com", port: 465 }];
+  if (/secureserver\.net/.test(mx)) return [{ host: "smtpout.secureserver.net", port: 465 }];
+  // own hosting (cPanel etc.): the usual names, SSL first
+  return [
+    { host: `mail.${domain}`, port: 465 },
+    { host: `mail.${domain}`, port: 587 },
+    { host: `smtp.${domain}`, port: 587 },
+  ];
+}

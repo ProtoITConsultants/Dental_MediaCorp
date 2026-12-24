@@ -2700,8 +2700,14 @@
       /* ---------- footer ---------- */
       .foot {
         position: relative;
-        color: var(--ink);
-        padding-top: var(--sec-y); /* the same space as every section (user: consistent) */
+        margin: var(--sec-y) calc(-1 * var(--bleed)) 0;
+        padding: calc(2 * var(--sec-y)) var(--bleed) 0;
+        color: #fff;
+        background: radial-gradient(60% 120% at 100% 100%, rgba(73, 184, 166, 0.6), rgba(42, 148, 136, 0.18) 55%, transparent 75%),
+          linear-gradient(115deg, var(--ink) 0%, #12302c 45%, var(--deep) 70%, var(--teal) 130%);
+      }
+      .foot .brand small {
+        color: var(--mint-2);
       }
       .f-g {
         display: grid;
@@ -2720,7 +2726,7 @@
         max-width: 250px;
         font-size: var(--fs-small);
         line-height: 1.35;
-        color: var(--teal);
+        color: var(--mint-2);
       }
       .f-cols {
         display: flex;
@@ -2739,28 +2745,28 @@
         gap: 14px;
         margin: 14px 0 0;
         padding-left: 14px;
-        border-left: 1px solid rgba(13, 19, 18, 0.16);
+        border-left: 1px solid rgba(255, 255, 255, 0.2);
       }
       .f-sub a {
-        color: rgba(13, 19, 18, 0.62);
+        color: rgba(255, 255, 255, 0.76);
       }
       .f-cols a {
         opacity: 0.92;
         transition: color 0.3s;
       }
       .f-cols a:hover {
-        color: var(--acc-ink);
+        color: var(--acc);
       }
       /* contact strip: its own full-width line under the brand + links, so it never collides */
       .f-big {
         grid-column: 1 / -1;
         display: flex;
         flex-wrap: wrap;
-        align-items: baseline;
+        align-items: flex-start;
         justify-content: space-between;
         gap: 12px 40px;
         padding-top: 40px;
-        border-top: 1px solid rgba(13, 19, 18, 0.12);
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
         font-size: var(--fs-h5); /* small (client): the address is there for those who need it, not a headline */
         font-weight: 500;
         letter-spacing: -0.01em;
@@ -2770,13 +2776,184 @@
         font-size: var(--fs-h5);
         font-weight: 400;
         letter-spacing: -0.01em;
-        color: rgba(13, 19, 18, 0.6);
+        color: rgba(255, 255, 255, 0.76);
       }
-      .f-big a {
-        transition: color 0.3s;
+      /* query box (client): a 62px pill (mail icon, query, pink send circle). Sending a query opens it into a two-field form:
+         the query becomes a textarea, the email field slides in under it, the icon and the button move down with it,
+         and the box outline gives way to bottom-border fields. */
+      .f-ask {
+        position: relative;
+        width: min(100%, 560px);
+        padding: 0 6px 0 22px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: calc(var(--btn-lg) / 2);
+        background: rgba(255, 255, 255, 0.06);
+        transition: padding 0.7s var(--ease), border-color 0.4s, background-color 0.4s;
       }
-      .f-big a:hover {
-        color: var(--acc-ink);
+      .f-ask:focus-within {
+        border-color: rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .f-ask.is-open {
+        padding: 0 0 calc(var(--btn) + 18px); /* the send button sits under the two fields, not between their lines (client) */
+        border-color: transparent;
+        background: transparent;
+      }
+      .f-ask-i {
+        position: absolute;
+        left: 22px;
+        bottom: 19px;
+        font-size: 22px;
+        line-height: 1;
+        color: rgba(255, 255, 255, 0.76);
+        transition: left 0.7s var(--ease), bottom 0.7s var(--ease);
+      }
+      .f-ask.is-open .f-ask-i {
+        left: 0;
+        bottom: calc(var(--btn) + 18px + 19px);
+      }
+      /* the query's own icon, in front of its first line once the form is open */
+      .f-ask-t {
+        position: absolute;
+        left: 0;
+        top: 19px;
+        font-size: 22px;
+        line-height: 1;
+        color: rgba(255, 255, 255, 0.76);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .f-ask.is-open .f-ask-t {
+        opacity: 1;
+        transition: opacity 0.5s 0.25s;
+      }
+      .f-ask textarea,
+      .f-ask input[type="email"] {
+        display: block;
+        width: 100%;
+        height: calc(var(--btn-lg) - 2px);
+        padding: 0 60px 0 34px;
+        border: 0;
+        border-bottom: 1px solid transparent;
+        border-radius: 0;
+        background: none;
+        color: #fff;
+        font: inherit;
+        font-size: var(--fs-body);
+        line-height: 1.4;
+        letter-spacing: 0;
+        outline: none;
+        transition: height 0.7s var(--ease), padding 0.7s var(--ease), margin 0.7s var(--ease), width 0.7s var(--ease), border-color 0.4s;
+      }
+      .f-ask textarea {
+        padding-block: calc((var(--btn-lg) - 3px - 1.4em) / 2);
+        resize: none;
+        overflow: hidden;
+      }
+      /* closed: one line like a normal field (long text scrolls sideways instead of wrapping out of the pill) */
+      .f-ask:not(.is-open) textarea {
+        width: calc(100% - 94px); /* the field itself stops short of the icons, so scrolled text never runs under them */
+        margin: 0 60px 0 34px;
+        padding-inline: 0;
+        white-space: pre;
+      }
+      .f-ask.is-open textarea {
+        height: calc(2 * var(--btn-lg));
+        padding-right: 0;
+        overflow-y: auto;
+      }
+      .f-ask.is-open input[type="email"] {
+        padding-right: 0;
+      }
+      .f-ask.is-open textarea,
+      .f-ask.is-open input[type="email"] {
+        border-bottom-color: rgba(255, 255, 255, 0.22);
+      }
+      .f-ask.is-open textarea:focus,
+      .f-ask.is-open input[type="email"]:focus {
+        border-bottom-color: rgba(255, 255, 255, 0.6);
+      }
+      .f-ask textarea::placeholder,
+      .f-ask input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .f-ask-e {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.7s var(--ease);
+      }
+      .f-ask-e > div {
+        min-height: 0;
+        overflow: hidden;
+      }
+      .f-ask.is-open .f-ask-e {
+        grid-template-rows: 1fr;
+      }
+      .f-ask button {
+        position: absolute;
+        right: 6px;
+        bottom: 6px;
+        display: grid;
+        place-items: center;
+        width: var(--btn);
+        height: var(--btn);
+        border: 0;
+        border-radius: 50%;
+        background: var(--acc);
+        color: var(--acc-on);
+        font-size: 22px;
+        cursor: pointer;
+        transition: right 0.7s var(--ease), bottom 0.7s var(--ease), background-color 0.3s;
+      }
+      .f-ask.is-open button {
+        right: 0;
+        bottom: 0;
+      }
+      .f-ask button:hover {
+        background: var(--acc-hover);
+      }
+      .f-ask button i {
+        transition: transform 0.45s var(--ease);
+      }
+      .f-ask button:hover i {
+        transform: translate(2px, -2px);
+      }
+      .f-ask button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      /* close chevron (client): hidden on the pill, it appears left of the send circle once the form is open and closes it */
+      .f-ask .f-ask-c {
+        right: calc(6px + var(--btn) + 4px);
+        bottom: calc(6px + (var(--btn) - 40px) / 2);
+        width: 40px;
+        height: 40px;
+        background: none;
+        color: rgba(255, 255, 255, 0.76);
+        font-size: 20px;
+        opacity: 0;
+        visibility: hidden;
+        transition: right 0.7s var(--ease), bottom 0.7s var(--ease), background-color 0.3s, color 0.3s, opacity 0.25s, visibility 0.25s;
+      }
+      .f-ask .f-ask-c:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+      .f-ask .f-ask-c:hover i {
+        transform: none;
+      }
+      .f-ask.is-open .f-ask-c {
+        right: calc(var(--btn) + 8px);
+        bottom: calc((var(--btn) - 40px) / 2);
+        opacity: 1;
+        visibility: visible;
+        transition: right 0.7s var(--ease), bottom 0.7s var(--ease), background-color 0.3s, color 0.3s, opacity 0.5s 0.3s, visibility 0s;
+      }
+      /* Calgary stays level with the box's first line while the form opens */
+      @media (min-width: 900px) {
+        .f-big span {
+          line-height: var(--btn-lg);
+        }
       }
       .f-bot {
         display: flex;
@@ -2787,16 +2964,16 @@
         padding: 26px var(--side) 60px;
         box-sizing: content-box;
         font-size: var(--fs-xs);
-        color: rgba(13, 19, 18, 0.5);
+        color: rgba(255, 255, 255, 0.76);
         background:
-          linear-gradient(90deg, transparent, rgba(13, 19, 18, 0.16) 18%, rgba(13, 19, 18, 0.16) 82%, transparent) top / 100% 1px no-repeat;
+          linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2) 18%, rgba(255, 255, 255, 0.2) 82%, transparent) top / 100% 1px no-repeat;
       }
       .f-bot nav {
         display: flex;
         gap: 18px;
       }
       .f-bot a:hover {
-        color: var(--ink);
+        color: #fff;
       }
 
       .btn {
@@ -3155,16 +3332,14 @@
         .fq-in {
           padding: 0 16px 22px;
         }
-        .foot {
-          padding-top: 80px;
-        }
         .f-g {
           grid-template-columns: 1fr;
           gap: 40px;
         }
         .f-big {
           flex-direction: column;
-          gap: 10px;
+          align-items: flex-start;
+          gap: 16px;
           padding-top: 28px;
         }
         .f-bot {
@@ -5455,7 +5630,16 @@
           </ul></nav>
         </div>
         <div class="f-big">
-          <a href="mailto:hello@dentalmediacorp.com">hello@dentalmediacorp.com</a>
+          <!-- Elementor: Form widget (one text field + submit button, icons from Phosphor), emailing Brad. Prototype: assets/js/f-ask.js posts to /api/query, which sends it over the SMTP account in .env. -->
+          <form class="f-ask">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0" />
+            <i class="ph ph-envelope-simple f-ask-i" aria-hidden="true"></i>
+            <i class="ph ph-file-text f-ask-t" aria-hidden="true"></i>
+            <textarea name="q" rows="1" placeholder="Write your query" aria-label="Your query"></textarea>
+            <div class="f-ask-e" inert><div><input type="email" name="email" placeholder="Please enter your email" aria-label="Your email" autocomplete="email" /></div></div>
+            <button class="f-ask-c" type="button" aria-label="Close the form"><i class="ph ph-caret-up" aria-hidden="true"></i></button>
+            <button type="submit" aria-label="Send your query"><i class="ph-fill ph-paper-plane-tilt" aria-hidden="true"></i></button>
+          </form>
           <span>Calgary, Alberta</span>
         </div>
       </div>
@@ -6341,5 +6525,6 @@
         addEventListener("load", () => ScrollTrigger.refresh());
       })();
     </script>
+    <script src="assets/js/f-ask.js" defer></script>
   </body>
 </html>

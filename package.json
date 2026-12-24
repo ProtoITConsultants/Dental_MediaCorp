@@ -1,0 +1,10 @@
+{
+  "name": "dental-media-corp",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "nodemailer": "^11.1.0"
+  }
+}
