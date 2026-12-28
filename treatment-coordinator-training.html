@@ -832,14 +832,18 @@
         display: none;
         height: calc(100 * var(--uvh));
         height: calc(100 * var(--udvh)); /* exactly the visible screen, browser bars included */
-        background:
-          radial-gradient(120% 60% at 100% 100%, rgba(27, 127, 115, 0.35), transparent 60%),
-          #050807;
+        /* the dashboards band's deep teal (.dc, .meth, .foot) (user 2026-12-28) */
+        background: radial-gradient(60% 120% at 100% 100%, rgba(73, 184, 166, 0.6), rgba(42, 148, 136, 0.18) 55%, transparent 75%),
+          linear-gradient(115deg, var(--ink) 0%, #12302c 45%, var(--deep) 70%, var(--teal) 130%);
         color: #fff;
         overflow: hidden;
       }
       .mnav.open {
         display: block;
+      }
+      /* the brand line in mint, as in the footer */
+      .mnav .brand small {
+        color: var(--mint-2);
       }
       .mnav-in {
         position: relative;
@@ -5066,7 +5070,7 @@
             </div>
             <div class="svb-w">
             <div class="svb" id="svb">
-              <div class="svb-img"><img src="assets/img/siteimages/treatment-coordinator-training.webp" alt="A dentist treating a patient while her assistant helps chairside" width="1280" height="720" style="--pos: 50% 28%; --pos-m: 48% 40%" fetchpriority="high" decoding="async" /></div>
+              <div class="svb-img"><img src="assets/img/services/in-clinic-training.webp" alt="A clinic team member explaining a treatment plan to a patient on a screen" width="2235" height="1460" style="--pos: 50% 50%; --pos-m: 18% 50%" fetchpriority="high" decoding="async" /></div>
             </div>
               <!-- the results sit outside the clipped banner, in the notch the script cuts for them (as the home case cards' tab) -->
             <div class="svb-tab"><div class="h-stat svb-nums"><div class="h-num"><b><em>5k+</em></b><small>Consultations</small></div><div class="h-num"><b><em>$10M+</em></b><small>Treatments</small></div></div></div>

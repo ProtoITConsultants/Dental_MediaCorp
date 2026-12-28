@@ -768,14 +768,18 @@
         display: none;
         height: calc(100 * var(--uvh));
         height: calc(100 * var(--udvh)); /* exactly the visible screen, browser bars included */
-        background:
-          radial-gradient(120% 60% at 100% 100%, rgba(27, 127, 115, 0.35), transparent 60%),
-          #050807;
+        /* the dashboards band's deep teal (.dc, .meth, .foot) (user 2026-12-28) */
+        background: radial-gradient(60% 120% at 100% 100%, rgba(73, 184, 166, 0.6), rgba(42, 148, 136, 0.18) 55%, transparent 75%),
+          linear-gradient(115deg, var(--ink) 0%, #12302c 45%, var(--deep) 70%, var(--teal) 130%);
         color: #fff;
         overflow: hidden;
       }
       .mnav.open {
         display: block;
+      }
+      /* the brand line in mint, as in the footer */
+      .mnav .brand small {
+        color: var(--mint-2);
       }
       .mnav-in {
         position: relative;

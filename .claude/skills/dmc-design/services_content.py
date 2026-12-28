@@ -96,8 +96,8 @@ SERVICES = [
     },
     {
         "file": "dental-seo.html", "slug": "dental-seo", "svc": "svc-seo",
-        "photo": "dental-seo-hero.webp", "photo_src": "assets/img/siteimages/dental-seo.webp", "photo_wh": (1280, 720),  # the client's photo (user, 2026-11-30; file: Dental_Video_Marketing.JPG)
-        "photo_alt": "A clinic team member photographing the clinic with a camera and ring light", "photo_pos": "55% 32%", "photo_pos_m": "60% 40%",  # Pexels 8828584 (free Pexels licence), 3840px
+        "photo": "dental-seo-hero.webp", "photo_src": "assets/img/services/maps-seo.webp", "photo_wh": (3840, 1939),  # Google Maps on a phone (user, 2026-12-28)
+        "photo_alt": "A phone showing a local area on Google Maps", "photo_pos": "50% 68%", "photo_pos_m": "38% 50%",
         "name": "Dental SEO &amp; AI SEO",
         "title": "Dental SEO &amp; AI SEO: Get Found on Google, Maps &amp; AI Search | Dental Media Corp",
         "desc": "We get your clinic found on Google Search, Google Maps and AI search like ChatGPT, Claude and Gemini, so more patients near you choose your clinic.",
@@ -209,8 +209,8 @@ SERVICES = [
     },
     {
         "file": "treatment-coordinator-training.html", "slug": "treatment-coordinator-training", "svc": "svc-training",
-        "photo": "treatment-coordinator-training-hero.webp", "photo_src": "assets/img/siteimages/treatment-coordinator-training.webp", "photo_wh": (1280, 720),  # the client's photo (user, 2026-11-30)
-        "photo_alt": "A dentist treating a patient while her assistant helps chairside", "photo_pos": "50% 28%", "photo_pos_m": "48% 40%",  # Pexels 4266945 (free Pexels licence), 3840px
+        "photo": "treatment-coordinator-training-hero.webp", "photo_src": "assets/img/services/in-clinic-training.webp", "photo_wh": (2235, 1460),  # treatment plan consult (user, 2026-12-28)
+        "photo_alt": "A clinic team member explaining a treatment plan to a patient on a screen", "photo_pos": "50% 50%", "photo_pos_m": "18% 50%",
         "name": "Treatment Coordinator Training",
         "title": "Treatment Coordinator Training: More Patients Saying Yes | Dental Media Corp",
         "desc": "We coach your treatment coordinators and team to present treatment with confidence, so more of the patients you see go ahead with care.",

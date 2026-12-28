@@ -868,14 +868,18 @@
         display: none;
         height: calc(100 * var(--uvh));
         height: calc(100 * var(--udvh)); /* exactly the visible screen, browser bars included */
-        background:
-          radial-gradient(120% 60% at 100% 100%, rgba(27, 127, 115, 0.35), transparent 60%),
-          #050807;
+        /* the dashboards band's deep teal (.dc, .meth, .foot) (user 2026-12-28) */
+        background: radial-gradient(60% 120% at 100% 100%, rgba(73, 184, 166, 0.6), rgba(42, 148, 136, 0.18) 55%, transparent 75%),
+          linear-gradient(115deg, var(--ink) 0%, #12302c 45%, var(--deep) 70%, var(--teal) 130%);
         color: #fff;
         overflow: hidden;
       }
       .mnav.open {
         display: block;
+      }
+      /* the brand line in mint, as in the footer */
+      .mnav .brand small {
+        color: var(--mint-2);
       }
       .mnav-in {
         position: relative;
@@ -6034,6 +6038,17 @@
         <div class="svk-grid" id="vGrid">
           <article class="svk">
             <div class="svk-in">
+              <h3 class="svk-t"><a class="hl" href="dental-call-centre.html">Dental Call Centre</a></h3>
+              <div class="svk-media">
+                <div class="svk-ph"><img src="assets/img/services/call-centre.webp" alt="" width="800" height="1198" style="object-position: 40% 30%" loading="lazy" decoding="async" /></div>
+              </div>
+              <p class="svk-q">Don’t have time to chase leads?</p>
+              <p class="svk-p">Our dedicated in-house call centre handles patient inquiries, qualification, ongoing follow-up and appointment booking directly into your schedule.</p>
+              <a class="cta light svk-go" href="dental-call-centre.html" aria-label="View details: Dental Call Centre"><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
+            </div>
+          </article>
+          <article class="svk">
+            <div class="svk-in">
               <h3 class="svk-t"><a class="hl" href="dental-marketing.html">Dental Marketing</a></h3>
               <div class="svk-media">
                 <div class="svk-ph"><img src="assets/img/services/dental-marketing.webp" alt="" width="1669" height="933" style="object-position: 50% 40%" loading="lazy" decoding="async" /></div>
@@ -6058,7 +6073,7 @@
             <div class="svk-in">
               <h3 class="svk-t"><a class="hl" href="dental-seo.html">Dental SEO &amp; AI SEO</a></h3>
               <div class="svk-media">
-                <div class="svk-ph"><img src="assets/img/services/ai-seo.webp" alt="" width="1187" height="1158" style="object-position: 30% 50%" loading="lazy" decoding="async" /></div>
+                <div class="svk-ph"><img src="assets/img/services/maps-seo-card.webp" alt="" width="1920" height="970" style="object-position: 37% 50%" loading="lazy" decoding="async" /></div>
               </div>
               <p class="svk-q">Want more patients to find you organically?</p>
               <p class="svk-p">We strengthen your online visibility across Google Search, Maps and AI-powered search platforms, helping prospective patients discover your practice.</p>
@@ -6078,20 +6093,9 @@
           </article>
           <article class="svk">
             <div class="svk-in">
-              <h3 class="svk-t"><a class="hl" href="dental-call-centre.html">Dental Call Centre</a></h3>
-              <div class="svk-media">
-                <div class="svk-ph"><img src="assets/img/services/call-centre.webp" alt="" width="800" height="1198" style="object-position: 40% 30%" loading="lazy" decoding="async" /></div>
-              </div>
-              <p class="svk-q">Don’t have time to chase leads?</p>
-              <p class="svk-p">Our dedicated in-house call centre handles patient inquiries, qualification, ongoing follow-up and appointment booking directly into your schedule.</p>
-              <a class="cta light svk-go" href="dental-call-centre.html" aria-label="View details: Dental Call Centre"><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
-            </div>
-          </article>
-          <article class="svk">
-            <div class="svk-in">
               <h3 class="svk-t"><a class="hl" href="treatment-coordinator-training.html">In-Clinic Training</a></h3>
               <div class="svk-media">
-                <div class="svk-ph"><img src="assets/img/siteimages/treatment-coordinator-training.webp" alt="" width="1280" height="720" style="object-position: 47% 50%" loading="lazy" decoding="async" /></div>
+                <div class="svk-ph"><img src="assets/img/services/in-clinic-training-card.webp" alt="" width="1600" height="1067" style="object-position: 33% 35%" loading="lazy" decoding="async" /></div>
               </div>
               <p class="svk-q">Want more patients to accept treatment?</p>
               <p class="svk-p">We help your team communicate treatment value, navigate patient objections and confidently guide patients toward treatment acceptance.</p>
