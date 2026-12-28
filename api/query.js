@@ -1,10 +1,13 @@
-// Footer "Write your query" form: emails the query to MAIL_TO through the SMTP account in .env.
+// Footer "Write your query" form: emails the inquiry to Brad through the SMTP account in .env (SMTP_USER, SMTP_PASS).
 // Works as a Vercel function (api/query.js) and through server.js for local runs.
 const nodemailer = require("nodemailer");
+const fs = require("fs");
 const path = require("path");
 const template = require("./email-template");
 
 const MAX = 2000;
+const BRAD = "Brad@dentalmediacorp.com";
+const LOGO = path.join(__dirname, "..", "assets", "dmc-mark.png");
 
 module.exports = async (req, res) => {
   const send = (code, body) => {
@@ -27,7 +30,7 @@ module.exports = async (req, res) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254)
     return send(400, { ok: false, error: "Please enter a valid email address." });
 
-  const { SMTP_USER, SMTP_PASS, MAIL_TO } = process.env;
+  const { SMTP_USER, SMTP_PASS, MAIL_TO, VERCEL_ENV } = process.env;
   if (!SMTP_USER || !SMTP_PASS) {
     console.error("query: SMTP_USER or SMTP_PASS is empty in .env");
     return send(500, { ok: false, error: "Email isn't set up yet. Please try again later." });
@@ -35,12 +38,12 @@ module.exports = async (req, res) => {
 
   const message = {
     from: `"Dental Media Corp website" <${SMTP_USER}>`,
-    to: MAIL_TO || "Brad@dentalmediacorp.com",
-    replyTo: email, // the sender must stay the SMTP account (servers refuse anything else); Reply goes to the visitor
-    subject: `New query from the website: ${email}`,
-    text: `From: ${email}\n\n${q}\n\n---\nSent from the footer form${page ? ` on ${page}` : ""}.`,
+    to: VERCEL_ENV === "production" ? BRAD : MAIL_TO || BRAD, // the live site always writes to Brad; MAIL_TO is for tests only
+    replyTo: { name: "", address: email }, // the sender must stay the SMTP account (servers refuse anything else); Reply goes to the visitor
+    subject: template.subject({ q, page }),
+    text: `New inquiry from ${email}\n\n${q}\n\n---\nSent from: ${template.about(page).name}\nPress Reply to answer them directly.`,
     html: template({ q, email, page }),
-    attachments: [{ filename: "dmc-mark.png", path: path.join(__dirname, "..", "assets", "dmc-mark.png"), cid: "dmc-mark" }],
+    attachments: fs.existsSync(LOGO) ? [{ filename: "dmc-mark.png", path: LOGO, cid: "dmc-mark" }] : [], // no logo is better than no email
   };
   const auth = { user: SMTP_USER, pass: SMTP_PASS };
   let last;
