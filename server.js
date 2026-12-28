@@ -1,4 +1,4 @@
-// Local server: serves the site and the footer query endpoint. Run: npm start, then open http://localhost:3000
+// Local server: serves the site and the form endpoints (footer query, booking). Run: npm start, then open http://localhost:3000
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -13,7 +13,7 @@ const loadEnv = () => {
   } catch {}
 };
 loadEnv();
-const query = require("./api/query");
+const API = { "/api/query": require("./api/query"), "/api/book": require("./api/book") };
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 3000;
@@ -30,7 +30,7 @@ const hidden = (rel) =>
 http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
 
-  if (url.pathname === "/api/query") {
+  if (Object.hasOwn(API, url.pathname)) {
     // let the page on Live Server (localhost:5501) post here
     const origin = req.headers.origin || "";
     if (/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)) {
@@ -46,7 +46,7 @@ http.createServer(async (req, res) => {
       if (body.length > 100000) { res.statusCode = 413; return res.end(); }
     }
     try { req.body = JSON.parse(body || "{}"); } catch { req.body = {}; }
-    return query(req, res);
+    return API[url.pathname](req, res);
   }
 
   let p;

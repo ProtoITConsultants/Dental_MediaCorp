@@ -1,9 +1,11 @@
-// Footer "Write your query" form: emails the inquiry to Brad through the SMTP account in .env (SMTP_USER, SMTP_PASS).
+// Footer "Write your query" form: emails the inquiry to Brad through the SMTP account in .env (SMTP_USER, SMTP_PASS)
+// and saves it in GoHighLevel (contact + note + tag "website inquiry") when GHL_TOKEN is set.
 // Works as a Vercel function (api/query.js) and through server.js for local runs.
 const nodemailer = require("nodemailer");
 const fs = require("fs");
 const path = require("path");
 const template = require("./email-template");
+const ghl = require("./_ghl");
 
 const MAX = 2000;
 const BRAD = "Brad@dentalmediacorp.com";
@@ -30,10 +32,30 @@ module.exports = async (req, res) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254)
     return send(400, { ok: false, error: "Please enter a valid email address." });
 
+  // independent of each other: the inquiry counts as received once Brad's inbox or GoHighLevel has it
+  const [mailed, saved] = await Promise.all([mail({ q, email, page }), save({ q, email, page })]);
+  if (mailed || saved) return send(200, { ok: true });
+  send(502, { ok: false, error: "Couldn't send right now. Please try again." });
+};
+
+async function save({ q, email, page }) {
+  if (!ghl.ready()) return false;
+  try {
+    const id = await ghl.saveContact({ email });
+    await ghl.addNote(id, "Website inquiry", [["Message", q], ["Page", template.about(page).name]]);
+    await ghl.addTag(id, "website inquiry").catch((err) => console.error("query:", err.message));
+    return true;
+  } catch (err) {
+    console.error("query:", err.message);
+    return false;
+  }
+}
+
+async function mail({ q, email, page }) {
   const { SMTP_USER, SMTP_PASS, MAIL_TO, VERCEL_ENV } = process.env;
   if (!SMTP_USER || !SMTP_PASS) {
-    console.error("query: SMTP_USER or SMTP_PASS is empty in .env");
-    return send(500, { ok: false, error: "Email isn't set up yet. Please try again later." });
+    console.error("query: SMTP_USER or SMTP_PASS is empty");
+    return false;
   }
 
   const message = {
@@ -50,15 +72,15 @@ module.exports = async (req, res) => {
   for (const s of await servers(SMTP_USER)) {
     try {
       await nodemailer.createTransport({ ...s, secure: s.port === 465, auth, connectionTimeout: 10000 }).sendMail(message);
-      return send(200, { ok: true });
+      return true;
     } catch (err) {
       last = err;
       if (err.code === "EAUTH" || err.responseCode === 535) break; // wrong user/password: another server won't help
     }
   }
   console.error("query: send failed:", last && last.message, last && last.rejected ? `(rejected: ${last.rejected.join(", ")}, to: ${JSON.stringify(message.to)})` : "");
-  send(502, { ok: false, error: "Couldn't send right now. Please try again." });
-};
+  return false;
+}
 
 // The SMTP server is worked out from SMTP_USER's domain (its MX records), so .env needs only the user and password.
 // Optional override: SMTP_HOST (+ SMTP_PORT) in the environment.

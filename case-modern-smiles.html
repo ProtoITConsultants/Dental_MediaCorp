@@ -3661,7 +3661,8 @@
         color: var(--body);
       }
       .bk-msg button,
-      .bk-msg a {
+      .bk-msg a,
+      .bk-err a {
         color: var(--teal);
         font-weight: 600;
         text-decoration: underline;
@@ -5404,13 +5405,13 @@
             </div>
             <div class="ct-body">
         <!-- Elementor: HTML widget. Open times are read live from LeadConnector (calendar eUrf2zbFwuzAXtbJs1I8).
-       The final booking posts to data-book-endpoint: a WordPress endpoint that creates the appointment
-       through the LeadConnector API with a private token kept on the server. -->
+       The final booking posts to data-book-endpoint (api/book.js), which creates the contact and the
+       appointment through the LeadConnector API with a private token kept on the server. -->
         <div
           class="bk"
           id="bk"
           data-calendar="eUrf2zbFwuzAXtbJs1I8"
-          data-book-endpoint=""
+          data-book-endpoint="/api/book"
         >
           <aside class="bk-info">
             <span class="bk-logo"
@@ -6063,7 +6064,12 @@
         {
           const bk = $("#bk"),
             CAL = bk.dataset.calendar,
-            BOOK_URL = bk.dataset.bookEndpoint || "";
+            // Live Server (5501) only serves files, so locally the form talks to npm start (port 3000)
+            BOOK_URL = bk.dataset.bookEndpoint
+              ? (location.port === "5501" || location.protocol === "file:"
+                  ? "http://localhost:3000"
+                  : "") + bk.dataset.bookEndpoint
+              : "";
           const daysEl = $("#bkDays"),
             monthEl = $("#bkMonth"),
             msgEl = $("#bkMsg"),
@@ -6440,15 +6446,34 @@
                     calendarId: CAL,
                     slot: sel.slot,
                     timezone: tz,
+                    page: location.pathname,
                     ...data,
                   }),
                 });
-                if (!r.ok) throw new Error(r.status);
-              } catch (err) {
+                const d = await r.json().catch(() => ({}));
+                if (!r.ok || !d.ok) throw d;
+              } catch (d) {
                 btn.disabled = false;
                 btn.textContent = "Schedule Call";
-                $("#bkErr").textContent =
-                  "That time could not be booked. Please pick another time or try again.";
+                const err = $("#bkErr");
+                if (d.taken) {
+                  // someone else got it: load the open times again, so it is gone when they go back
+                  err.textContent = d.error;
+                  Object.keys(cache).forEach((k) => delete cache[k]);
+                  sel.date = sel.slot = null;
+                  bk.classList.remove("has-day");
+                  timesEl.hidden = true;
+                  render();
+                } else if (d.error && !d.fallback) err.textContent = d.error;
+                else {
+                  err.textContent = (d.error || "We couldn’t book that time.") + " ";
+                  const a = document.createElement("a");
+                  a.href = "https://api.leadconnectorhq.com/widget/bookings/dmc-calendar-intro";
+                  a.target = "_blank";
+                  a.rel = "noopener";
+                  a.textContent = "Book on LeadConnector";
+                  err.append(a);
+                }
                 return;
               }
             }
