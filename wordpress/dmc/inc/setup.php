@@ -163,6 +163,7 @@ add_action( 'wp_ajax_dmc_setup', function () {
 
 function dmc_purge() {
 	if ( class_exists( '\Elementor\Plugin' ) ) \Elementor\Plugin::$instance->files_manager->clear_cache();
+	if ( is_callable( [ '\RankMath\Sitemap\Cache', 'invalidate_storage' ] ) ) \RankMath\Sitemap\Cache::invalidate_storage();
 	wp_cache_flush();
 	return dmc_clear_cache();
 }

@@ -131,6 +131,11 @@ add_filter( 'wp_speculation_rules_configuration', fn( $c ) => is_array( $c ) ? [
 add_filter( 'template_include', fn( $t ) => null !== dmc_current() ? DMC_DIR . '/page.php' : $t, PHP_INT_MAX );
 
 /* ---------- search engines ---------- */
+/* the blog page has a button per topic, so WordPress's own bare category lists send visitors there and stay out of the sitemap */
+add_action( 'template_redirect', function () {
+	if ( is_category() && wp_safe_redirect( home_url( '/blog/' ), 301 ) ) exit;
+}, 0 );
+add_filter( 'rank_math/sitemap/exclude_taxonomy', fn( $no, $tax ) => 'category' === $tax ? true : $no, 10, 2 );
 /* articles are signed by the company, not by whoever typed them in */
 add_filter( 'get_the_author_display_name', fn( $n ) => is_singular( 'post' ) ? 'Dental Media Corp' : $n );
 add_filter( 'rank_math/json_ld', function ( $d ) {

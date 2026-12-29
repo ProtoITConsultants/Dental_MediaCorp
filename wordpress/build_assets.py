@@ -52,7 +52,7 @@ JS = f"""/* Dental Media Corp: every page's behaviour in one cached file. Each b
         const isHome = !!$("#hero");
         const goTo = (t) => {{
           if (hasG) gsap.getTweensOf(t).forEach((tw) => tw.progress(1));
-          if (lenis) lenis.scrollTo(t, {{ duration: 1.4, offset: isHome ? (t.id === "contact" ? -110 : 0) : -90 }});
+          if (lenis) lenis.scrollTo(t, {{ duration: 1.4, offset: isHome && t.id !== "contact" ? 0 : -90 }});
           else t.scrollIntoView({{ behavior: reduce ? "auto" : "smooth" }});
         }};
 {span(home, "$$('a[href^=", "/* ---------- the team cards")}
@@ -227,6 +227,10 @@ def split(sel):
         else: c += ch_
     return [x.strip() for x in r + [c] if x.strip()]
 def usable(sel, words):
+    # :is(.a, .b) needs one of its parts on the page, not all of them
+    for part in re.findall(r":(?:is|where)\(((?:[^()]|\([^()]*\))*)\)", sel):
+        if not any(usable(x, words) for x in split(part)): return False
+    sel = re.sub(r":(?:is|where)\((?:[^()]|\([^()]*\))*\)", "", sel)
     s = re.sub(r":not\((?:[^()]|\([^()]*\))*\)", "", sel); s = re.sub(r"\[[^\]]*\]", "", s)
     return all(w in words for w in re.findall(r"[.#]([A-Za-z_][\w-]*)", s))
 def mini(s):

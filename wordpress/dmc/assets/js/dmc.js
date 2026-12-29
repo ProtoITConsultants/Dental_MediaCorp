@@ -67,7 +67,7 @@ else root.style.overflow = on ? "hidden" : "";
 const isHome = !!$("#hero");
 const goTo = (t) => {
 if (hasG) gsap.getTweensOf(t).forEach((tw) => tw.progress(1));
-if (lenis) lenis.scrollTo(t, { duration: 1.4, offset: isHome ? (t.id === "contact" ? -110 : 0) : -90 });
+if (lenis) lenis.scrollTo(t, { duration: 1.4, offset: isHome && t.id !== "contact" ? 0 : -90 });
 else t.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
 };
 $$('a[href^="#"]').forEach((a) =>

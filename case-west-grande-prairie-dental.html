@@ -2605,6 +2605,7 @@
       }
       .ct {
         position: relative;
+        scroll-margin-top: 90px; /* #contact is the booking block itself, so every "Book a Call" lands on the calendar, under the nav */
       }
       .ct-in {
         position: relative;
@@ -5415,8 +5416,8 @@
 
       <!-- ============ 5. BOOK A FREE STRATEGY CALL (the home page's calendar section; user, replaces What next) ============ -->
       <!-- the calendar: live open times from LeadConnector -->
-      <section class="book" id="contact" aria-labelledby="ct-title">
-        <div class="wrap ct">
+      <section class="book" aria-labelledby="ct-title">
+        <div class="wrap ct" id="contact">
           <div class="ct-in">
             <div class="sh">
           <h2 class="t-h2" id="ct-title">

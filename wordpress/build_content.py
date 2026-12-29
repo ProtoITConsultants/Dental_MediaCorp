@@ -216,7 +216,7 @@ for k, i in (("book", 1), ("rep", 2)):
         im = dc.select_one(f'{sel} img[data-k="{k}"]'); on = ' class="on"' if "on" in im.get("class", []) else ""
         im.replace_with('{{img d%d_%s|%s|lazy%s|data-k="%s"%s}}' % (i, key, size, " deco" if not im.get("alt") else "", k, on))
     box = dc.select_one(f'.dc-notes[data-k="{k}"]'); box.clear(); box.append("{{NOTES%d}}" % i)
-h = raw(bk).replace('<div class="wrap ct">', "{{#dash}}" + raw(dc) + '{{/dash}}<div class="wrap ct">')
+h = raw(bk).replace('<div class="wrap ct" id="contact">', "{{#dash}}" + raw(dc) + '{{/dash}}<div class="wrap ct" id="contact">')
 for i in (1, 2):
     pk = "{{#_first}}%s{{/_first}}" % (" pk" if i == 1 else "")
     h = h.replace("{{NOTES%d}}" % i, '{{#d%d_notes}}<div class="dc-note n{{_i}}%s" style="--i:{{_0}}"><span class="dc-ni"><i class="{{icon icon}}"></i></span><span><b>{{title}}</b><small>{{text}}</small></span></div>{{/d%d_notes}}' % (i, pk if i == 1 else "", i))
