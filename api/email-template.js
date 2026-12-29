@@ -23,7 +23,7 @@ const SERVICES = {
   "treatment-coordinator-training": "Consultation Training",
   "dental-reporting-dashboard": "Dental Reporting Dashboard",
 };
-const PAGES = { "": "Home", index: "Home", "case-studies": "Case Studies", reviews: "Reviews", blog: "Blog" };
+const PAGES = { "": "Home", index: "Home", "case-studies": "Case Studies", reviews: "Reviews", blog: "Blog", "privacy-policy": "Privacy Policy", "terms-of-service": "Terms of Use" };
 const about = (page) => {
   const slug = String(page || "").split("/").filter(Boolean).pop() || "";
   const key = slug.replace(/\.html$/, "");
