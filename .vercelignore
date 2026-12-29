@@ -1,0 +1,6 @@
+# On GitHub, but not part of the website: Vercel leaves these out of the deploy
+/.claude
+/.vscode
+/CLAUDE.md
+/Webcopy.pdf
+/server.js
