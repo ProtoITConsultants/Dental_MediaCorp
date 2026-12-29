@@ -33,7 +33,7 @@ PRIVACY = [
     ('Who helps us run the site', P('We share your details only with the companies that provide the tools we use:') + UL(
         '<b>GoHighLevel (LeadConnector):</b> our booking calendar and contact records',
         '<b>Google:</b> our email, and Google Meet for calls',
-        '<b>Vercel:</b> website hosting') + P(
+        '<b>WordPress and SiteGround:</b> our website and its hosting') + P(
         'Our fonts, icons and page scripts load from Google Fonts, Fontshare, Cloudflare and unpkg. Videos play through YouTube, and only load when you press play. These companies receive your IP address when your browser loads something from them.',
         'We may also share information if the law requires it.')),
     ('Where it is stored', P(
