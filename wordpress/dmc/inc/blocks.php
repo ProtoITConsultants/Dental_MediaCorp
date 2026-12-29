@@ -1,0 +1,151 @@
+<?php
+/* Every section of the site: its fields (they become the controls in Elementor) and the data it reads from ACF. */
+defined( 'ABSPATH' ) || exit;
+
+/* field = key => [ type, label, extra ]; types: text, lines (one line per row, *accent*), area, rich, img, icon, yes, list, pick */
+function dmc_blocks() {
+	static $b;
+	if ( $b ) return $b;
+	$title = [ 'title' => [ 'lines', 'Heading (each row is a line, *stars* make the accent)' ] ];
+	$cta   = [ 'cta_text' => [ 'text', 'Button text' ], 'cta_url' => [ 'text', 'Button link' ] ];
+	$intro = [ 'label' => [ 'text', 'Small label' ] ] + $title + [ 'text' => [ 'area', 'Text' ] ];
+	$nums  = [ 'numbers' => [ 'list', 'Numbers', [ 'icon' => [ 'icon', 'Icon' ], 'bold' => [ 'text', 'Number' ], 'text' => [ 'text', 'Words' ], 'stars' => [ 'yes', 'Show five stars' ] ] ] ];
+	$stats = [ 'stats' => [ 'list', 'Numbers', [ 'num' => [ 'text', 'Number' ], 'label' => [ 'text', 'Words' ] ] ] ];
+	$note  = [ 'icon' => [ 'icon', 'Icon' ], 'title' => [ 'text', 'Bold line' ], 'text' => [ 'text', 'Small line' ] ];
+	$dash  = fn( $n, $w ) => [
+		"d{$n}_title"  => [ 'lines', "$w: heading" ], "d{$n}_text" => [ 'area', "$w: text" ],
+		"d{$n}b_text"  => [ 'text', "$w: button text" ], "d{$n}b_url" => [ 'text', "$w: button link" ],
+		"d{$n}_laptop" => [ 'img', "$w: laptop picture" ], "d{$n}_phone" => [ 'img', "$w: phone picture" ],
+		"d{$n}_a"      => [ 'text', "$w: first step" ], "d{$n}_b" => [ 'text', "$w: second step" ],
+		"d{$n}_notes"  => [ 'list', "$w: small cards", $note ],
+	];
+	$b = [
+		'home-hero'     => [ 'Home: hero', 'home', $title + [ 'sub' => [ 'area', 'Text' ], 'mark' => [ 'img', 'Picture' ] ] + $cta + [
+			'badges' => [ 'list', 'Badges', [ 'kind' => [ 'pick', 'Logo', [ 'google' => 'Google', 'meta' => 'Meta', 'image' => 'Picture', 'icon' => 'Icon' ] ], 'icon' => [ 'icon', 'Icon' ], 'image' => [ 'img', 'Picture' ], 'css' => [ 'text', 'Style name' ], 'bold' => [ 'text', 'Bold word' ], 'text' => [ 'text', 'Words' ] ] ],
+		] + $stats ],
+		'home-problems' => [ 'Home: problems', 'home', $title + [ 'sub' => [ 'area', 'Text' ], 'items' => [ 'list', 'Problems', [ 'title' => [ 'text', 'Title' ], 'text' => [ 'area', 'Text' ], 'icon' => [ 'icon', 'Icon' ] ] ] ] ],
+		'home-method'   => [ 'Home: the DMC Method', 'home', $title + [ 'steps' => [ 'list', 'Steps', [
+			'tab' => [ 'text', 'Tab name' ], 'title' => [ 'lines', 'Heading' ], 'text' => [ 'area', 'Text' ], 'cta_text' => [ 'text', 'Button text' ], 'cta_url' => [ 'text', 'Button link' ],
+			'kind' => [ 'pick', 'Picture style', [ 'phone' => 'Phone', 'photo' => 'Photo', 'duo' => 'Laptop and phone' ] ], 'image' => [ 'img', 'Picture' ], 'image2' => [ 'img', 'Phone picture' ],
+			'chip_icon' => [ 'icon', 'Small card: icon' ], 'chip_title' => [ 'text', 'Small card: title' ], 'chip_text' => [ 'text', 'Small card: text' ], 'chip_pink' => [ 'yes', 'Small card in pink' ],
+		] ] ] ],
+		'home-cases'    => [ 'Home: case studies', 'home', $title + [ 'note' => [ 'text', 'Small note' ] ], 'The clinics come from the Case Studies pages.' ],
+		'home-services' => [ 'Home: services', 'home', $title + $cta, 'The cards come from the service pages.' ],
+		'booking'       => [ 'Booking calendar', 'case', $title + [
+			'calendar' => [ 'pick', 'Calendar', [ 'eUrf2zbFwuzAXtbJs1I8' => 'Intro Call (45 min)', '709qVi9A1w9vEmue5l75' => 'Discovery Call (30 min)' ] ],
+			'call' => [ 'text', 'Name of the call' ], 'length' => [ 'text', 'Length' ], 'desc' => [ 'area', 'Text' ], 'dash' => [ 'yes', 'Show the dashboards above the calendar' ],
+		] + $dash( 1, 'Bookings' ) + $dash( 2, 'Reporting' ) ],
+		'svc-hero'      => [ 'Service: top', 'service', $title + [ 'text' => [ 'area', 'Text (an empty row starts a new paragraph)' ], 'photo' => [ 'img', 'Photo' ], 'photo_pos' => [ 'text', 'Photo position, e.g. 50% 40%' ], 'photo_pos_m' => [ 'text', 'Photo position on phones' ] ] + $cta + $stats + [
+			'bar_label' => [ 'text', 'Name of the row below (screen readers)' ], 'bar' => [ 'list', 'Row below the photo', [ 'icon' => [ 'icon', 'Icon' ], 'bold' => [ 'text', 'Bold word' ], 'text' => [ 'text', 'Words' ] ] ],
+			'checks_title' => [ 'text', 'Checklist title' ], 'checks' => [ 'list', 'Checklist', [ 'title' => [ 'text', 'Title' ], 'text' => [ 'area', 'Text' ] ] ],
+		] ],
+		'svc-help'      => [ 'Service: how we help', 'service', $title + [ 'text' => [ 'area', 'Text' ], 'items' => [ 'list', 'Cards', [ 'icon' => [ 'icon', 'Icon' ], 'title' => [ 'text', 'Title' ], 'text' => [ 'area', 'Text' ] ] ] ] + $cta ],
+		'reviews'       => [ 'Client reviews', '', $title + [ 'page' => [ 'yes', 'Reviews page (no heading)' ] ], 'The reviews come from Reviews in the menu.' ],
+		'faq'           => [ 'FAQs', '', $title + [ 'mark' => [ 'img', 'Picture beside the questions (optional)' ] ] + $cta, 'The questions are in the FAQs box of this page (ACF).' ],
+		'case-hero'     => [ 'Case study: top', 'case', $title + [ 'label' => [ 'text', 'Small label' ], 'heading' => [ 'lines', 'Second heading' ], 'text' => [ 'area', 'Text (an empty row starts a new paragraph)' ] ] + $cta, 'The clinic, its numbers and photo are in the Case study box of this page (ACF).' ],
+		'case-video'    => [ 'Case study: video', 'case', [ 'embed' => [ 'text', 'Video embed address' ], 'still' => [ 'img', 'Picture' ], 'still_pos' => [ 'text', 'Picture position' ], 'line' => [ 'text', 'First line' ], 'line2' => [ 'text', 'Second line' ], 'play_label' => [ 'text', 'Play button name (screen readers)' ], 'button' => [ 'text', 'Button text' ] ] ],
+		'case-list'     => [ 'Case studies: all', 'cases', $intro + $cta + [ 'note' => [ 'text', 'Small note' ] ], 'The clinics come from the Case Studies pages.' ],
+		'review-head'   => [ 'Reviews: top', 'reviews', $intro + $nums + $cta ],
+		'blog-list'     => [ 'Blog: list', 'blog', $intro + $nums + [ 'posts' => [ 'list', 'Posts', [ 'title' => [ 'text', 'Title' ], 'topic' => [ 'text', 'Topic' ], 'mins' => [ 'text', 'Minutes to read' ], 'link' => [ 'text', 'Link' ], 'photo' => [ 'img', 'Photo' ], 'photo_pos' => [ 'text', 'Photo position' ], 'icon' => [ 'icon', 'Icon' ] ] ] ] + $cta ],
+		'legal-head'    => [ 'Legal: top', 'legal', $intro + [ 'date' => [ 'text', 'Last updated line' ] ] ],
+		'legal-body'    => [ 'Legal: text', 'legal', [ 'label' => [ 'text', 'Page name (screen readers)' ], 'rows' => [ 'list', 'Rows', [ 'title' => [ 'text', 'Title' ], 'body' => [ 'rich', 'Text' ] ] ] ] ],
+	];
+	return $b;
+}
+
+/* one block's HTML. $set = what the editor saved; a field Elementor left out has its default */
+function dmc_block( $type, $set, $post_id ) {
+	$blocks = dmc_blocks();
+	if ( ! isset( $blocks[ $type ] ) ) return '';
+	$def = dmc_json( 'defaults' )[ $type ] ?? [];
+	$d   = [];
+	foreach ( $blocks[ $type ][2] as $k => $f ) {
+		$v = $set[ $k ] ?? $def[ $k ] ?? '';
+		if ( 'list' === $f[0] ) {
+			$v = array_map( fn( $r ) => array_intersect_key( (array) $r, $f[2] ) + array_fill_keys( array_keys( $f[2] ), '' ), is_array( $v ) ? array_values( $v ) : [] );
+		} elseif ( 'img' === $f[0] && is_array( $v ) && empty( $v['id'] ) && empty( $v['url'] ) ) {
+			$v = '';
+		}
+		$d[ $k ] = $v;
+	}
+	$glow = $set['glow'] ?? '';
+	switch ( $type ) {
+		case 'home-hero':
+			$d['reviews'] = dmc_reviews();
+			foreach ( $d['badges'] as &$x ) {
+				$x['is_google'] = 'google' === $x['kind'];
+				$x['is_meta']   = 'meta' === $x['kind'];
+				if ( 'image' !== $x['kind'] || ! dmc_pic( $x['image'] ) ) $x['image'] = '';
+				if ( $x['is_meta'] && ! $x['icon'] ) $x['icon'] = 'fill/meta-logo';
+			}
+			break;
+		case 'home-method':
+			foreach ( $d['steps'] as &$x ) foreach ( [ 'phone', 'photo', 'duo' ] as $k ) $x[ "is_$k" ] = $k === $x['kind'];
+			break;
+		case 'home-cases': case 'case-list': $d['cases'] = dmc_cases(); break;
+		case 'home-services': $d['services'] = dmc_services(); break;
+		case 'reviews': $d['reviews'] = dmc_reviews(); $d['is_page'] = ! empty( $d['page'] ); break;
+		case 'faq': $d['faqs'] = dmc_faqs( $post_id ); if ( ! $d['faqs'] ) return ''; break;
+		case 'case-hero':
+			$d['case'] = dmc_case( $post_id );
+			if ( $d['case']['spend_note'] ) $d['case']['spend_note'] = ' ' . $d['case']['spend_note'];
+			break;
+		case 'booking':
+			$d['book_url'] = esc_url( rest_url( 'dmc/v1/book' ) );
+			$d['logo']     = esc_url( get_template_directory_uri() . '/assets/dmc-mark.png' );
+			break;
+		case 'blog-list':
+			$n = [];
+			foreach ( $d['posts'] as &$x ) {
+				$x['slug'] = sanitize_title( str_replace( '&', '', $x['topic'] ) );
+				$n[ $x['slug'] ] ??= [ 'slug' => $x['slug'], 'name' => $x['topic'], 'count' => 0 ];
+				$n[ $x['slug'] ]['count']++;
+			}
+			$d['topics'] = [ [ 'slug' => 'all', 'name' => 'All posts', 'count' => count( $d['posts'] ) ], ...array_values( $n ) ];
+			break;
+	}
+	unset( $x );
+	$h = dmc_tpl( $type, $d );
+	if ( in_array( $glow, [ 'mint', 'pink' ], true ) ) $h .= '<div class="sbreak ' . $glow . '" aria-hidden="true"></div>';
+	return $h;
+}
+
+/* The page's blocks in order, read straight from what Elementor saved. Null when the page also holds other widgets. */
+function dmc_page_blocks( $post_id ) {
+	$raw = get_post_meta( $post_id, '_elementor_data', true );
+	$els = is_string( $raw ) ? json_decode( $raw, true ) : $raw;
+	if ( ! $els || ! is_array( $els ) ) return null;
+	$out  = [];
+	$walk = function ( $list ) use ( &$walk, &$out ) {
+		foreach ( $list as $e ) {
+			if ( 'widget' === ( $e['elType'] ?? '' ) ) {
+				if ( ! str_starts_with( $e['widgetType'] ?? '', 'dmc-' ) ) return false;
+				$out[] = [ substr( $e['widgetType'], 4 ), (array) ( $e['settings'] ?? [] ) ];
+			} elseif ( ! empty( $e['elements'] ) && ! $walk( $e['elements'] ) ) {
+				return false;
+			}
+		}
+		return true;
+	};
+	if ( ! $walk( $els ) || ! $out ) return null;
+	// one query for every picture on the page instead of one each
+	if ( preg_match_all( '/"id":"?(\d+)/', is_string( $raw ) ? $raw : wp_json_encode( $raw ), $m ) ) _prime_post_caches( array_unique( array_map( 'intval', $m[1] ) ), false, true );
+	return $out;
+}
+
+/* which stylesheets a page needs: the one of its main block last, so it wins */
+function dmc_bundles( $blocks ) {
+	$all = dmc_blocks();
+	$r   = [];
+	foreach ( $blocks as [ $t, $s ] ) {
+		$b = $all[ $t ][1] ?? '';
+		if ( 'svc-hero' === $t && ! empty( $s['checks'] ) ) $b = 'service-checks';
+		if ( $b ) $r[ $b ] ??= true;
+	}
+	$r = array_keys( $r );
+	if ( in_array( 'home', $r, true ) ) $r = array_diff( $r, [ 'case' ] );  // the home page's sheet already has the calendar
+	if ( in_array( 'service-checks', $r, true ) ) $r = array_diff( $r, [ 'service' ] );
+	return array_reverse( array_values( $r ) ) ?: [ 'legal' ];
+}
+
+add_action( 'elementor/elements/categories_registered', fn( $m ) => $m->add_category( 'dmc', [ 'title' => 'Dental Media Corp', 'icon' => 'eicon-font' ] ) );

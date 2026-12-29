@@ -1,0 +1,4 @@
+<section class="faq" id="faq" aria-labelledby="faq-title"><div class="wrap">
+<div class="sh"><h2 class="t-h2" id="faq-title">{{hr title}}</h2></div>
+{{#mark}}<div class="fq-grid"><div class="fq-mark" aria-hidden="true">{{img mark|(min-width: 900px) 33vw, 1px|lazy deco}}</div><div class="fq-col">{{/mark}}<div class="fq-list"{{#mark}} id="fqList"{{/mark}}>{{#faqs}}<div class="fq"><h3><button class="fq-q" type="button" id="fqq{{_n}}" aria-expanded="false" aria-controls="fqa{{_n}}"><span class="fq-n">{{_n}}</span><span class="fq-t">{{q}}</span><span class="fq-i" aria-hidden="true"><i class="ph ph-plus"></i></span></button></h3><div class="fq-a" id="fqa{{_n}}" role="region" aria-labelledby="fqq{{_n}}"><div class="fq-in">{{&a}}</div></div></div>{{/faqs}}</div>{{#mark}}<div class="fq-cta">{{cta cta}}</div></div></div>{{/mark}}
+</div></section>

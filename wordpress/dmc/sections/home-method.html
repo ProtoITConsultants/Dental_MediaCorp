@@ -1,0 +1,8 @@
+<section class="meth" id="dmc" aria-labelledby="dmc-title"><div class="wrap">
+<div class="sh"><h2 class="t-h2" id="dmc-title">{{hr title}}</h2></div>
+<div class="mx" id="mx">
+<div class="mx-bar" role="tablist" aria-label="The DMC Method, step by step">{{#steps}}<button class="mx-t{{#_first}} on{{/_first}}" type="button" role="tab" id="mx-t{{_i}}" aria-controls="mx-p{{_i}}" aria-selected="{{#_first}}true{{/_first}}{{^_first}}false{{/_first}}"{{^_first}} tabindex="-1"{{/_first}}><span class="mx-n" aria-hidden="true">{{_n}}<i>{{_n}}</i></span><span><b>{{tab}}</b></span></button>{{/steps}}</div>
+<div class="mx-p">
+<div class="mx-panes">{{#steps}}<div class="mx-pane{{#_first}} on{{/_first}}" id="mx-p{{_i}}" role="tabpanel" aria-labelledby="mx-t{{_i}}"{{^_first}} aria-hidden="true"{{/_first}}><p class="mx-k">{{_n}} <span>/ {{_cc}}</span></p><h3>{{spans title}}</h3><p class="dc-lead">{{text}}</p><a class="cta mag" href="{{url cta_url}}"{{^_first}} tabindex="-1"{{/_first}}><span class="cta-t">{{cta_text}}</span>{{arrows}}</a></div>{{/steps}}</div>
+<div class="mx-viz">{{#steps}}<div class="vz{{#_first}} on{{/_first}}" aria-hidden="true">{{#is_phone}}{{img image|(min-width: 900px) 340px, 60vw|lazy deco|class="vz-one"}}{{/is_phone}}{{#is_photo}}<div class="vz-card pt"><span class="vz-im">{{img image|(min-width: 900px) 460px, 90vw|lazy deco}}</span></div>{{/is_photo}}{{#is_duo}}<div class="vz-duo">{{img image|(min-width: 900px) 50vw, 92vw|lazy deco|class="lp"}}{{img image2|(min-width: 900px) 200px, 30vw|lazy deco|class="mb"}}</div>{{/is_duo}}<span class="vz-chip c{{_i}}{{#chip_pink}} pk{{/chip_pink}}"><i class="{{icon chip_icon}}"></i><span><b>{{chip_title}}</b><small>{{chip_text}}</small></span></span></div>{{/steps}}</div>
+</div></div></div></section>

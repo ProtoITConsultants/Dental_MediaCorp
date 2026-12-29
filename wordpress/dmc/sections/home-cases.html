@@ -1,0 +1,6 @@
+<section class="cases" id="results" aria-labelledby="res-title">
+<div class="cases-head sh"><h2 class="t-h2" id="res-title">{{hr title}}</h2></div>
+<div class="row" id="cRow" tabindex="0" aria-label="Clinic results. Scroll sideways or use the arrows.">{{#cases}}<article class="cs" data-href="{{url link}}" role="link" tabindex="0" aria-label="{{@name}}: {{@revenue}} in revenue from a {{@spend}} ad spend. View the case study"><div class="cs-in"><p class="cs-tab" aria-hidden="true"><em>{{revenue_short}}</em> from a<br /><span class="hl">{{spend_short}} ad spend.</span></p><div class="cs-img"><div class="cs-cover">{{img card|(min-width: 900px) 420px, 82vw|lazy pos|class="phx"}}</div></div><h3>{{name}}</h3><p class="cs-meta">return on ad spend: <b>{{roas}}</b></p></div></article>{{/cases}}</div>
+<div class="arw"><button type="button" id="cPrev" aria-label="Previous case" disabled><i class="ph ph-arrow-left" aria-hidden="true"></i></button><button type="button" id="cNext" aria-label="Next case"><i class="ph ph-arrow-right" aria-hidden="true"></i></button></div>
+<p class="note">{{note}}</p>
+</section>

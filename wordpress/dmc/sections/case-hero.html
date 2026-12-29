@@ -1,0 +1,5 @@
+<section class="svh" aria-labelledby="case-title"><div class="wrap"><div class="svh-in">
+<div class="csh-w"><div class="csh-cta">{{cta cta}}</div><div class="csh-tab"><p class="eyb">{{case.name}}</p><h1 class="t-h1" id="case-title">{{h title}}</h1></div>
+<div class="svb csb" id="svb"><div class="svb-img">{{img case.photo|(min-width: 1920px) 1760px, 94vw|hi vpos}}</div><div class="h-stat svb-stat"><div class="h-num"><b><em>{{case.revenue}}</em></b><small>In accepted treatment</small></div><div class="h-num"><b><em>{{case.roas}}</em></b><small>Return on ad spend</small></div></div></div></div>
+<div class="cso"><div><p class="eyb">{{label}}</p><h2 class="t-h2">{{h heading}}</h2><div class="cso-cta">{{cta cta}}</div></div><div class="cso-r">{{ps text}}<dl class="cso-m"><div><dt>Client</dt><dd>{{case.name}}</dd></div><div><dt>Service</dt><dd>{{case.service}}</dd></div><div><dt>Ad spend</dt><dd>{{case.spend}}{{case.spend_note}}</dd></div>{{#case.show_rate}}<div><dt>Show rate</dt><dd>{{case.show_rate}}</dd></div>{{/case.show_rate}}</dl></div></div>
+</div></div></section>

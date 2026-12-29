@@ -1,0 +1,6 @@
+<section class="pain" id="problem" aria-labelledby="pain-title"><div class="wrap"><div class="pain-grid">
+<div class="pain-head"><h2 class="t-h2" id="pain-title">{{h2 title}}</h2><p class="pain-sub">{{sub}}</p></div>
+<div class="pn" id="pn" aria-roledescription="carousel" aria-label="The problems">
+<div class="pn-card">{{#items}}<div class="pn-s{{#_first}} on{{/_first}}" role="group" aria-roledescription="slide" aria-label="{{_i}} of {{_count}}"{{^_first}} aria-hidden="true"{{/_first}}><span class="pn-n">{{_n}}</span><h3>{{title}}</h3><p>{{text}}</p><span class="pn-t" aria-hidden="true"><span class="pn-i"><i class="{{icon icon}}"></i></span></span></div>{{/items}}</div>
+<div class="pn-bar"><button type="button" class="pn-a" id="pnPrev" aria-label="Previous problem"><i class="ph ph-arrow-left" aria-hidden="true"></i></button><span class="pn-dots">{{#items}}<button type="button" class="pn-dot"{{#_first}} aria-current="true"{{/_first}} aria-label="Problem {{_i}}"></button>{{/items}}</span><button type="button" class="pn-a" id="pnNext" aria-label="Next problem"><i class="ph ph-arrow-right" aria-hidden="true"></i></button></div>
+</div></div></div></section>

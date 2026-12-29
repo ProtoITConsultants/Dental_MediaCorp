@@ -1,0 +1,2945 @@
+{
+ "pages": [
+  {
+   "file": "index",
+   "path": "",
+   "title": "Home",
+   "order": 0,
+   "template": "",
+   "seo": {
+    "title": "Dental Marketing & Patient Acquisition System | Dental Media Corp",
+    "desc": "We create the ads, film the videos, contact every lead, qualify each patient and book them into your schedule, so your team can focus on the patients who come in.",
+    "og_title": "Dental Marketing & Patient Acquisition System | Dental Media Corp",
+    "og_desc": "The complete dental marketing team. We create the ads, film the videos, contact every lead, qualify each patient and book them into your schedule, so your team can focus on the patients who come in."
+   },
+   "schema": "[\n  {\n    \"@type\": \"ProfessionalService\",\n    \"@id\": \"https://dentalmediacorp.com/#organization\",\n    \"name\": \"Dental Media Corp\",\n    \"url\": \"https://dentalmediacorp.com/\",\n    \"logo\": \"https://dentalmediacorp.com/wp-content/uploads/2026/05/8560fb8d-9590-4810-8738-efb10acfff81-1-e1778793175497.png\",\n    \"description\": \"The Complete Dental Marketing & Patient Acquisition System. We combine high-performing Google and Meta Ads, premium dental video production, and a dedicated human dental call centre to attract, qualify, and book high-value patients.\",\n    \"email\": \"brad@dentalmediacorp.com\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"addressLocality\": \"Calgary\",\n      \"addressRegion\": \"AB\",\n      \"addressCountry\": \"CA\"\n    },\n    \"areaServed\": {\n      \"@type\": \"Country\",\n      \"name\": \"Canada\"\n    },\n    \"sameAs\": [\n      \"https://www.facebook.com/share/1ArvYs9CUz/\",\n      \"https://www.instagram.com/dentalmediacorp/\",\n      \"https://www.youtube.com/@DentalMediaCorp\",\n      \"https://x.com/DentalMediaCorp\"\n    ]\n  },\n  {\n    \"@type\": \"WebSite\",\n    \"@id\": \"https://dentalmediacorp.com/#website\",\n    \"url\": \"https://dentalmediacorp.com/\",\n    \"name\": \"Dental Media Corp\",\n    \"publisher\": {\n      \"@id\": \"https://dentalmediacorp.com/#organization\"\n    },\n    \"inLanguage\": \"en-CA\"\n  }\n]",
+   "acf": {},
+   "faqs": [
+    {
+     "q": "What makes Dental Media Corp different from other dental marketing companies?",
+     "a": "<p>We go beyond lead generation. From emotionally compelling advertising and professional video production to patient qualification, ongoing follow-up and appointment booking, we manage the entire patient acquisition journey on your behalf.</p><p>Our proprietary Dental Connect dashboard gives you visibility into the results, while your team focuses on dentistry.</p>"
+    },
+    {
+     "q": "How does your dental call centre qualify and book patients?",
+     "a": "<p>Our dedicated, dental-trained appointment setters prioritize speed-to-lead, contacting prospective patients promptly while their interest is at its highest.</p><p>We understand their treatment needs, assess their readiness for treatment and discuss relevant financial considerations. Qualified patients are then booked directly into your practice’s calendar, without adding to your front desk’s workload.</p>"
+    },
+    {
+     "q": "Can you help us attract more dental implant, full-arch, Invisalign and new patients?",
+     "a": "<p>Absolutely. We develop specialized campaigns for dental implants, All-on-X and full-arch treatment, implant-supported dentures, Invisalign and general dentistry.</p><p>Each campaign is tailored to your practice’s location, treatment offerings and growth goals.</p>"
+    },
+    {
+     "q": "How do you help reduce cancellations and no-shows?",
+     "a": "<p>Through patient qualification, appointment confirmations, reminders, ongoing communication and $50 or $100 consultation deposits for applicable campaigns, we help strengthen patient commitment and achieve show-up rates exceeding 80% on select campaigns.</p><p>Our goal isn’t simply to fill your calendar. It’s to bring qualified patients into your practice who are ready to discuss treatment.</p>"
+    },
+    {
+     "q": "Are Google Ads or Facebook Ads better for dental patient acquisition?",
+     "a": "<p>Each platform serves a different purpose.</p><p>Google Ads captures patients actively searching for dental treatments, while Facebook and Instagram advertising builds awareness, trust and demand through compelling video content.</p><p>We leverage multiple advertising channels to reach prospective patients throughout their decision-making journey.</p>"
+    },
+    {
+     "q": "Do you offer dental SEO and AI SEO?",
+     "a": "<p>Yes. Our dental SEO and AI SEO services are designed to improve your practice’s visibility across Google Search, Google Maps and AI-powered search platforms, including ChatGPT, Gemini and Claude.</p><p>Our strategies include Google Business Profile optimization, local SEO, keyword targeting, content creation and website optimization.</p>"
+    },
+    {
+     "q": "How do you track dental marketing results and ROI?",
+     "a": "<p>Our proprietary Dental Connect dashboard gives you visibility into campaign performance, booked appointments, attended consultations and recorded treatment outcomes.</p><p>Understand what your marketing investment is generating, including accepted treatment value, without waiting for monthly reports.</p>"
+    },
+    {
+     "q": "How soon can we expect dental marketing results?",
+     "a": "<p>Google and Meta advertising can begin generating patient inquiries within three to four days of launching your campaigns.</p><p>High-value treatments, such as full-arch dental implants, typically involve a longer patient decision-making process, while dental SEO is a longer-term growth strategy that generally takes four to six months to build meaningful momentum.</p><p>Results vary depending on your market, competition, advertising budget and treatment offerings.</p>"
+    },
+    {
+     "q": "Can we choose individual dental marketing services and campaigns?",
+     "a": "<p>Absolutely. Whether you’re looking to attract more new patients, Invisalign patients, dental implant patients or full-arch cases, we tailor our campaigns to your practice’s growth objectives.</p><p>You can also select individual marketing services or combine them into a comprehensive patient acquisition strategy.</p>"
+    },
+    {
+     "q": "Do you work with dental clinics across Canada?",
+     "a": "<p>Yes. Dental Media Corp is headquartered in Calgary, Alberta, and works with dental practices across Canada.</p><p>Our professional video production team travels directly to practices to capture original advertising content, doctor interviews and patient testimonials.</p>"
+    },
+    {
+     "q": "What happens when we book a strategy call?",
+     "a": "<p>Our complimentary strategy call is designed to deliver real value from the very first conversation.</p><p>We’ll assess your local market, current marketing, growth opportunities and the treatments you want to focus on. Together, we’ll develop a tailored game plan to help you attract more patients and grow your practice.</p><p>You’ll walk away with actionable insights and a clear direction for your dental marketing, regardless of whether we work together.</p>"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "home-hero",
+     "set": {
+      "title": "Dental marketing that\ngets you *more patients*\nwithout adding to your\nfront desk’s workload.",
+      "sub": "We attract new patients through targeted advertising and original videos filmed at your practice. Our in‑house call centre then handles the follow-up, patient screening and appointment booking, so your front desk doesn’t have to.",
+      "mark": "@assets/img/v11/mark-hero-3d-i.webp",
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "#contact",
+      "badges": [
+       {
+        "kind": "google",
+        "icon": "",
+        "image": "",
+        "css": "",
+        "bold": "Google",
+        "text": "Partner"
+       },
+       {
+        "kind": "meta",
+        "icon": "fill/meta-logo",
+        "image": "",
+        "css": "",
+        "bold": "Meta",
+        "text": "Partner"
+       },
+       {
+        "kind": "image",
+        "icon": "",
+        "image": "@assets/img/hipaa.webp",
+        "css": "hipaa",
+        "bold": "HIPAA",
+        "text": "Compliant"
+       },
+       {
+        "kind": "image",
+        "icon": "",
+        "image": "@assets/img/pipeda.webp",
+        "css": "pipeda",
+        "bold": "PIPEDA",
+        "text": "Compliant"
+       }
+      ],
+      "stats": [
+       {
+        "num": "5,000+",
+        "label": "Consultations attended"
+       },
+       {
+        "num": "$10M+",
+        "label": "In accepted treatment"
+       }
+      ],
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "home-problems",
+     "set": {
+      "title": "The problem with traditional\n*dental marketing.*",
+      "sub": "You’re investing in dental marketing, but is it actually translating into more patients, accepted treatment and practice growth?",
+      "items": [
+       {
+        "title": "Poor-quality leads",
+        "text": "Too many inquiries come from people who aren’t suitable for treatment. They’re only comparing prices, or they need something you don’t offer, and your team spends the day on calls that never become patients.",
+        "icon": "fill/funnel"
+       },
+       {
+        "title": "Missed opportunities",
+        "text": "When someone reaches out, they’re ready to talk. If the reply comes late, or nobody follows up after the first call, they slip through the cracks and book with the practice that got back to them.",
+        "icon": "fill/phone-x"
+       },
+       {
+        "title": "Overwhelmed front desks",
+        "text": "Your front desk is already looking after the patients in the room. They don’t have the time to contact, qualify and book every marketing inquiry too, so good leads wait, and so do the people at the counter.",
+        "icon": "fill/hourglass-high"
+       },
+       {
+        "title": "Cancellations and <span class=\"nw\">no-shows</span>",
+        "text": "A full schedule only helps if patients walk in. When they cancel late or forget to come, you’re left with an empty chair, a team with nothing to do and revenue you were counting on.",
+        "icon": "fill/calendar-x"
+       },
+       {
+        "title": "Lack of accountability",
+        "text": "Many agencies send a report full of clicks and leads, and leave you to work out the rest. What you really want to know is simple: how many patients came in, and how many went ahead with treatment?",
+        "icon": "fill/eye-slash"
+       }
+      ],
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "home-method",
+     "set": {
+      "title": "You focus on dentistry.\n*We handle the patient acquisition.*",
+      "steps": [
+       {
+        "tab": "Attract",
+        "title": "We attract the\nright *patients.*",
+        "text": "Through emotionally compelling video content, targeted Google and Meta advertising, and custom landing pages, we build complete patient acquisition campaigns around the treatments you want to grow.",
+        "cta_text": "Book a Strategy Call",
+        "cta_url": "#contact",
+        "kind": "phone",
+        "image": "@assets/img/dmc/dc-attract-phone.webp",
+        "image2": "",
+        "chip_icon": "fill/user-plus",
+        "chip_title": "New lead",
+        "chip_text": "From your Meta ad",
+        "chip_pink": ""
+       },
+       {
+        "tab": "Respond",
+        "title": "We turn inquiries\ninto *opportunities.*",
+        "text": "Our dedicated in-house call centre promptly contacts prospective patients, answers their questions and provides ongoing follow-up and long-term nurturing.",
+        "cta_text": "Book a Strategy Call",
+        "cta_url": "#contact",
+        "kind": "photo",
+        "image": "@assets/img/services/call-centre.webp",
+        "image2": "",
+        "chip_icon": "fill/phone-call",
+        "chip_title": "Our team calls",
+        "chip_text": "Every new enquiry",
+        "chip_pink": "yes"
+       },
+       {
+        "tab": "Book",
+        "title": "We qualify and\nbook your *patients.*",
+        "text": "We screen prospective patients, understand their treatment needs and schedule qualified consultations directly into your calendar.",
+        "cta_text": "Book a Strategy Call",
+        "cta_url": "#contact",
+        "kind": "duo",
+        "image": "@assets/img/dmc/dc-bookings-laptop.webp",
+        "image2": "@assets/img/dmc/dc-bookings-phone.webp",
+        "chip_icon": "fill/calendar-check",
+        "chip_title": "Consultation booked",
+        "chip_text": "Straight into your calendar",
+        "chip_pink": ""
+       },
+       {
+        "tab": "Remind",
+        "title": "We help patients\n*show up.*",
+        "text": "Through appointment confirmations, reminders and ongoing patient communication, we help reduce cancellations and no-shows.",
+        "cta_text": "Book a Strategy Call",
+        "cta_url": "#contact",
+        "kind": "phone",
+        "image": "@assets/img/dmc/dc-remind-phone.webp",
+        "image2": "",
+        "chip_icon": "fill/bell-ringing",
+        "chip_title": "Reminder sent",
+        "chip_text": "Maya confirmed",
+        "chip_pink": ""
+       },
+       {
+        "tab": "Measure",
+        "title": "We measure\nwhat *matters.*",
+        "text": "Our proprietary Dental Connect dashboard gives you visibility into your marketing performance, from booked and attended consultations to accepted treatment value.",
+        "cta_text": "Book a Strategy Call",
+        "cta_url": "#contact",
+        "kind": "duo",
+        "image": "@assets/img/dmc/dc-reporting-laptop.webp",
+        "image2": "@assets/img/dmc/dc-reporting-phone.webp",
+        "chip_icon": "fill/chart-line-up",
+        "chip_title": "Every dollar tracked",
+        "chip_text": "From lead to treatment",
+        "chip_pink": ""
+       }
+      ],
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "home-cases",
+     "set": {
+      "title": "Real clinics,\n*real results*",
+      "note": "Individual campaign examples. Results vary by clinic, market, and treatment offering.",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "home-services",
+     "set": {
+      "title": "*One dedicated team.*\nEvery aspect of dental marketing, handled in-house.",
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "#contact",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "booking",
+     "set": {
+      "title": "Book a free\n*strategy call*",
+      "calendar": "eUrf2zbFwuzAXtbJs1I8",
+      "call": "Growth Strategy Call",
+      "length": "45 min",
+      "desc": "We’ll look at your market and the treatments you want more of, then show you how we’d bring in, call and book those patients for you.",
+      "dash": "yes",
+      "d1_title": "From the first call\nto your *schedule.*",
+      "d1_text": "A patient sees your ad and calls. Our team answers, qualifies them and books the consultation, and it shows in your Dental Connect bookings straight away: who is coming in, when and for which treatment.",
+      "d1b_text": "Explore the dashboard",
+      "d1b_url": "/dental-reporting-dashboard/",
+      "d1_laptop": "@assets/img/dashboard/laptop-bookings.webp",
+      "d1_phone": "@assets/img/dashboard/mobile-bookings.webp",
+      "d1_notes": [
+       {
+        "icon": "fill/phone-incoming",
+        "title": "Incoming call",
+        "text": "Maya asks about implants"
+       },
+       {
+        "icon": "fill/user-check",
+        "title": "Qualified by our team",
+        "text": "Implant consultation"
+       },
+       {
+        "icon": "fill/calendar-check",
+        "title": "Booked into your schedule",
+        "text": "Thursday, 9:00 AM"
+       }
+      ],
+      "d1_a": "A patient calls",
+      "d1_b": "Booked by our team",
+      "d2_title": "Then see what your\nmarketing *earns.*",
+      "d2_text": "After the visit, Dental Connect tracks who attended, which treatments were accepted and the revenue your campaigns bring in. No waiting for a monthly report.",
+      "d2b_text": "Explore the dashboard",
+      "d2b_url": "/dental-reporting-dashboard/",
+      "d2_laptop": "@assets/img/dashboard/laptop-reporting.webp",
+      "d2_phone": "@assets/img/dashboard/mobile-reporting.webp",
+      "d2_notes": [
+       {
+        "icon": "fill/check-circle",
+        "title": "Maya attended",
+        "text": "Thursday, 9:00 AM"
+       },
+       {
+        "icon": "fill/currency-dollar",
+        "title": "Treatment accepted",
+        "text": "+$18,500 implant case"
+       },
+       {
+        "icon": "fill/trend-up",
+        "title": "Revenue updated",
+        "text": "$480,000 accepted this year"
+       }
+      ],
+      "d2_a": "The patient attends",
+      "d2_b": "Treatment accepted",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "faq",
+     "set": {
+      "title": "Dental marketing,\n*answered.*",
+      "mark": "@assets/img/v11/mark-hero.webp",
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "#contact",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "dental-marketing",
+   "path": "dental-marketing",
+   "title": "Dental Marketing",
+   "order": 1,
+   "template": "service",
+   "seo": {
+    "title": "Attract More Dental Implant Patients. Grow Your Implant Practice. | Dental Media Corp",
+    "desc": "We create emotionally compelling dental implant campaigns that connect with patients looking for a permanent solution to missing teeth.",
+    "og_title": "Attract more dental implant patients. Grow your implant practice. | Dental Media Corp",
+    "og_desc": "We create emotionally compelling dental implant campaigns that connect with patients looking for a permanent solution to missing teeth."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Service\",\n    \"name\": \"Dental Marketing\",\n    \"serviceType\": \"Dental Marketing\",\n    \"url\": \"https://dentalmediacorp.com/dental-marketing/\",\n    \"description\": \"We create emotionally compelling dental implant campaigns that connect with patients looking for a permanent solution to missing teeth.\",\n    \"provider\": {\n      \"@type\": \"ProfessionalService\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    },\n    \"areaServed\": {\n      \"@type\": \"Country\",\n      \"name\": \"Canada\"\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Services\",\n        \"item\": \"https://dentalmediacorp.com/#services\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Dental Marketing\",\n        \"item\": \"https://dentalmediacorp.com/dental-marketing/\"\n      }\n    ]\n  }\n]",
+   "acf": {
+    "home": "1",
+    "card": "@assets/img/services/dental-marketing.webp",
+    "card_pos": "50% 40%",
+    "question": "Need more patients?",
+    "text": "We create and manage targeted Google and Meta advertising campaigns to attract patients for the treatments you want to grow."
+   },
+   "faqs": [
+    {
+     "q": "How do you attract qualified dental implant patients?",
+     "a": "<p>We combine emotionally compelling video content, targeted advertising and custom landing pages with dedicated patient screening and qualification through our in-house call centre.</p>"
+    },
+    {
+     "q": "Can you market different types of dental implant treatments?",
+     "a": "<p>Yes. We develop campaigns for single and multiple implants, implant-supported dentures, implant-supported bridges and full-arch dental implant treatments.</p>"
+    },
+    {
+     "q": "How do you qualify dental implant patients?",
+     "a": "<p>Our appointment setters discuss treatment needs, patient expectations, financial considerations and readiness for treatment before scheduling a consultation.</p>"
+    },
+    {
+     "q": "Are Google Ads or Meta Ads better for dental implant marketing?",
+     "a": "<p>Google captures patients actively searching for dental implant solutions, while Meta helps educate prospective patients and build trust through compelling video content. We leverage multiple channels to reach patients throughout their decision-making journey.</p>"
+    },
+    {
+     "q": "How long does dental implant marketing take to generate results?",
+     "a": "<p>Patient inquiries can begin within three to four days of launching campaigns. However, dental implant treatment often involves a longer decision-making process. Campaign performance develops through ongoing optimization, patient follow-up and nurturing.</p>"
+    },
+    {
+     "q": "How do you measure dental implant marketing ROI?",
+     "a": "<p>Our proprietary Dental Connect dashboard tracks booked consultations, attended appointments and recorded accepted treatment value, helping you understand what your advertising investment is generating.</p>"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "svc-hero",
+     "set": {
+      "title": "Attract more dental implant patients.\nGrow your *implant practice.*",
+      "text": "We create emotionally compelling dental implant campaigns that connect with patients looking for a permanent solution to missing teeth.\n\nFrom advertising and professional video production to patient qualification and appointment booking, we handle the entire patient acquisition journey.",
+      "photo": "@assets/img/services/dental-marketing.webp",
+      "photo_pos": "50% 42%",
+      "photo_pos_m": "50% 42%",
+      "stats": [
+       {
+        "num": "5k+",
+        "label": "Consultations"
+       },
+       {
+        "num": "$10M+",
+        "label": "Treatments"
+       }
+      ],
+      "bar_label": "Dental implant campaigns",
+      "bar": [
+       {
+        "icon": "fill/tooth",
+        "bold": "Single",
+        "text": "Dental implants"
+       },
+       {
+        "icon": "fill/stack",
+        "bold": "Multiple",
+        "text": "Dental implants"
+       },
+       {
+        "icon": "fill/bridge",
+        "bold": "Implant-supported",
+        "text": "Bridges"
+       },
+       {
+        "icon": "fill/smiley",
+        "bold": "Implant-supported",
+        "text": "Dentures"
+       },
+       {
+        "icon": "fill/sparkle",
+        "bold": "Full-arch & All-on-X",
+        "text": "Dental implants"
+       }
+      ],
+      "checks_title": "",
+      "checks": [],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "svc-help",
+     "set": {
+      "title": "From patient interest to\nqualified implant *consultations.*",
+      "text": "Every campaign is tailored to your practice’s treatment offerings, local market and growth objectives.",
+      "items": [
+       {
+        "icon": "fill/film-slate",
+        "title": "Build trust through video",
+        "text": "We showcase your expertise, patient transformations and the life-changing benefits of dental implants through professional video content filmed at your practice. Our campaigns position your practice around the quality and value of your treatment, rather than discounted pricing."
+       },
+       {
+        "icon": "fill/google-logo",
+        "title": "Attract the right patients",
+        "text": "We develop targeted Google and Meta advertising campaigns with custom landing pages designed specifically for dental implant patients."
+       },
+       {
+        "icon": "fill/headset",
+        "title": "Qualify and book consultations",
+        "text": "Our in-house call centre contacts prospective patients, understands their treatment needs, discusses financial considerations and books qualified consultations directly into your schedule."
+       },
+       {
+        "icon": "fill/presentation-chart",
+        "title": "Track your results",
+        "text": "Through Dental Connect, you can monitor booked consultations, patient attendance and accepted treatment value."
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "What dentists say\n*about working with us.*",
+      "page": "",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "faq",
+     "set": {
+      "title": "Dental implant marketing,\n*answered.*",
+      "mark": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "dental-call-centre",
+   "path": "dental-call-centre",
+   "title": "Dental Call Centre",
+   "order": 2,
+   "template": "service",
+   "seo": {
+    "title": "Dental Call Centre: More Patients in Your Chair | Dental Media Corp",
+    "desc": "Our dedicated in-house dental call centre handles patient inquiries, qualification, ongoing follow-up and appointment booking on behalf of your practice.",
+    "og_title": "Dental Call Centre: More Patients in Your Chair | Dental Media Corp",
+    "og_desc": "Our dedicated in-house dental call centre handles patient inquiries, qualification, ongoing follow-up and appointment booking on behalf of your practice."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Service\",\n    \"name\": \"Dental Call Centre\",\n    \"serviceType\": \"Dental Call Centre\",\n    \"url\": \"https://dentalmediacorp.com/dental-call-centre/\",\n    \"description\": \"Our dedicated in-house dental call centre handles patient inquiries, qualification, ongoing follow-up and appointment booking on behalf of your practice.\",\n    \"provider\": {\n      \"@type\": \"ProfessionalService\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    },\n    \"areaServed\": {\n      \"@type\": \"Country\",\n      \"name\": \"Canada\"\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Services\",\n        \"item\": \"https://dentalmediacorp.com/#services\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Dental Call Centre\",\n        \"item\": \"https://dentalmediacorp.com/dental-call-centre/\"\n      }\n    ]\n  }\n]",
+   "acf": {
+    "home": "1",
+    "card": "@assets/img/services/call-centre.webp",
+    "card_pos": "40% 30%",
+    "question": "Don’t have time to chase leads?",
+    "text": "Our dedicated in-house call centre handles patient inquiries, qualification, ongoing follow-up and appointment booking directly into your schedule."
+   },
+   "faqs": [
+    {
+     "q": "Are your appointment setters real people or AI?",
+     "a": "<p>Our in-house call centre is staffed by real, dental-trained appointment setters who understand the importance of empathy, patient communication and building trust.</p>"
+    },
+    {
+     "q": "How quickly do you contact new leads?",
+     "a": "<p>Speed-to-lead is a priority. Our team works to contact new inquiries within minutes during operating hours, supported by ongoing follow-up and nurturing strategies.</p>"
+    },
+    {
+     "q": "How do you qualify prospective patients?",
+     "a": "<p>We discuss their treatment needs, motivations, readiness to proceed and relevant financial considerations before scheduling an appointment.</p>"
+    },
+    {
+     "q": "How do you reduce cancellations and no-shows?",
+     "a": "<p>Through patient screening, appointment confirmations, reminders and $50 or $100 consultation deposits for applicable campaigns, we help improve patient commitment and achieve show-up rates exceeding 80% on select campaigns.</p>"
+    },
+    {
+     "q": "Do you book directly into our practice’s calendar?",
+     "a": "<p>Yes. We work with your team to establish appointment availability, scheduling preferences and booking requirements. Qualified patients are then booked directly into your schedule.</p>"
+    },
+    {
+     "q": "What happens if a patient isn’t ready for treatment?",
+     "a": "<p>We maintain ongoing communication through calls, text messages and email nurturing, helping your practice stay connected with prospective patients until they’re ready to take the next step.</p>"
+    },
+    {
+     "q": "Will patients know they’re speaking with an external call centre?",
+     "a": "<p>Our team operates as an extension of your practice, following your clinic-specific communication guidelines, treatment offerings and booking procedures to provide a consistent patient experience.</p>"
+    },
+    {
+     "q": "Can we track the appointments your team books?",
+     "a": "<p>Absolutely. Through Dental Connect, you can monitor booked consultations, patient information, appointment attendance and recorded treatment outcomes.</p>"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "svc-hero",
+     "set": {
+      "title": "More patients in your chair.\nLess work for your *front desk.*",
+      "text": "Our dedicated in-house dental call centre handles patient inquiries, qualification, ongoing follow-up and appointment booking on behalf of your practice.\n\nWe act as an extension of your team, turning marketing inquiries into qualified appointments while your front desk focuses on patient care.",
+      "photo": "@assets/img/svc/dental-call-centre-hero.webp",
+      "photo_pos": "50% 22%",
+      "photo_pos_m": "68% 40%",
+      "stats": [
+       {
+        "num": "5k+",
+        "label": "Consultations"
+       },
+       {
+        "num": "$10M+",
+        "label": "Treatments"
+       }
+      ],
+      "bar_label": "What we handle",
+      "bar": [
+       {
+        "icon": "fill/phone-call",
+        "bold": "Inbound & outbound",
+        "text": "Patient communication"
+       },
+       {
+        "icon": "fill/user-check",
+        "bold": "Patient screening",
+        "text": "And qualification"
+       },
+       {
+        "icon": "fill/calendar-check",
+        "bold": "Appointments booked",
+        "text": "Directly into your schedule"
+       },
+       {
+        "icon": "fill/bell-ringing",
+        "bold": "Confirmations",
+        "text": "And reminders"
+       },
+       {
+        "icon": "fill/arrow-counter-clockwise",
+        "bold": "No-show follow-up",
+        "text": "And cancelled appointments"
+       }
+      ],
+      "checks_title": "",
+      "checks": [],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "svc-help",
+     "set": {
+      "title": "Every inquiry\ndeserves a *conversation.*",
+      "text": "Your front desk is already managing patients, answering phones and coordinating treatment. Adding hundreds of marketing inquiries to their workload creates missed opportunities and inconsistent follow-up.\n\nGenerating leads is only the beginning. Having a dedicated team to contact, qualify and book those patients is what makes the difference.",
+      "items": [
+       {
+        "icon": "fill/headset",
+        "title": "Connect with patients",
+        "text": "Our dental-trained appointment setters prioritize speed-to-lead, contacting prospective patients while their interest is at its highest."
+       },
+       {
+        "icon": "fill/chat-circle-text",
+        "title": "Understand their needs",
+        "text": "We listen to each patient’s concerns, answer their questions and understand their motivations for seeking treatment."
+       },
+       {
+        "icon": "fill/calendar-check",
+        "title": "Qualify and book",
+        "text": "We assess treatment readiness, discuss financial considerations and book qualified patients directly into your practice’s schedule."
+       },
+       {
+        "icon": "fill/bell-ringing",
+        "title": "Improve appointment attendance",
+        "text": "Through patient qualification, appointment confirmations, reminders and consultation deposits for applicable campaigns, we help strengthen patient commitment, reduce cancellations and no-shows, and achieve show-up rates of 80% or higher on select campaigns."
+       },
+       {
+        "icon": "fill/arrows-clockwise",
+        "title": "Nurture future opportunities",
+        "text": "Not every patient is ready today. We maintain ongoing follow-up with prospective patients throughout their decision-making journey, helping recover opportunities that would otherwise be missed."
+       },
+       {
+        "icon": "fill/presentation-chart",
+        "title": "Dental Connect",
+        "text": "Know who’s booked, who’s attended and what’s converting. Our proprietary Dental Connect dashboard gives you visibility into your booked appointments, patient attendance, treatment opportunities and recorded accepted treatment value."
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "What dentists say\n*about working with us.*",
+      "page": "",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "faq",
+     "set": {
+      "title": "Dental call centre,\n*answered.*",
+      "mark": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "dental-video-marketing",
+   "path": "dental-video-marketing",
+   "title": "Dental Video Marketing",
+   "order": 3,
+   "template": "service",
+   "seo": {
+    "title": "Dental Video Marketing: Videos That Make Patients Trust You | Dental Media Corp",
+    "desc": "Videos that make patients trust you. From script development and creative direction to filming and editing, we handle the entire production process.",
+    "og_title": "Dental Video Marketing | Dental Media Corp",
+    "og_desc": "Videos that make patients trust you. From script development and creative direction to filming and editing, we handle the entire production process."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Service\",\n    \"name\": \"Dental Video Marketing\",\n    \"serviceType\": \"Dental Video Marketing\",\n    \"url\": \"https://dentalmediacorp.com/dental-video-marketing/\",\n    \"description\": \"Videos that make patients trust you. From script development and creative direction to filming and editing, we handle the entire production process.\",\n    \"provider\": {\n      \"@type\": \"ProfessionalService\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    },\n    \"areaServed\": {\n      \"@type\": \"Country\",\n      \"name\": \"Canada\"\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Services\",\n        \"item\": \"https://dentalmediacorp.com/#services\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Dental Video Marketing\",\n        \"item\": \"https://dentalmediacorp.com/dental-video-marketing/\"\n      }\n    ]\n  }\n]",
+   "acf": {
+    "home": "1",
+    "card": "@assets/img/services/video-production.webp",
+    "card_pos": "76% 50%",
+    "question": "Want to stand out and build patient trust?",
+    "text": "Our professional production team comes to your practice and handles everything from script development to filming and editing, creating original content that showcases your expertise."
+   },
+   "faqs": [
+    {
+     "q": "What do you film at our practice?",
+     "a": "<p>We film doctor interviews, patient testimonials, smile transformations, treatment explainers, team introductions and behind-the-scenes footage. Every production is tailored to your practice and marketing objectives.</p>"
+    },
+    {
+     "q": "Do we need to write our own scripts?",
+     "a": "<p>No. Our creative team handles concept development, scripting, shoot planning and on-site direction. You focus on your expertise, and we take care of the production.</p>"
+    },
+    {
+     "q": "How much of our time does a shoot take?",
+     "a": "<p>Production typically takes one to two days, depending on the amount of content required. We coordinate the filming schedule beforehand to minimize disruption to your practice.</p>"
+    },
+    {
+     "q": "Do you travel to dental practices across Canada?",
+     "a": "<p>Yes. Our professional production team travels directly to dental practices across Canada.</p>"
+    },
+    {
+     "q": "Where can our videos be used?",
+     "a": "<p>We create content for Google and Meta advertising campaigns, Instagram, Facebook, YouTube, websites and campaign landing pages.</p>"
+    },
+    {
+     "q": "Do patients need to provide consent?",
+     "a": "<p>Yes. Patients must provide appropriate consent before their footage or testimonials are used in marketing content.</p>"
+    },
+    {
+     "q": "Can we book video production as a standalone service?",
+     "a": "<p>Absolutely. We offer professional dental video production as a standalone service or as part of our comprehensive dental marketing campaigns.</p>"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "svc-hero",
+     "set": {
+      "title": "Videos that make\npatients *trust you.*",
+      "text": "We bring a professional production team to your practice, capturing your expertise, your team and real patient transformations to create emotionally compelling content that connects with prospective patients.\n\nFrom script development and creative direction to filming and editing, we handle the entire production process.",
+      "photo": "@assets/img/services/video-production.webp",
+      "photo_pos": "55% 38%",
+      "photo_pos_m": "55% 38%",
+      "stats": [
+       {
+        "num": "5k+",
+        "label": "Consultations"
+       },
+       {
+        "num": "$10M+",
+        "label": "Treatments"
+       }
+      ],
+      "bar_label": "What we create",
+      "bar": [
+       {
+        "icon": "fill/film-slate",
+        "bold": "Video ads",
+        "text": "Emotionally compelling"
+       },
+       {
+        "icon": "fill/smiley",
+        "bold": "Patient testimonials",
+        "text": "And smile transformations"
+       },
+       {
+        "icon": "fill/microphone",
+        "bold": "Doctor & team",
+        "text": "Interviews"
+       },
+       {
+        "icon": "fill/chalkboard-teacher",
+        "bold": "Treatment education",
+        "text": "Videos"
+       },
+       {
+        "icon": "fill/share-network",
+        "bold": "Social media",
+        "text": "Content"
+       }
+      ],
+      "checks_title": "",
+      "checks": [],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "svc-help",
+     "set": {
+      "title": "Your expertise.\nOur *creativity.*",
+      "text": "Choosing a dentist is a personal decision. Patients want to feel comfortable, understood and confident in the care they’ll receive.\n\nThrough authentic storytelling, patient testimonials and educational content, we help your practice build that trust before the first appointment.",
+      "items": [
+       {
+        "icon": "fill/clipboard-text",
+        "title": "Creative strategy and script development",
+        "text": "We develop video concepts, scripts and messaging around your clinic’s treatments, growth objectives and the patients you want to attract."
+       },
+       {
+        "icon": "fill/video-camera",
+        "title": "Professional on-site production",
+        "text": "Our production team travels to your practice with professional cameras, lighting and audio equipment. We direct the entire shoot, making the experience comfortable and efficient for your team."
+       },
+       {
+        "icon": "fill/smiley",
+        "title": "Authentic patient storytelling",
+        "text": "We capture real patient experiences and transformations that communicate the emotional impact of your dentistry."
+       },
+       {
+        "icon": "fill/scissors",
+        "title": "Editing and post-production",
+        "text": "We handle editing, colour grading, sound design, music, captions and formatting, delivering polished content ready for your advertising campaigns, website and social media."
+       },
+       {
+        "icon": "fill/megaphone",
+        "title": "Content built to perform",
+        "text": "Every video is created with a purpose — whether that’s generating patient inquiries, educating prospective patients, building trust or strengthening your practice’s brand."
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "What dentists say\n*about working with us.*",
+      "page": "",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "faq",
+     "set": {
+      "title": "Dental video marketing,\n*answered.*",
+      "mark": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "dental-seo",
+   "path": "dental-seo",
+   "title": "Dental SEO & AI SEO",
+   "order": 4,
+   "template": "service",
+   "seo": {
+    "title": "Dental SEO & AI SEO: Get Found by Patients Searching for the Treatments You Offer | Dental Media Corp",
+    "desc": "Get found by patients searching for the treatments you offer. We help increase your visibility across Google Search, Google Maps and AI-powered search platforms.",
+    "og_title": "Dental SEO & AI SEO | Dental Media Corp",
+    "og_desc": "Get found by patients searching for the treatments you offer. We help increase your visibility across Google Search, Google Maps and AI-powered search platforms."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Service\",\n    \"name\": \"Dental SEO & AI SEO\",\n    \"serviceType\": \"Dental SEO & AI SEO\",\n    \"url\": \"https://dentalmediacorp.com/dental-seo/\",\n    \"description\": \"Get found by patients searching for the treatments you offer. We help increase your visibility across Google Search, Google Maps and AI-powered search platforms.\",\n    \"provider\": {\n      \"@type\": \"ProfessionalService\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    },\n    \"areaServed\": {\n      \"@type\": \"Country\",\n      \"name\": \"Canada\"\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Services\",\n        \"item\": \"https://dentalmediacorp.com/#services\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Dental SEO & AI SEO\",\n        \"item\": \"https://dentalmediacorp.com/dental-seo/\"\n      }\n    ]\n  }\n]",
+   "acf": {
+    "home": "1",
+    "card": "@assets/img/services/maps-seo-card.webp",
+    "card_pos": "37% 50%",
+    "question": "Want more patients to find you organically?",
+    "text": "We strengthen your online visibility across Google Search, Maps and AI-powered search platforms, helping prospective patients discover your practice."
+   },
+   "faqs": [
+    {
+     "q": "What is dental SEO?",
+     "a": "<p>Dental search engine optimization helps improve your practice’s visibility in organic search results when prospective patients search for a dentist or specific dental treatments in your area.</p>"
+    },
+    {
+     "q": "What is AI SEO?",
+     "a": "<p>AI SEO focuses on improving your practice’s visibility across AI-powered search platforms such as ChatGPT, Gemini and Claude. We optimize your content, website structure and online authority to help these platforms understand and reference your practice.</p>"
+    },
+    {
+     "q": "What is the difference between SEO, AEO and GEO?",
+     "a": "<p><b>SEO (Search Engine Optimization):</b> Improves your visibility across traditional search engines like Google.</p><p><b>AEO (Answer Engine Optimization):</b> Positions your content to provide relevant answers to prospective patients’ questions.</p><p><b>GEO (Generative Engine Optimization):</b> Improves your discoverability within AI-generated answers and recommendations.</p><p>We combine all three strategies to help prospective patients discover your practice, regardless of how they search.</p>"
+    },
+    {
+     "q": "Can you help us rank for specific dental treatments?",
+     "a": "<p>Absolutely. We develop SEO strategies around your growth priorities, including dental implants, full-arch treatment, Invisalign, general dentistry, emergency dentistry and other specialized treatments.</p>"
+    },
+    {
+     "q": "How long does dental SEO take to generate results?",
+     "a": "<p>SEO is a long-term growth strategy. We generally recommend allowing four to six months to build meaningful momentum, depending on your existing website, competition and market.</p>"
+    },
+    {
+     "q": "Do we still need paid advertising if we invest in SEO?",
+     "a": "<p>Paid advertising and SEO complement one another. Advertising generates immediate visibility, while SEO builds long-term organic visibility and can reduce your dependence on paid patient acquisition over time.</p>"
+    },
+    {
+     "q": "Will you create content for our website?",
+     "a": "<p>Yes. Our team handles keyword research, content strategy, treatment page optimization and content creation around your practice’s growth objectives.</p>"
+    },
+    {
+     "q": "How do you measure dental SEO performance?",
+     "a": "<p>We monitor keyword rankings, organic traffic, geographic visibility, Google Business Profile performance, AI search visibility and available conversion data, providing clear monthly reporting on your progress.</p>"
+    },
+    {
+     "q": "Can you guarantee first-page rankings or AI recommendations?",
+     "a": "<p>No reputable SEO provider can guarantee specific rankings or AI recommendations. Our focus is on building sustainable visibility, strengthening your online authority and continuously improving your performance.</p>"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "svc-hero",
+     "set": {
+      "title": "Get found by patients\nsearching for the *treatments you offer.*",
+      "text": "When prospective patients search for a dentist, explore treatment options or ask AI platforms for recommendations, your practice should be part of the conversation.\n\nWe help increase your visibility across Google Search, Google Maps and AI-powered search platforms, building a long-term patient acquisition strategy without relying solely on paid advertising.",
+      "photo": "@assets/img/services/maps-seo.webp",
+      "photo_pos": "50% 68%",
+      "photo_pos_m": "38% 50%",
+      "stats": [
+       {
+        "num": "5k+",
+        "label": "Consultations"
+       },
+       {
+        "num": "$10M+",
+        "label": "Treatments"
+       }
+      ],
+      "bar_label": "What we handle",
+      "bar": [
+       {
+        "icon": "fill/google-logo",
+        "bold": "Google Business",
+        "text": "Profile optimization"
+       },
+       {
+        "icon": "fill/map-pin",
+        "bold": "Local SEO",
+        "text": "And Google Maps visibility"
+       },
+       {
+        "icon": "fill/sparkle",
+        "bold": "AI search",
+        "text": "Optimization (AEO & GEO)"
+       },
+       {
+        "icon": "fill/article",
+        "bold": "Treatment page",
+        "text": "Content"
+       },
+       {
+        "icon": "fill/star",
+        "bold": "Reputation",
+        "text": "And review strategy"
+       }
+      ],
+      "checks_title": "",
+      "checks": [],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "svc-help",
+     "set": {
+      "title": "Build visibility. Establish authority.\nAttract *more patients.*",
+      "text": "Patients are actively searching for the treatments you offer. If your practice isn’t visible, those opportunities could be going to your competitors.\n\nOur dental SEO and AI SEO strategies are built around your location, treatment offerings and growth objectives, helping establish your practice as a trusted provider in your market.",
+      "items": [
+       {
+        "icon": "fill/magnifying-glass",
+        "title": "Understand your market",
+        "text": "We conduct a comprehensive audit of your website, search visibility, competitors and keyword opportunities to identify where your practice can grow."
+       },
+       {
+        "icon": "fill/map-pin",
+        "title": "Strengthen your local presence",
+        "text": "We optimize your Google Business Profile, local listings and geographic targeting to improve visibility in the communities you serve."
+       },
+       {
+        "icon": "fill/article",
+        "title": "Build treatment-specific authority",
+        "text": "We create and optimize content around the treatments you want to grow, helping search engines and prospective patients understand your expertise."
+       },
+       {
+        "icon": "fill/sparkle",
+        "title": "Optimize for AI search",
+        "text": "We structure your website and content to improve discoverability across AI-powered search platforms such as ChatGPT, Gemini and Claude."
+       },
+       {
+        "icon": "fill/gear-six",
+        "title": "Strengthen your website",
+        "text": "We address technical issues, website speed, indexing, internal linking and site structure to build a stronger foundation for organic growth."
+       },
+       {
+        "icon": "fill/presentation-chart",
+        "title": "Measure and improve",
+        "text": "We monitor keyword rankings, organic traffic, search visibility and available patient inquiries, continuously refining your strategy based on performance."
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "What dentists say\n*about working with us.*",
+      "page": "",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "faq",
+     "set": {
+      "title": "Dental SEO & AI SEO,\n*answered.*",
+      "mark": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "dental-website-design",
+   "path": "dental-website-design",
+   "title": "Dental Website Design",
+   "order": 5,
+   "template": "service",
+   "seo": {
+    "title": "Dental Website Design: Websites That Turn Visitors Into Patients | Dental Media Corp",
+    "desc": "Websites that turn visitors into patients. We design and build modern, patient-focused dental websites that establish trust and make booking an appointment easy.",
+    "og_title": "Dental Website Design: Websites That Turn Visitors Into Patients | Dental Media Corp",
+    "og_desc": "Websites that turn visitors into patients. We design and build modern, patient-focused dental websites that establish trust and make booking an appointment easy."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Service\",\n    \"name\": \"Dental Website Design\",\n    \"serviceType\": \"Dental Website Design\",\n    \"url\": \"https://dentalmediacorp.com/dental-website-design/\",\n    \"description\": \"Websites that turn visitors into patients. We design and build modern, patient-focused dental websites that establish trust and make booking an appointment easy.\",\n    \"provider\": {\n      \"@type\": \"ProfessionalService\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    },\n    \"areaServed\": {\n      \"@type\": \"Country\",\n      \"name\": \"Canada\"\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Services\",\n        \"item\": \"https://dentalmediacorp.com/#services\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Dental Website Design\",\n        \"item\": \"https://dentalmediacorp.com/dental-website-design/\"\n      }\n    ]\n  }\n]",
+   "acf": {
+    "home": "1",
+    "card": "@assets/img/svc/dental-website-design-clinic.webp",
+    "card_pos": "50% 30%",
+    "question": "Is your website turning visitors into patients?",
+    "text": "We design and build professional, patient-focused websites that establish trust, showcase your treatments and generate more appointment inquiries."
+   },
+   "faqs": [
+    {
+     "q": "Can you redesign our existing dental website?",
+     "a": "<p>Absolutely. Whether your website needs a complete redesign or targeted improvements, we can modernize its appearance, content, functionality and patient experience.</p>"
+    },
+    {
+     "q": "Do we need to write our own website content?",
+     "a": "<p>Our team handles professional copywriting, treatment page content and website messaging tailored to your practice. We work collaboratively with your team and can incorporate any existing content you’d like to retain.</p>"
+    },
+    {
+     "q": "How long does it take to build a dental website?",
+     "a": "<p>Most website projects take approximately two to four weeks, depending on the size, complexity and requirements of your website. We’ll establish a clear project timeline before development begins.</p>"
+    },
+    {
+     "q": "Will our website support SEO and AI search?",
+     "a": "<p>Yes. We incorporate technical SEO foundations, optimized website structure and patient-focused content to support visibility across traditional and AI-powered search platforms.</p>"
+    },
+    {
+     "q": "Will our website work with our advertising campaigns?",
+     "a": "<p>Absolutely. We build websites and integrate conversion tracking, inquiry forms and appointment booking functionality to support your patient acquisition strategy.</p>"
+    },
+    {
+     "q": "Will we own our website?",
+     "a": "<p>Yes. Your website belongs to your practice, giving you full ownership and control over your digital presence.</p>"
+    },
+    {
+     "q": "Do you offer ongoing website maintenance?",
+     "a": "<p>Yes. We offer ongoing website support, content updates, maintenance and optimization based on your practice’s needs.</p>"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "svc-hero",
+     "set": {
+      "title": "Websites that turn\nvisitors into *patients.*",
+      "text": "Your website is often the first impression a prospective patient has of your practice. We design and build modern, patient-focused dental websites that establish trust, showcase your expertise and make booking an appointment easy.\n\nFrom custom design and copywriting to development and launch, we handle the entire process.",
+      "photo": "@assets/img/svc/dental-website-design-clinic.webp",
+      "photo_pos": "50% 24%",
+      "photo_pos_m": "50% 30%",
+      "stats": [
+       {
+        "num": "5k+",
+        "label": "Consultations"
+       },
+       {
+        "num": "$10M+",
+        "label": "Treatments"
+       }
+      ],
+      "bar_label": "What we handle",
+      "bar": [
+       {
+        "icon": "fill/paint-brush",
+        "bold": "Custom design",
+        "text": "Dental website"
+       },
+       {
+        "icon": "fill/pen-nib",
+        "bold": "Professional",
+        "text": "Copywriting"
+       },
+       {
+        "icon": "fill/device-mobile",
+        "bold": "Mobile-first",
+        "text": "Development"
+       },
+       {
+        "icon": "fill/calendar-check",
+        "bold": "Online booking",
+        "text": "And patient inquiry forms"
+       },
+       {
+        "icon": "fill/magnifying-glass",
+        "bold": "SEO & AI search",
+        "text": "Foundations"
+       }
+      ],
+      "checks_title": "",
+      "checks": [],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "svc-help",
+     "set": {
+      "title": "Designed to build trust.\nBuilt to *convert.*",
+      "text": "Your website should do more than showcase your practice. It should answer patients’ questions, build confidence in your team and encourage them to take the next step.\n\nWe create websites that turn patient interest into appointment opportunities while positioning your practice as a trusted provider.",
+      "items": [
+       {
+        "icon": "fill/magnifying-glass",
+        "title": "Understand your practice",
+        "text": "We learn about your brand, treatments, target patients and growth objectives to create a website that reflects what makes your practice different."
+       },
+       {
+        "icon": "fill/paint-brush",
+        "title": "Custom design and development",
+        "text": "We build a modern, visually compelling website that delivers a seamless patient experience across mobile, tablet and desktop."
+       },
+       {
+        "icon": "fill/pen-nib",
+        "title": "Content that connects",
+        "text": "We write patient-focused content that communicates your expertise, addresses common treatment concerns and builds confidence in your practice."
+       },
+       {
+        "icon": "fill/calendar-check",
+        "title": "Built for search and patient acquisition",
+        "text": "We incorporate SEO foundations, fast-loading pages, clear calls to action and streamlined booking opportunities to support your organic and paid marketing campaigns."
+       },
+       {
+        "icon": "fill/shield-check",
+        "title": "Launch and ongoing support",
+        "text": "We manage the website launch and offer ongoing maintenance, updates and optimization as your practice grows."
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "What dentists say\n*about working with us.*",
+      "page": "",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "faq",
+     "set": {
+      "title": "Dental website design,\n*answered.*",
+      "mark": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "treatment-coordinator-training",
+   "path": "treatment-coordinator-training",
+   "title": "Consultation Training",
+   "order": 6,
+   "template": "service",
+   "seo": {
+    "title": "Consultation Training: More Patients Saying Yes to Treatment | Dental Media Corp",
+    "desc": "We train your team to lead confident, patient-focused consultations that improve case acceptance and support practice growth.",
+    "og_title": "Consultation Training | Dental Media Corp",
+    "og_desc": "We train your team to lead confident, patient-focused consultations that improve case acceptance and support practice growth."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Service\",\n    \"name\": \"Consultation Training\",\n    \"serviceType\": \"Consultation Training\",\n    \"url\": \"https://dentalmediacorp.com/treatment-coordinator-training/\",\n    \"description\": \"We train your team to lead confident, patient-focused consultations that improve case acceptance and support practice growth.\",\n    \"provider\": {\n      \"@type\": \"ProfessionalService\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    },\n    \"areaServed\": {\n      \"@type\": \"Country\",\n      \"name\": \"Canada\"\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Services\",\n        \"item\": \"https://dentalmediacorp.com/#services\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Consultation Training\",\n        \"item\": \"https://dentalmediacorp.com/treatment-coordinator-training/\"\n      }\n    ]\n  }\n]",
+   "acf": {
+    "home": "1",
+    "card": "@assets/img/services/in-clinic-training-card.webp",
+    "card_pos": "33% 35%",
+    "question": "Want more patients to accept treatment?",
+    "text": "We help your team communicate treatment value, navigate patient objections and confidently guide patients toward treatment acceptance."
+   },
+   "faqs": [
+    {
+     "q": "Who is consultation training for?",
+     "a": "<p>Our training is designed for treatment coordinators, dentists and front desk team members involved in patient consultations, treatment presentations and follow-up.</p>"
+    },
+    {
+     "q": "Which dental treatments does the training cover?",
+     "a": "<p>We tailor our training to your practice’s treatment offerings, including dental implants, full-arch treatment, implant-supported dentures, Invisalign and general dentistry.</p>"
+    },
+    {
+     "q": "Will you help our team discuss treatment costs and payment options?",
+     "a": "<p>Yes. We help your team communicate treatment value, confidently discuss costs and explain available payment options without creating pressure.</p>"
+    },
+    {
+     "q": "Is the training practical or theoretical?",
+     "a": "<p>Our training focuses on practical application, including role-play, real patient scenarios, consultation guides and communication techniques your team can implement immediately.</p>"
+    },
+    {
+     "q": "How long does consultation training take?",
+     "a": "<p>Training is tailored to your team’s experience, consultation process and growth objectives. We’ll recommend a training structure based on your practice’s needs.</p>"
+    },
+    {
+     "q": "How do we measure improvements in case acceptance?",
+     "a": "<p>Through Dental Connect, we can monitor consultation outcomes, case acceptance rates and recorded accepted treatment value to identify improvements and opportunities for further development.</p>"
+    },
+    {
+     "q": "Do you provide ongoing support after training?",
+     "a": "<p>Yes. Ongoing check-ins and performance reviews help reinforce what your team has learned and identify areas for continued improvement.</p>"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "svc-hero",
+     "set": {
+      "title": "More patients saying\nyes to *treatment.*",
+      "text": "A successful consultation is about more than presenting a treatment plan. It’s about understanding the patient’s motivations, building trust and communicating the value of treatment.\n\nWe train your team to lead confident, patient-focused consultations that improve case acceptance and support practice growth.",
+      "photo": "@assets/img/services/in-clinic-training.webp",
+      "photo_pos": "50% 50%",
+      "photo_pos_m": "18% 50%",
+      "stats": [
+       {
+        "num": "5k+",
+        "label": "Consultations"
+       },
+       {
+        "num": "$10M+",
+        "label": "Treatments"
+       }
+      ],
+      "bar_label": "What we cover",
+      "bar": [
+       {
+        "icon": "fill/presentation",
+        "bold": "Consultation structure",
+        "text": "And patient experience"
+       },
+       {
+        "icon": "fill/heart",
+        "bold": "Patient motivations",
+        "text": "Understood"
+       },
+       {
+        "icon": "fill/clipboard-text",
+        "bold": "Treatment plans",
+        "text": "Presented with value"
+       },
+       {
+        "icon": "fill/chats-circle",
+        "bold": "Patient concerns",
+        "text": "And objections"
+       },
+       {
+        "icon": "fill/users-three",
+        "bold": "Team role-play",
+        "text": "Practical training"
+       }
+      ],
+      "checks_title": "",
+      "checks": [],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "svc-help",
+     "set": {
+      "title": "Build trust. Communicate value.\nImprove *case acceptance.*",
+      "text": "You’ve invested in attracting qualified patients and getting them into your chair. What happens during and after the consultation is just as important.\n\nWe help your team understand what’s holding patients back, communicate treatment value and give patients the confidence to make informed decisions.",
+      "items": [
+       {
+        "icon": "fill/chats-circle",
+        "title": "Understand the patient’s why",
+        "text": "We help your team uncover the emotional and functional reasons patients are seeking treatment, creating a more meaningful and personalized consultation."
+       },
+       {
+        "icon": "fill/chalkboard-teacher",
+        "title": "Present treatment with confidence",
+        "text": "We coach your team to communicate the benefits and life-changing potential of treatment rather than focusing solely on procedures and pricing."
+       },
+       {
+        "icon": "fill/currency-dollar",
+        "title": "Navigate patient concerns",
+        "text": "We equip your team with the skills to address financial concerns, fears and uncertainty with empathy and confidence, without making patients feel pressured."
+       },
+       {
+        "icon": "fill/users-three",
+        "title": "Put training into practice",
+        "text": "Through practical role-play and real consultation scenarios, we help your team develop skills they can confidently apply in everyday patient conversations."
+       },
+       {
+        "icon": "fill/arrows-clockwise",
+        "title": "Follow up and improve",
+        "text": "We develop structured follow-up strategies for patients who need more time to decide, supported by ongoing check-ins and performance reviews."
+       },
+       {
+        "icon": "fill/presentation-chart",
+        "title": "Dental Connect",
+        "text": "Understand what happens after every consultation. Our proprietary Dental Connect dashboard gives you visibility into consultation outcomes, case acceptance, accepted treatment value and patients who are likely to move forward. Identify outstanding treatment opportunities and understand where your consultation process could improve."
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "What dentists say\n*about working with us.*",
+      "page": "",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "faq",
+     "set": {
+      "title": "Consultation training,\n*answered.*",
+      "mark": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "dental-reporting-dashboard",
+   "path": "dental-reporting-dashboard",
+   "title": "Dental Reporting Dashboard",
+   "order": 7,
+   "template": "service",
+   "seo": {
+    "title": "Dental Connect: Your marketing investment. Full transparency. | Dental Media Corp",
+    "desc": "Dental Connect is our proprietary patient acquisition and reporting platform, giving your practice complete visibility into the patient journey.",
+    "og_title": "Dental Connect: Your marketing investment. Full transparency. | Dental Media Corp",
+    "og_desc": "Dental Connect is our proprietary patient acquisition and reporting platform, giving your practice complete visibility into the patient journey."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Service\",\n    \"name\": \"Dental Reporting Dashboard\",\n    \"serviceType\": \"Dental Reporting Dashboard\",\n    \"url\": \"https://dentalmediacorp.com/dental-reporting-dashboard/\",\n    \"description\": \"Dental Connect is our proprietary patient acquisition and reporting platform, giving your practice complete visibility into the patient journey.\",\n    \"provider\": {\n      \"@type\": \"ProfessionalService\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    },\n    \"areaServed\": {\n      \"@type\": \"Country\",\n      \"name\": \"Canada\"\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Services\",\n        \"item\": \"https://dentalmediacorp.com/#services\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Dental Reporting Dashboard\",\n        \"item\": \"https://dentalmediacorp.com/dental-reporting-dashboard/\"\n      }\n    ]\n  }\n]",
+   "acf": {
+    "home": "",
+    "card": "",
+    "card_pos": "",
+    "question": "",
+    "text": ""
+   },
+   "faqs": [
+    {
+     "q": "What is Dental Connect?",
+     "a": "<p>Dental Connect is our proprietary patient acquisition and reporting platform, designed specifically for dental practices to track marketing performance, appointments and treatment outcomes.</p>"
+    },
+    {
+     "q": "Can I track how much accepted treatment my campaigns generate?",
+     "a": "<p>Yes. Dental Connect tracks recorded accepted treatment value separately from potential treatment opportunities, giving you a clearer understanding of your marketing performance.</p>"
+    },
+    {
+     "q": "Can I manage multiple dental practices?",
+     "a": "<p>Absolutely. Executive Mission Control allows dental group owners and leadership teams to view individual clinic performance or consolidate reporting across multiple locations.</p>"
+    },
+    {
+     "q": "Can my treatment coordinators access Dental Connect?",
+     "a": "<p>Yes. Your team can access patient bookings, update consultation outcomes, record accepted treatment value and identify outstanding treatment opportunities based on their assigned permissions.</p>"
+    },
+    {
+     "q": "Can I see my campaign performance in real time?",
+     "a": "<p>Yes. Dental Connect provides live visibility into available campaign performance, patient bookings and recorded treatment outcomes as information is updated.</p>"
+    },
+    {
+     "q": "Does Dental Connect replace our practice management software?",
+     "a": "<p>No. Dental Connect is designed to complement your existing practice management software by focusing on marketing attribution, patient acquisition and treatment outcomes.</p>"
+    },
+    {
+     "q": "Is Dental Connect included with your dental marketing services?",
+     "a": "<p>Yes. Dental Connect is part of our dental marketing and patient acquisition system, providing ongoing visibility and accountability throughout our partnership.</p>"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "svc-hero",
+     "set": {
+      "title": "Your marketing investment.\nFull *transparency.*",
+      "text": "Dental Connect is our proprietary patient acquisition and reporting platform, giving your practice complete visibility into the patient journey — from booked consultations to accepted treatment.\n\nKnow exactly what your marketing is generating, where opportunities exist and how your practice is performing.",
+      "photo": "@assets/img/siteimages/dentalconnect-reporting-dashboard.webp",
+      "photo_pos": "50% 0%",
+      "photo_pos_m": "50% 45%",
+      "stats": [
+       {
+        "num": "5k+",
+        "label": "Consultations"
+       },
+       {
+        "num": "$10M+",
+        "label": "Treatments"
+       }
+      ],
+      "bar_label": "What you can track",
+      "bar": [
+       {
+        "icon": "fill/chart-line-up",
+        "bold": "Campaign",
+        "text": "Performance"
+       },
+       {
+        "icon": "fill/calendar-check",
+        "bold": "Booked",
+        "text": "Consultations"
+       },
+       {
+        "icon": "fill/user-check",
+        "bold": "Patient attendance",
+        "text": "And show-up rates"
+       },
+       {
+        "icon": "fill/currency-circle-dollar",
+        "bold": "Accepted",
+        "text": "Treatment value"
+       },
+       {
+        "icon": "fill/trend-up",
+        "bold": "Marketing ROI",
+        "text": "Return on investment"
+       }
+      ],
+      "checks_title": "",
+      "checks": [],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "svc-help",
+     "set": {
+      "title": "One platform.\nComplete *visibility.*",
+      "text": "Your marketing should be measured by more than impressions, clicks and inquiries. What matters is how many patients attend consultations, accept treatment and contribute to your practice’s growth.\n\nDental Connect bridges the gap between marketing performance and actual patient outcomes.",
+      "items": [
+       {
+        "icon": "fill/chart-pie-slice",
+        "title": "Marketing performance",
+        "text": "Understand how your individual campaigns are performing and which treatments are generating opportunities for your practice."
+       },
+       {
+        "icon": "fill/calendar-check",
+        "title": "Appointment management",
+        "text": "View booked consultations, upcoming appointments and patient information in one centralized, HIPAA secure platform."
+       },
+       {
+        "icon": "fill/tooth",
+        "title": "Treatment outcomes",
+        "text": "Track consultation outcomes, case acceptance and accepted treatment value to better understand the impact of your marketing investment."
+       },
+       {
+        "icon": "fill/funnel",
+        "title": "Patient pipeline",
+        "text": "Identify patients who are interested in treatment but haven’t yet committed, helping your team prioritize valuable follow-up opportunities."
+       },
+       {
+        "icon": "fill/users-three",
+        "title": "Executive Mission Control",
+        "text": "Designed for dental groups and multi-location practices, Executive Mission Control provides a consolidated view of performance across individual clinics or your entire organization."
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "What dentists say\n*about working with us.*",
+      "page": "",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "faq",
+     "set": {
+      "title": "Dental Connect,\n*answered.*",
+      "mark": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "dental-implant-marketing",
+   "path": "dental-implant-marketing",
+   "title": "Dental Implant Marketing",
+   "order": 8,
+   "template": "service",
+   "seo": {
+    "title": "Attract More Dental Implant Patients. Grow Your Implant Practice. | Dental Media Corp",
+    "desc": "We create emotionally compelling dental implant campaigns that connect with patients looking for a permanent solution to missing teeth.",
+    "og_title": "Attract more dental implant patients. Grow your implant practice. | Dental Media Corp",
+    "og_desc": "We create emotionally compelling dental implant campaigns that connect with patients looking for a permanent solution to missing teeth."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Service\",\n    \"name\": \"Dental Implant Marketing\",\n    \"serviceType\": \"Dental Implant Marketing\",\n    \"url\": \"https://dentalmediacorp.com/dental-implant-marketing/\",\n    \"description\": \"We create emotionally compelling dental implant campaigns that connect with patients looking for a permanent solution to missing teeth.\",\n    \"provider\": {\n      \"@type\": \"ProfessionalService\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    },\n    \"areaServed\": {\n      \"@type\": \"Country\",\n      \"name\": \"Canada\"\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Services\",\n        \"item\": \"https://dentalmediacorp.com/#services\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Dental Marketing\",\n        \"item\": \"https://dentalmediacorp.com/dental-marketing/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 4,\n        \"name\": \"Dental Implant Marketing\",\n        \"item\": \"https://dentalmediacorp.com/dental-implant-marketing/\"\n      }\n    ]\n  }\n]",
+   "acf": {
+    "home": "",
+    "card": "",
+    "card_pos": "",
+    "question": "",
+    "text": ""
+   },
+   "faqs": [
+    {
+     "q": "How do you attract qualified dental implant patients?",
+     "a": "<p>We combine emotionally compelling video content, targeted advertising and custom landing pages with dedicated patient screening and qualification through our in-house call centre.</p>"
+    },
+    {
+     "q": "Can you market different types of dental implant treatments?",
+     "a": "<p>Yes. We develop campaigns for single and multiple implants, implant-supported dentures, implant-supported bridges and full-arch dental implant treatments.</p>"
+    },
+    {
+     "q": "How do you qualify dental implant patients?",
+     "a": "<p>Our appointment setters discuss treatment needs, patient expectations, financial considerations and readiness for treatment before scheduling a consultation.</p>"
+    },
+    {
+     "q": "Are Google Ads or Meta Ads better for dental implant marketing?",
+     "a": "<p>Google captures patients actively searching for dental implant solutions, while Meta helps educate prospective patients and build trust through compelling video content. We leverage multiple channels to reach patients throughout their decision-making journey.</p>"
+    },
+    {
+     "q": "How long does dental implant marketing take to generate results?",
+     "a": "<p>Patient inquiries can begin within three to four days of launching campaigns. However, dental implant treatment often involves a longer decision-making process. Campaign performance develops through ongoing optimization, patient follow-up and nurturing.</p>"
+    },
+    {
+     "q": "How do you measure dental implant marketing ROI?",
+     "a": "<p>Our proprietary Dental Connect dashboard tracks booked consultations, attended appointments and recorded accepted treatment value, helping you understand what your advertising investment is generating.</p>"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "svc-hero",
+     "set": {
+      "title": "Attract more dental implant patients.\nGrow your *implant practice.*",
+      "text": "We create emotionally compelling dental implant campaigns that connect with patients looking for a permanent solution to missing teeth.\n\nFrom advertising and professional video production to patient qualification and appointment booking, we handle the entire patient acquisition journey.",
+      "photo": "@assets/img/services/dental-implants.webp",
+      "photo_pos": "50% 38%",
+      "photo_pos_m": "50% 38%",
+      "stats": [
+       {
+        "num": "5k+",
+        "label": "Consultations"
+       },
+       {
+        "num": "$10M+",
+        "label": "Treatments"
+       }
+      ],
+      "bar_label": "Dental implant campaigns",
+      "bar": [
+       {
+        "icon": "fill/tooth",
+        "bold": "Single",
+        "text": "Dental implants"
+       },
+       {
+        "icon": "fill/stack",
+        "bold": "Multiple",
+        "text": "Dental implants"
+       },
+       {
+        "icon": "fill/bridge",
+        "bold": "Implant-supported",
+        "text": "Bridges"
+       },
+       {
+        "icon": "fill/smiley",
+        "bold": "Implant-supported",
+        "text": "Dentures"
+       },
+       {
+        "icon": "fill/sparkle",
+        "bold": "Full-arch & All-on-X",
+        "text": "Dental implants"
+       }
+      ],
+      "checks_title": "",
+      "checks": [],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "svc-help",
+     "set": {
+      "title": "From patient interest to\nqualified implant *consultations.*",
+      "text": "Every campaign is tailored to your practice’s treatment offerings, local market and growth objectives.",
+      "items": [
+       {
+        "icon": "fill/film-slate",
+        "title": "Build trust through video",
+        "text": "We showcase your expertise, patient transformations and the life-changing benefits of dental implants through professional video content filmed at your practice. Our campaigns position your practice around the quality and value of your treatment, rather than discounted pricing."
+       },
+       {
+        "icon": "fill/google-logo",
+        "title": "Attract the right patients",
+        "text": "We develop targeted Google and Meta advertising campaigns with custom landing pages designed specifically for dental implant patients."
+       },
+       {
+        "icon": "fill/headset",
+        "title": "Qualify and book consultations",
+        "text": "Our in-house call centre contacts prospective patients, understands their treatment needs, discusses financial considerations and books qualified consultations directly into your schedule."
+       },
+       {
+        "icon": "fill/presentation-chart",
+        "title": "Track your results",
+        "text": "Through Dental Connect, you can monitor booked consultations, patient attendance and accepted treatment value."
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "What dentists say\n*about working with us.*",
+      "page": "",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "faq",
+     "set": {
+      "title": "Dental implant marketing,\n*answered.*",
+      "mark": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "full-arch-marketing",
+   "path": "full-arch-marketing",
+   "title": "Full-Arch Marketing",
+   "order": 9,
+   "template": "service",
+   "seo": {
+    "title": "Grow Your Full-Arch Practice With More Qualified Patients. | Dental Media Corp",
+    "desc": "We create emotionally compelling campaigns that connect with patients and showcase the life-changing potential of full-arch treatment.",
+    "og_title": "Grow your full-arch practice with more qualified patients. | Dental Media Corp",
+    "og_desc": "We create emotionally compelling campaigns that connect with patients and showcase the life-changing potential of full-arch treatment."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Service\",\n    \"name\": \"Full-Arch Marketing\",\n    \"serviceType\": \"Full-Arch Marketing\",\n    \"url\": \"https://dentalmediacorp.com/full-arch-marketing/\",\n    \"description\": \"We create emotionally compelling campaigns that connect with patients and showcase the life-changing potential of full-arch treatment.\",\n    \"provider\": {\n      \"@type\": \"ProfessionalService\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    },\n    \"areaServed\": {\n      \"@type\": \"Country\",\n      \"name\": \"Canada\"\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Services\",\n        \"item\": \"https://dentalmediacorp.com/#services\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Dental Marketing\",\n        \"item\": \"https://dentalmediacorp.com/dental-marketing/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 4,\n        \"name\": \"Full-Arch Marketing\",\n        \"item\": \"https://dentalmediacorp.com/full-arch-marketing/\"\n      }\n    ]\n  }\n]",
+   "acf": {
+    "home": "",
+    "card": "",
+    "card_pos": "",
+    "question": "",
+    "text": ""
+   },
+   "faqs": [
+    {
+     "q": "What makes full-arch marketing different from traditional dental marketing?",
+     "a": "<p>Full-arch treatment involves a significant financial and emotional commitment. Our campaigns focus on understanding patient motivations, emotional storytelling, patient education, clinical credibility and financial qualification rather than simply generating a high volume of inquiries.</p>"
+    },
+    {
+     "q": "How do you attract patients who can afford full-arch dental implants?",
+     "a": "<p>Our targeted advertising strategies and patient qualification process help identify prospective patients who are financially prepared to explore full-arch treatment. Our appointment setters discuss financial considerations and available payment options before booking consultations.</p>"
+    },
+    {
+     "q": "Do we need to offer discounted full-arch treatment?",
+     "a": "<p>No. Our approach focuses on establishing your clinical expertise, showcasing patient transformations and communicating the value of your treatment rather than competing on price.</p>"
+    },
+    {
+     "q": "How long does it take to grow full-arch case volume?",
+     "a": "<p>Patient inquiries can begin within three to four days of launching campaigns. However, building consistent full-arch case volume generally requires four to six months of campaign optimization, patient nurturing and consultation conversion. Results vary depending on your market, advertising investment and consultation process.</p>"
+    },
+    {
+     "q": "Do you provide training for our team?",
+     "a": "<p>Yes. We train your team to improve their consultation process, communicate treatment value, navigate objections and guide patients toward confident treatment decisions.</p>"
+    },
+    {
+     "q": "How do you track full-arch marketing ROI?",
+     "a": "<p>Our proprietary Dental Connect dashboard tracks booked consultations, attended appointments, potential treatment opportunities and recorded accepted treatment value, giving you visibility into what your marketing investment is generating.</p>"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "svc-hero",
+     "set": {
+      "title": "Grow your full-arch practice\nwith more *qualified patients.*",
+      "text": "We understand what drives patients to seek full-arch treatment: difficulty eating the foods they love, ongoing dental pain, and the embarrassment and loss of confidence associated with missing or failing teeth.\n\nRather than advertising discounted pricing, we create emotionally compelling campaigns that connect with these patients and showcase the life-changing potential of full-arch treatment. From professional video production and targeted advertising to patient qualification and consultation booking, we handle the entire patient acquisition journey.",
+      "photo": "@assets/img/services/full-arch.webp",
+      "photo_pos": "50% 55%",
+      "photo_pos_m": "50% 55%",
+      "stats": [
+       {
+        "num": "5k+",
+        "label": "Consultations"
+       },
+       {
+        "num": "$10M+",
+        "label": "Treatments"
+       }
+      ],
+      "bar_label": "Full-arch dental implant marketing",
+      "bar": [
+       {
+        "icon": "fill/sparkle",
+        "bold": "All-on-X",
+        "text": "Full-arch implants"
+       },
+       {
+        "icon": "fill/number-circle-four",
+        "bold": "All-on-4",
+        "text": "Full-arch implants"
+       },
+       {
+        "icon": "fill/number-circle-six",
+        "bold": "All-on-6",
+        "text": "Full-arch implants"
+       },
+       {
+        "icon": "fill/smiley",
+        "bold": "Full-mouth",
+        "text": "Dental implants"
+       },
+       {
+        "icon": "fill/tooth",
+        "bold": "Fixed",
+        "text": "Implant-supported teeth"
+       }
+      ],
+      "checks_title": "",
+      "checks": [],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "svc-help",
+     "set": {
+      "title": "From life-changing stories to\nqualified full-arch *consultations.*",
+      "text": "Full-arch dentistry requires a different approach to marketing. Patients aren’t simply purchasing dental implants — they’re investing in their quality of life.\n\nWe position your practice around clinical expertise, patient transformations and the long-term value of treatment, helping you stand out without competing on price.",
+      "items": [
+       {
+        "icon": "fill/film-slate",
+        "title": "Build authority through video",
+        "text": "Our professional production team films at your practice, capturing patient transformations, authentic testimonials and your clinical expertise. We create original advertising content that builds an emotional connection with prospective patients and establishes trust before their consultation."
+       },
+       {
+        "icon": "fill/google-logo",
+        "title": "Generate demand and capture interest",
+        "text": "We develop targeted Google and Meta advertising campaigns, custom landing pages and full-funnel strategies that educate prospective patients and build confidence in your practice."
+       },
+       {
+        "icon": "fill/headset",
+        "title": "Qualify and book consultations",
+        "text": "Our in-house call centre promptly contacts prospective patients, assesses treatment readiness, discusses financial considerations and books qualified full-arch consultations directly into your schedule."
+       },
+       {
+        "icon": "fill/arrows-clockwise",
+        "title": "Nurture long-term opportunities",
+        "text": "Full-arch treatment is a significant financial and emotional decision. Our ongoing follow-up and long-term nurturing strategies keep your practice connected with prospective patients until they’re ready to take the next step."
+       },
+       {
+        "icon": "fill/presentation-chart",
+        "title": "Measure your growth",
+        "text": "Through our proprietary Dental Connect dashboard, you can monitor booked consultations, patient attendance, potential treatment opportunities and accepted treatment value."
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "What dentists say\n*about working with us.*",
+      "page": "",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "faq",
+     "set": {
+      "title": "Full-arch marketing,\n*answered.*",
+      "mark": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "invisalign-marketing",
+   "path": "invisalign-marketing",
+   "title": "Invisalign Marketing",
+   "order": 10,
+   "template": "service",
+   "seo": {
+    "title": "Attract More Invisalign Patients. Transform More Smiles. | Dental Media Corp",
+    "desc": "We create emotionally compelling Invisalign campaigns, from advertising and video production to patient qualification and consultation booking.",
+    "og_title": "Attract more Invisalign patients. Transform more smiles. | Dental Media Corp",
+    "og_desc": "We create emotionally compelling Invisalign campaigns, from advertising and video production to patient qualification and consultation booking."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Service\",\n    \"name\": \"Invisalign Marketing\",\n    \"serviceType\": \"Invisalign Marketing\",\n    \"url\": \"https://dentalmediacorp.com/invisalign-marketing/\",\n    \"description\": \"We create emotionally compelling Invisalign campaigns, from advertising and video production to patient qualification and consultation booking.\",\n    \"provider\": {\n      \"@type\": \"ProfessionalService\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    },\n    \"areaServed\": {\n      \"@type\": \"Country\",\n      \"name\": \"Canada\"\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Services\",\n        \"item\": \"https://dentalmediacorp.com/#services\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Dental Marketing\",\n        \"item\": \"https://dentalmediacorp.com/dental-marketing/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 4,\n        \"name\": \"Invisalign Marketing\",\n        \"item\": \"https://dentalmediacorp.com/invisalign-marketing/\"\n      }\n    ]\n  }\n]",
+   "acf": {
+    "home": "",
+    "card": "",
+    "card_pos": "",
+    "question": "",
+    "text": ""
+   },
+   "faqs": [
+    {
+     "q": "How do you attract more Invisalign patients?",
+     "a": "<p>We combine emotional storytelling, real patient transformations, targeted advertising and dedicated patient qualification to generate qualified Invisalign consultations.</p>"
+    },
+    {
+     "q": "Do we need to offer discounted Invisalign treatment?",
+     "a": "<p>No. We focus on your clinical expertise, patient experience and the emotional benefits of a straighter smile. Competitive offers and flexible payment options can be incorporated where appropriate.</p>"
+    },
+    {
+     "q": "How do you qualify Invisalign patients?",
+     "a": "<p>Our appointment setters discuss smile goals, treatment readiness and financial considerations before booking qualified consultations directly into your schedule.</p>"
+    },
+    {
+     "q": "Are Google Ads or Meta Ads better for Invisalign marketing?",
+     "a": "<p>Google captures patients actively searching for Invisalign, while Facebook and Instagram build interest and demand through compelling video content. We leverage multiple channels to reach patients throughout their decision-making journey.</p>"
+    },
+    {
+     "q": "How soon can we expect results?",
+     "a": "<p>Patient inquiries can begin within three to four days of launching campaigns. We continuously optimize advertising, creative content and patient follow-up to improve performance.</p>"
+    },
+    {
+     "q": "How do you measure Invisalign marketing ROI?",
+     "a": "<p>Through Dental Connect, you can track booked consultations, patient attendance and recorded accepted treatment value.</p>"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "svc-hero",
+     "set": {
+      "title": "Attract more Invisalign patients.\nTransform *more smiles.*",
+      "text": "A straighter smile is about more than appearance. It’s about confidence, self-esteem and feeling comfortable in everyday life.\n\nWe create emotionally compelling Invisalign campaigns that connect with these motivations, handling everything from advertising and video production to patient qualification and consultation booking.",
+      "photo": "@assets/img/services/invisalign.webp",
+      "photo_pos": "50% 40%",
+      "photo_pos_m": "50% 40%",
+      "stats": [
+       {
+        "num": "5k+",
+        "label": "Consultations"
+       },
+       {
+        "num": "$10M+",
+        "label": "Treatments"
+       }
+      ],
+      "bar_label": "What we handle",
+      "bar": [],
+      "checks_title": "",
+      "checks": [],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "svc-help",
+     "set": {
+      "title": "From patient interest to\n*booked consultations.*",
+      "text": "In a competitive Invisalign market, discounted pricing isn’t enough to build lasting trust.\n\nOur campaigns showcase your expertise, real patient transformations and the confidence a new smile can bring, positioning your practice around value rather than price alone.",
+      "items": [
+       {
+        "icon": "fill/film-slate",
+        "title": "Create an emotional connection",
+        "text": "We film original content at your practice, capturing smile transformations, patient testimonials and the personal impact of Invisalign treatment."
+       },
+       {
+        "icon": "fill/google-logo",
+        "title": "Attract the right patients",
+        "text": "We create targeted Google and Meta campaigns with custom landing pages that generate interest and build trust in your practice."
+       },
+       {
+        "icon": "fill/headset",
+        "title": "Qualify and book patients",
+        "text": "Our in-house call centre contacts prospective patients, discusses their smile goals, treatment readiness and financial considerations, and books qualified consultations directly into your schedule."
+       },
+       {
+        "icon": "fill/arrows-clockwise",
+        "title": "Follow up and nurture",
+        "text": "We maintain ongoing communication with prospective patients who aren’t quite ready to begin treatment, helping turn future opportunities into booked consultations."
+       },
+       {
+        "icon": "fill/presentation-chart",
+        "title": "Track your results",
+        "text": "Through Dental Connect, monitor booked consultations, patient attendance and accepted treatment value."
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "What dentists say\n*about working with us.*",
+      "page": "",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "faq",
+     "set": {
+      "title": "Invisalign marketing,\n*answered.*",
+      "mark": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "general-dentistry-marketing",
+   "path": "general-dentistry-marketing",
+   "title": "General Dentistry Marketing",
+   "order": 11,
+   "template": "service",
+   "seo": {
+    "title": "Grow Your Patient Base. Build a Thriving Dental Practice. | Dental Media Corp",
+    "desc": "From advertising and professional video production to patient qualification and appointment booking, we handle the entire patient acquisition journey.",
+    "og_title": "Grow your patient base. Build a thriving dental practice. | Dental Media Corp",
+    "og_desc": "From advertising and professional video production to patient qualification and appointment booking, we handle the entire patient acquisition journey."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Service\",\n    \"name\": \"General Dentistry & New Patient Marketing\",\n    \"serviceType\": \"General Dentistry & New Patient Marketing\",\n    \"url\": \"https://dentalmediacorp.com/general-dentistry-marketing/\",\n    \"description\": \"From advertising and professional video production to patient qualification and appointment booking, we handle the entire patient acquisition journey.\",\n    \"provider\": {\n      \"@type\": \"ProfessionalService\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    },\n    \"areaServed\": {\n      \"@type\": \"Country\",\n      \"name\": \"Canada\"\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Services\",\n        \"item\": \"https://dentalmediacorp.com/#services\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Dental Marketing\",\n        \"item\": \"https://dentalmediacorp.com/dental-marketing/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 4,\n        \"name\": \"General Dentistry & New Patient Marketing\",\n        \"item\": \"https://dentalmediacorp.com/general-dentistry-marketing/\"\n      }\n    ]\n  }\n]",
+   "acf": {
+    "home": "",
+    "card": "",
+    "card_pos": "",
+    "question": "",
+    "text": ""
+   },
+   "faqs": [
+    {
+     "q": "Can you help market a brand-new dental practice?",
+     "a": "<p>Absolutely. We develop tailored launch campaigns designed to build local awareness, establish trust and attract new patients from opening day.</p>"
+    },
+    {
+     "q": "How much is a new dental patient worth?",
+     "a": "<p>The value extends beyond their initial examination, X-rays and cleaning. Ongoing hygiene appointments, restorative treatment, elective procedures and patient referrals can contribute significant long-term value. We help you consider first-visit, annual and lifetime patient value when developing your marketing strategy.</p>"
+    },
+    {
+     "q": "Do we need to offer discounted dental treatment?",
+     "a": "<p>No. Our campaigns focus on your practice’s expertise, patient experience and reputation. We can incorporate compelling new patient incentives where appropriate without positioning your practice around discounted dentistry.</p>"
+    },
+    {
+     "q": "Are Google Ads or Meta Ads better for attracting new dental patients?",
+     "a": "<p>Google captures patients actively searching for a dentist, while Facebook and Instagram help build local awareness and establish trust with prospective patients. We leverage multiple channels to attract new patients throughout their decision-making journey.</p>"
+    },
+    {
+     "q": "How soon can we expect new patient inquiries?",
+     "a": "<p>Patient inquiries can begin within three to four days of launching campaigns. We continuously optimize advertising, creative content and patient follow-up to improve patient acquisition over time.</p>"
+    },
+    {
+     "q": "Does my front desk need to contact marketing leads?",
+     "a": "<p>No. Our in-house call centre handles patient inquiries, qualification, follow-up and appointment booking on your behalf.</p>"
+    },
+    {
+     "q": "How do you measure new patient marketing performance?",
+     "a": "<p>Through Dental Connect, you can track new patient bookings, appointment attendance and recorded treatment outcomes, helping you evaluate your patient acquisition costs and marketing performance.</p>"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "svc-hero",
+     "set": {
+      "title": "Grow your patient base.\nBuild a thriving *dental practice.*",
+      "text": "Whether you’re opening a new dental practice, looking to regain market share or simply wanting a more consistent flow of new patients, we build targeted marketing campaigns to support your growth.\n\nFrom advertising and professional video production to patient qualification and appointment booking, we handle the entire patient acquisition journey.",
+      "photo": "@assets/img/services/general-dentistry.webp",
+      "photo_pos": "55% 35%",
+      "photo_pos_m": "55% 35%",
+      "stats": [
+       {
+        "num": "5k+",
+        "label": "Consultations"
+       },
+       {
+        "num": "$10M+",
+        "label": "Treatments"
+       }
+      ],
+      "bar_label": "What we handle",
+      "bar": [],
+      "checks_title": "Marketing built around your growth goals",
+      "checks": [
+       {
+        "title": "Opening a new dental practice?",
+        "text": "We’ve helped dental practices grow from opening day to a patient base of over 2,500 patients. We build awareness in your community and help establish your practice as a trusted local dental provider."
+       },
+       {
+        "title": "Looking to regain market share?",
+        "text": "Stand out from competing practices in your area through targeted advertising and original video content that showcases your team, patient experience and what makes your practice different."
+       },
+       {
+        "title": "Want a more consistent flow of new patients?",
+        "text": "Build a consistent patient acquisition strategy that helps fill available appointment slots, attract new families and support the growth of your practice."
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "svc-help",
+     "set": {
+      "title": "From local awareness to\nlong-term *patients.*",
+      "text": "Do you know the first-visit, annual and lifetime value of a new patient at your practice?\n\nEvery new patient represents an opportunity to build a long-term relationship, generate recurring treatment revenue and attract additional patients through referrals.\n\nOur focus isn’t simply filling your schedule today. It’s helping you build a loyal patient base that supports the long-term growth of your practice.",
+      "items": [
+       {
+        "icon": "fill/film-slate",
+        "title": "Build trust in your community",
+        "text": "We create professional video content featuring your practice, your team and the patient experience, giving prospective patients a reason to choose you."
+       },
+       {
+        "icon": "fill/google-logo",
+        "title": "Attract new patients",
+        "text": "We develop targeted Google and Meta advertising campaigns with custom landing pages and compelling new patient offers tailored to your local market."
+       },
+       {
+        "icon": "fill/headset",
+        "title": "Qualify and book appointments",
+        "text": "Our in-house call centre contacts prospective patients, answers their questions and books qualified new patient appointments directly into your schedule."
+       },
+       {
+        "icon": "fill/arrows-clockwise",
+        "title": "Follow up and nurture",
+        "text": "We maintain ongoing communication with prospective patients, helping turn missed and future opportunities into booked appointments."
+       },
+       {
+        "icon": "fill/presentation-chart",
+        "title": "Track your growth",
+        "text": "Through Dental Connect, monitor new patient bookings, appointment attendance and recorded treatment outcomes to understand what your marketing investment is generating."
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "What dentists say\n*about working with us.*",
+      "page": "",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "faq",
+     "set": {
+      "title": "New patient marketing,\n*answered.*",
+      "mark": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "case-studies",
+   "path": "case-studies",
+   "title": "Case Studies",
+   "order": 12,
+   "template": "",
+   "seo": {
+    "title": "Dental Marketing Case Studies | Dental Media Corp",
+    "desc": "Real clinics, real results: dental clinics across Canada that turned their marketing into booked patients and accepted treatment with Dental Media Corp.",
+    "og_title": "Dental Marketing Case Studies | Dental Media Corp",
+    "og_desc": ""
+   },
+   "schema": "",
+   "acf": {},
+   "faqs": [],
+   "blocks": [
+    {
+     "type": "case-list",
+     "set": {
+      "label": "Case Studies",
+      "title": "Real clinics,\nreal *results.*",
+      "text": "Dental clinics across Canada that handed us their marketing. We ran the ads, called the leads and booked the patients. Here is what came back.",
+      "note": "Individual campaign examples. Results vary by clinic, market, and treatment offering.",
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "case-west-grande-prairie-dental",
+   "path": "case-studies/west-grande-prairie-dental",
+   "title": "West Grande Prairie Dental",
+   "order": 13,
+   "template": "case",
+   "seo": {
+    "title": "West Grande Prairie Dental Case Study: $97,000 in Revenue | Dental Media Corp",
+    "desc": "How Dental Media Corp turned a $5,000 ad spend into $97,000 in accepted treatment for West Grande Prairie Dental.",
+    "og_title": "West Grande Prairie Dental: $97,000 in revenue from a $5,000 ad spend",
+    "og_desc": "How Dental Media Corp turned a $5,000 ad spend into $97,000 in accepted treatment for West Grande Prairie Dental."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Article\",\n    \"headline\": \"West Grande Prairie Dental: $97,000 in revenue from a $5,000 ad spend\",\n    \"image\": \"https://dentalmediacorp.com/assets/img/clients/wgp-photo.jpg\",\n    \"url\": \"https://dentalmediacorp.com/case-studies/west-grande-prairie-dental/\",\n    \"author\": {\n      \"@type\": \"Organization\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    },\n    \"publisher\": {\n      \"@type\": \"Organization\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Case Studies\",\n        \"item\": \"https://dentalmediacorp.com/case-studies/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"West Grande Prairie Dental\",\n        \"item\": \"https://dentalmediacorp.com/case-studies/west-grande-prairie-dental/\"\n      }\n    ]\n  }\n]",
+   "acf": {
+    "name": "West Grande Prairie Dental",
+    "revenue": "$97,000",
+    "spend": "$5,000",
+    "revenue_short": "$97k",
+    "spend_short": "$5k",
+    "roas": "19.4×",
+    "card": "@assets/img/clients/wgp-photo.jpg",
+    "card_pos": "",
+    "list": "@assets/img/clients/wgp-photo.jpg",
+    "list_pos": "",
+    "photo": "@assets/img/clients/wgp-photo.jpg",
+    "photo_pos": "50% 0%",
+    "photo_pos_m": "50% 50%",
+    "service": "Dental Marketing",
+    "spend_note": "",
+    "show_rate": ""
+   },
+   "faqs": [],
+   "blocks": [
+    {
+     "type": "case-hero",
+     "set": {
+      "title": "$97,000 in revenue\nfrom a *$5,000 ad spend.*",
+      "label": "The project",
+      "heading": "A busy clinic that wanted\nmore *booked patients.*",
+      "text": "West Grande Prairie Dental wanted more new patients without adding work for the front desk. We created the ads, filmed the videos, called every lead and booked qualified patients into their schedule. Their team just saw the patients who walked in.",
+      "cta_text": "Book a strategy call",
+      "cta_url": "#contact",
+      "glow": ""
+     }
+    },
+    {
+     "type": "case-video",
+     "set": {
+      "embed": "https://www.youtube-nocookie.com/embed/xulePDv7Zt8?autoplay=1&rel=0&playsinline=1",
+      "still": "@assets/img/svc/broyde-video.webp",
+      "still_pos": "50% 35%",
+      "line": "Dr. Greg Broyde",
+      "line2": "“For every dollar I spend, DMC makes sure that I get at least $6 to $10 back.”",
+      "play_label": "Play Dr. Greg Broyde’s video",
+      "button": "Play video",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "What dentists say\n*about working with us.*",
+      "page": "",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "booking",
+     "set": {
+      "title": "Book a free\n*strategy call*",
+      "calendar": "eUrf2zbFwuzAXtbJs1I8",
+      "call": "Growth Strategy Call",
+      "length": "45 min",
+      "desc": "We’ll look at your market and the treatments you want more of, then show you how we’d bring in, call and book those patients for you.",
+      "dash": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "case-riverbend-denture-implant",
+   "path": "case-studies/riverbend-denture-implant",
+   "title": "Riverbend Denture & Implant",
+   "order": 14,
+   "template": "case",
+   "seo": {
+    "title": "Riverbend Denture & Implant Case Study: $250,000 in Revenue | Dental Media Corp",
+    "desc": "How Dental Media Corp turned a $22,500 ad spend into $250,000 in accepted treatment for Riverbend Denture & Implant.",
+    "og_title": "Riverbend Denture & Implant: $250,000 in revenue from a $22,500 ad spend",
+    "og_desc": "How Dental Media Corp turned a $22,500 ad spend into $250,000 in accepted treatment for Riverbend Denture & Implant."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Article\",\n    \"headline\": \"Riverbend Denture & Implant: $250,000 in revenue from a $22,500 ad spend\",\n    \"image\": \"https://dentalmediacorp.com/assets/img/clients/riverbend-storefront.webp\",\n    \"url\": \"https://dentalmediacorp.com/case-studies/riverbend-denture-implant/\",\n    \"author\": {\n      \"@type\": \"Organization\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    },\n    \"publisher\": {\n      \"@type\": \"Organization\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Case Studies\",\n        \"item\": \"https://dentalmediacorp.com/case-studies/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Riverbend Denture & Implant\",\n        \"item\": \"https://dentalmediacorp.com/case-studies/riverbend-denture-implant/\"\n      }\n    ]\n  }\n]",
+   "acf": {
+    "name": "Riverbend Denture & Implant",
+    "revenue": "$250,000",
+    "spend": "$22,500",
+    "revenue_short": "$250k",
+    "spend_short": "$22.5k",
+    "roas": "11.1×",
+    "card": "@assets/img/clients/riverbend-storefront.webp",
+    "card_pos": "",
+    "list": "@assets/img/clients/riverbend-storefront.webp",
+    "list_pos": "",
+    "photo": "@assets/img/clients/riverbend-storefront.webp",
+    "photo_pos": "50% 50%",
+    "photo_pos_m": "50% 50%",
+    "service": "Dental Marketing",
+    "spend_note": "(est.)",
+    "show_rate": "About 90%"
+   },
+   "faqs": [],
+   "blocks": [
+    {
+     "type": "case-hero",
+     "set": {
+      "title": "$250,000 in revenue\nfrom a *$22,500 ad spend.*",
+      "label": "The project",
+      "heading": "Implant patients,\nbooked *for the team.*",
+      "text": "Riverbend Denture & Implant wanted more patients ready for dentures and implants. We ran the campaigns, contacted every enquiry and booked the right patients straight into their calendar, so the team could focus on treatment.",
+      "cta_text": "Book a strategy call",
+      "cta_url": "#contact",
+      "glow": ""
+     }
+    },
+    {
+     "type": "case-video",
+     "set": {
+      "embed": "https://www.youtube-nocookie.com/embed/i30AqnaFqr8?autoplay=1&rel=0&playsinline=1",
+      "still": "@assets/img/clients/riverbend-video.webp",
+      "still_pos": "50% 30%",
+      "line": "“It’s been a no-brainer for me.”",
+      "line2": "",
+      "play_label": "Play Carson Dudley’s video testimonial",
+      "button": "Play video",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "What dentists say\n*about working with us.*",
+      "page": "",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "booking",
+     "set": {
+      "title": "Book a free\n*strategy call*",
+      "calendar": "eUrf2zbFwuzAXtbJs1I8",
+      "call": "Growth Strategy Call",
+      "length": "45 min",
+      "desc": "We’ll look at your market and the treatments you want more of, then show you how we’d bring in, call and book those patients for you.",
+      "dash": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "case-smile-now",
+   "path": "case-studies/smile-now",
+   "title": "Smile Now",
+   "order": 15,
+   "template": "case",
+   "seo": {
+    "title": "Smile Now Case Study: $161,000 in Revenue | Dental Media Corp",
+    "desc": "How Dental Media Corp turned a $13,000 ad spend into $161,000 in accepted treatment for Smile Now.",
+    "og_title": "Smile Now: $161,000 in revenue from a $13,000 ad spend",
+    "og_desc": "How Dental Media Corp turned a $13,000 ad spend into $161,000 in accepted treatment for Smile Now."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Article\",\n    \"headline\": \"Smile Now: $161,000 in revenue from a $13,000 ad spend\",\n    \"image\": \"https://dentalmediacorp.com/assets/img/clients/smilenow-storefront.webp\",\n    \"url\": \"https://dentalmediacorp.com/case-studies/smile-now/\",\n    \"author\": {\n      \"@type\": \"Organization\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    },\n    \"publisher\": {\n      \"@type\": \"Organization\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Case Studies\",\n        \"item\": \"https://dentalmediacorp.com/case-studies/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Smile Now\",\n        \"item\": \"https://dentalmediacorp.com/case-studies/smile-now/\"\n      }\n    ]\n  }\n]",
+   "acf": {
+    "name": "Smile Now",
+    "revenue": "$161,000",
+    "spend": "$13,000",
+    "revenue_short": "$161k",
+    "spend_short": "$13k",
+    "roas": "12.4×",
+    "card": "@assets/img/clients/smilenow-storefront.webp",
+    "card_pos": "50% 64%",
+    "list": "@assets/img/clients/smilenow-storefront.webp",
+    "list_pos": "",
+    "photo": "@assets/img/clients/smilenow-banner.webp",
+    "photo_pos": "50% 50%",
+    "photo_pos_m": "50% 50%",
+    "service": "Dental Marketing",
+    "spend_note": "",
+    "show_rate": ""
+   },
+   "faqs": [],
+   "blocks": [
+    {
+     "type": "case-hero",
+     "set": {
+      "title": "$161,000 in revenue\nfrom a *$13,000 ad spend.*",
+      "label": "The project",
+      "heading": "A growing clinic\nin a *busy city.*",
+      "text": "Smile Now wanted to stand out in a crowded Calgary market. We created ads people trust, followed up with every lead and booked qualified patients into their schedule. Their team just met the patients who came in.",
+      "cta_text": "Book a strategy call",
+      "cta_url": "#contact",
+      "glow": ""
+     }
+    },
+    {
+     "type": "case-video",
+     "set": {
+      "embed": "https://drive.google.com/file/d/13MqhWz0r0u-TySTFtp3yZwiZIhq83WXe/preview",
+      "still": "@assets/img/svc/marketing-video.webp",
+      "still_pos": "50% 50%",
+      "line": "See how we turn your clinic into ads that book patients.",
+      "line2": "",
+      "play_label": "Play the Dental Marketing video",
+      "button": "Play video",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "What dentists say\n*about working with us.*",
+      "page": "",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "booking",
+     "set": {
+      "title": "Book a free\n*strategy call*",
+      "calendar": "eUrf2zbFwuzAXtbJs1I8",
+      "call": "Growth Strategy Call",
+      "length": "45 min",
+      "desc": "We’ll look at your market and the treatments you want more of, then show you how we’d bring in, call and book those patients for you.",
+      "dash": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "case-wye-dental",
+   "path": "case-studies/wye-dental",
+   "title": "Wye Dental",
+   "order": 16,
+   "template": "case",
+   "seo": {
+    "title": "Wye Dental Case Study: $92,000 in Revenue | Dental Media Corp",
+    "desc": "How Dental Media Corp turned a $6,000 ad spend into $92,000 in accepted treatment for Wye Dental.",
+    "og_title": "Wye Dental: $92,000 in revenue from a $6,000 ad spend",
+    "og_desc": "How Dental Media Corp turned a $6,000 ad spend into $92,000 in accepted treatment for Wye Dental."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Article\",\n    \"headline\": \"Wye Dental: $92,000 in revenue from a $6,000 ad spend\",\n    \"image\": \"https://dentalmediacorp.com/assets/img/clients/wye-storefront.webp\",\n    \"url\": \"https://dentalmediacorp.com/case-studies/wye-dental/\",\n    \"author\": {\n      \"@type\": \"Organization\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    },\n    \"publisher\": {\n      \"@type\": \"Organization\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Case Studies\",\n        \"item\": \"https://dentalmediacorp.com/case-studies/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Wye Dental\",\n        \"item\": \"https://dentalmediacorp.com/case-studies/wye-dental/\"\n      }\n    ]\n  }\n]",
+   "acf": {
+    "name": "Wye Dental",
+    "revenue": "$92,000",
+    "spend": "$6,000",
+    "revenue_short": "$92k",
+    "spend_short": "$6k",
+    "roas": "15.3×",
+    "card": "@assets/img/clients/wye-storefront-card.webp",
+    "card_pos": "0% 0%",
+    "list": "@assets/img/clients/wye-storefront.webp",
+    "list_pos": "50% 0%",
+    "photo": "@assets/img/clients/wye-storefront.webp",
+    "photo_pos": "50% 0%",
+    "photo_pos_m": "50% 50%",
+    "service": "Dental Marketing",
+    "spend_note": "",
+    "show_rate": ""
+   },
+   "faqs": [],
+   "blocks": [
+    {
+     "type": "case-hero",
+     "set": {
+      "title": "$92,000 in revenue\nfrom a *$6,000 ad spend.*",
+      "label": "The project",
+      "heading": "A friendly team that\nwanted *more patients.*",
+      "text": "Wye Dental wanted a steady flow of new patients without chasing leads. We ran their ads, filmed their team, called every enquiry and booked patients into their schedule, so the team could do what it does best.",
+      "cta_text": "Book a strategy call",
+      "cta_url": "#contact",
+      "glow": ""
+     }
+    },
+    {
+     "type": "case-video",
+     "set": {
+      "embed": "https://drive.google.com/file/d/13MqhWz0r0u-TySTFtp3yZwiZIhq83WXe/preview",
+      "still": "@assets/img/svc/marketing-video.webp",
+      "still_pos": "50% 50%",
+      "line": "See how we turn your clinic into ads that book patients.",
+      "line2": "",
+      "play_label": "Play the Dental Marketing video",
+      "button": "Play video",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "What dentists say\n*about working with us.*",
+      "page": "",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "booking",
+     "set": {
+      "title": "Book a free\n*strategy call*",
+      "calendar": "eUrf2zbFwuzAXtbJs1I8",
+      "call": "Growth Strategy Call",
+      "length": "45 min",
+      "desc": "We’ll look at your market and the treatments you want more of, then show you how we’d bring in, call and book those patients for you.",
+      "dash": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "case-modern-smiles",
+   "path": "case-studies/modern-smiles",
+   "title": "Modern Smiles",
+   "order": 17,
+   "template": "case",
+   "seo": {
+    "title": "Modern Smiles Case Study: $72,000 in Revenue | Dental Media Corp",
+    "desc": "How Dental Media Corp turned a $6,000 ad spend into $72,000 in accepted treatment for Modern Smiles.",
+    "og_title": "Modern Smiles: $72,000 in revenue from a $6,000 ad spend",
+    "og_desc": "How Dental Media Corp turned a $6,000 ad spend into $72,000 in accepted treatment for Modern Smiles."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Article\",\n    \"headline\": \"Modern Smiles: $72,000 in revenue from a $6,000 ad spend\",\n    \"image\": \"https://dentalmediacorp.com/assets/img/clients/modern-smiles-photo.webp\",\n    \"url\": \"https://dentalmediacorp.com/case-studies/modern-smiles/\",\n    \"author\": {\n      \"@type\": \"Organization\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    },\n    \"publisher\": {\n      \"@type\": \"Organization\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Case Studies\",\n        \"item\": \"https://dentalmediacorp.com/case-studies/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Modern Smiles\",\n        \"item\": \"https://dentalmediacorp.com/case-studies/modern-smiles/\"\n      }\n    ]\n  }\n]",
+   "acf": {
+    "name": "Modern Smiles",
+    "revenue": "$72,000",
+    "spend": "$6,000",
+    "revenue_short": "$72k",
+    "spend_short": "$6k",
+    "roas": "12×",
+    "card": "@assets/img/clients/modern-smiles-photo.webp",
+    "card_pos": "",
+    "list": "@assets/img/clients/modern-smiles-photo.webp",
+    "list_pos": "",
+    "photo": "@assets/img/clients/modern-smiles-photo.webp",
+    "photo_pos": "50% 50%",
+    "photo_pos_m": "50% 50%",
+    "service": "Dental Marketing",
+    "spend_note": "",
+    "show_rate": ""
+   },
+   "faqs": [],
+   "blocks": [
+    {
+     "type": "case-hero",
+     "set": {
+      "title": "$72,000 in revenue\nfrom a *$6,000 ad spend.*",
+      "label": "The project",
+      "heading": "Denture patients,\nready for *treatment.*",
+      "text": "Modern Smiles wanted marketing that finally paid off. We created the ads, contacted every lead and booked patients ready for dentures into their schedule. Their team just welcomed the patients who walked in.",
+      "cta_text": "Book a strategy call",
+      "cta_url": "#contact",
+      "glow": ""
+     }
+    },
+    {
+     "type": "case-video",
+     "set": {
+      "embed": "https://www.youtube-nocookie.com/embed/NgVZUXrVF44?autoplay=1&rel=0&playsinline=1",
+      "still": "@assets/img/svc/rae-lynne-video.webp",
+      "still_pos": "50% 30%",
+      "line": "Rae-Lynne D.",
+      "line2": "“DMC is the first marketing that’s actually paid off since I opened in 2012.”",
+      "play_label": "Play Rae-Lynne D.’s video",
+      "button": "Play video",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "What dentists say\n*about working with us.*",
+      "page": "",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "booking",
+     "set": {
+      "title": "Book a free\n*strategy call*",
+      "calendar": "eUrf2zbFwuzAXtbJs1I8",
+      "call": "Growth Strategy Call",
+      "length": "45 min",
+      "desc": "We’ll look at your market and the treatments you want more of, then show you how we’d bring in, call and book those patients for you.",
+      "dash": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "reviews",
+   "path": "reviews",
+   "title": "Reviews",
+   "order": 18,
+   "template": "",
+   "seo": {
+    "title": "Reviews | Dental Media Corp",
+    "desc": "What dentists say about working with Dental Media Corp: video testimonials from clinics across Canada.",
+    "og_title": "Reviews | Dental Media Corp",
+    "og_desc": ""
+   },
+   "schema": "",
+   "acf": {},
+   "faqs": [],
+   "blocks": [
+    {
+     "type": "review-head",
+     "set": {
+      "label": "Reviews",
+      "title": "Real reviews from\n*real clinics.*",
+      "text": "Dentists across Canada on what changed once we took over their marketing: the ads, the calls and the bookings, so their team could focus on patients.",
+      "numbers": [
+       {
+        "icon": "fill/star",
+        "bold": "5.0",
+        "text": "Average rating",
+        "stars": "yes"
+       },
+       {
+        "icon": "fill/users-three",
+        "bold": "5,000+",
+        "text": "Consultations attended",
+        "stars": ""
+       },
+       {
+        "icon": "fill/currency-circle-dollar",
+        "bold": "$10M+",
+        "text": "Accepted treatment",
+        "stars": ""
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": ""
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "",
+      "page": "yes",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "blog",
+   "path": "blog",
+   "title": "Blog",
+   "order": 19,
+   "template": "",
+   "seo": {
+    "title": "Dental Marketing Blog | Dental Media Corp",
+    "desc": "Plain-language guides for dental clinics: attracting implant and Invisalign patients, clinic video, Google Maps and AI search, websites, and turning enquiries into booked patients.",
+    "og_title": "Dental Marketing Blog | Dental Media Corp",
+    "og_desc": ""
+   },
+   "schema": "",
+   "acf": {},
+   "faqs": [],
+   "blocks": [
+    {
+     "type": "blog-list",
+     "set": {
+      "label": "The Blog",
+      "title": "Dental marketing,\nexplained *simply.*",
+      "text": "Short, practical guides for dental clinics: how patients find you, what makes them trust you, and how more enquiries become booked patients.",
+      "numbers": [
+       {
+        "icon": "fill/star",
+        "bold": "5.0",
+        "text": "Average rating",
+        "stars": "yes"
+       },
+       {
+        "icon": "fill/users-three",
+        "bold": "5,000+",
+        "text": "Consultations attended",
+        "stars": ""
+       },
+       {
+        "icon": "fill/currency-circle-dollar",
+        "bold": "$10M+",
+        "text": "Accepted treatment",
+        "stars": ""
+       }
+      ],
+      "posts": [
+       {
+        "title": "How to attract more dental implant patients this year",
+        "topic": "Patient Acquisition",
+        "mins": "6",
+        "link": "#attract-implant-patients",
+        "photo": "@assets/img/svc/dental-marketing-card.webp",
+        "photo_pos": "",
+        "icon": "fill/crosshair"
+       },
+       {
+        "title": "Why videos filmed in your own clinic build more trust than stock footage",
+        "topic": "Video",
+        "mins": "4",
+        "link": "#clinic-video-builds-trust",
+        "photo": "@assets/img/svc/dental-video-marketing-card.webp",
+        "photo_pos": "",
+        "icon": "fill/film-slate"
+       },
+       {
+        "title": "How patients find a dentist on Google Maps and in ChatGPT",
+        "topic": "SEO & AI Search",
+        "mins": "5",
+        "link": "#found-on-maps-and-ai",
+        "photo": "@assets/img/svc/dental-seo-card.webp",
+        "photo_pos": "",
+        "icon": "fill/map-pin"
+       },
+       {
+        "title": "Five things every dental website needs to turn visitors into bookings",
+        "topic": "Websites",
+        "mins": "4",
+        "link": "#website-that-books",
+        "photo": "@assets/img/svc/dental-website-design-clinic.webp",
+        "photo_pos": "50% 30%",
+        "icon": "fill/layout"
+       },
+       {
+        "title": "What changes when every new lead gets a call back",
+        "topic": "Your Team",
+        "mins": "3",
+        "link": "#every-lead-called",
+        "photo": "@assets/img/svc/dental-call-centre-card.webp",
+        "photo_pos": "",
+        "icon": "fill/headset"
+       },
+       {
+        "title": "Presenting treatment with confidence: a guide for coordinators",
+        "topic": "Your Team",
+        "mins": "5",
+        "link": "#presenting-treatment",
+        "photo": "@assets/img/svc/treatment-coordinator-training-card.webp",
+        "photo_pos": "",
+        "icon": "fill/headset"
+       },
+       {
+        "title": "Which ads bring in patients? Reading your marketing results",
+        "topic": "Results",
+        "mins": "4",
+        "link": "#read-your-results",
+        "photo": "@assets/img/svc/dental-reporting-dashboard-card.webp",
+        "photo_pos": "",
+        "icon": "fill/presentation-chart"
+       },
+       {
+        "title": "Invisalign marketing that reaches the right patients",
+        "topic": "Patient Acquisition",
+        "mins": "4",
+        "link": "#invisalign-marketing",
+        "photo": "@assets/img/v5/patient-laugh.webp",
+        "photo_pos": "",
+        "icon": "fill/crosshair"
+       },
+       {
+        "title": "Full-arch implants: helping patients through a big decision",
+        "topic": "Patient Acquisition",
+        "mins": "6",
+        "link": "#full-arch-decisions",
+        "photo": "@assets/img/clients/riverbend-photo.webp",
+        "photo_pos": "",
+        "icon": "fill/crosshair"
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "privacy-policy",
+   "path": "privacy-policy",
+   "title": "Privacy Policy",
+   "order": 20,
+   "template": "",
+   "seo": {
+    "title": "Privacy Policy | Dental Media Corp",
+    "desc": "What Dental Media Corp collects through this website, how we use it, who helps us handle it, and how to see, correct or delete your information.",
+    "og_title": "Privacy Policy | Dental Media Corp",
+    "og_desc": ""
+   },
+   "schema": "",
+   "acf": {},
+   "faqs": [],
+   "blocks": [
+    {
+     "type": "legal-head",
+     "set": {
+      "label": "Legal",
+      "title": "Privacy policy,\n*in plain words.*",
+      "text": "What we collect when you use this website, why we need it, and how you stay in control of it.",
+      "date": "Last updated: December 29, 2026",
+      "glow": ""
+     }
+    },
+    {
+     "type": "legal-body",
+     "set": {
+      "label": "Privacy Policy",
+      "rows": [
+       {
+        "title": "Who we are",
+        "body": "<p>Dental Media Corp is a dental marketing company based in Calgary, Alberta. In this policy, “we” means Dental Media Corp.</p><p>This policy covers this website. It does not cover information we handle for a clinic as part of our services. That is set out in our agreement with the clinic.</p>"
+       },
+       {
+        "title": "What we collect",
+        "body": "<p>Only what you choose to send us:</p><ul><li><b>When you book a call:</b> your name, work email, chosen time and time zone. Your phone number, clinic name, website and message are optional.</li><li><b>When you send a query:</b> your message and your email address.</li></ul><p>We also note which page you sent the form from. Like most websites, our hosting provider automatically records technical details such as your IP address, browser and the time of your visit.</p><p>Please don’t send us patient names, health information or records through this website.</p>"
+       },
+       {
+        "title": "How we use it",
+        "body": "<ul><li>To reply to your query</li><li>To book your call, confirm it and remind you about it</li><li>To prepare for the call and keep a record of our conversation</li><li>To keep the website working and secure</li></ul><p>We do not sell your information. Any marketing email we send will have a way to unsubscribe.</p>"
+       },
+       {
+        "title": "Your consent",
+        "body": "<p>By sending us a form, you agree that we can use your details for the reasons above. You can change your mind at any time by writing to <a href=\"mailto:brad@dentalmediacorp.com\">brad@dentalmediacorp.com</a>. If you do, we may not be able to keep your booking or answer your query.</p>"
+       },
+       {
+        "title": "Who helps us run the site",
+        "body": "<p>We share your details only with the companies that provide the tools we use:</p><ul><li><b>GoHighLevel (LeadConnector):</b> our booking calendar and contact records</li><li><b>Google:</b> our email, and Google Meet for calls</li><li><b>WordPress and SiteGround:</b> our website and its hosting</li></ul><p>Videos play through YouTube or Google Drive, and only load when you press play. Our booking calendar reads its open times from LeadConnector. These companies receive your IP address when your browser loads something from them.</p><p>We may also share information if the law requires it.</p>"
+       },
+       {
+        "title": "Where it is stored",
+        "body": "<p>Some of these companies store or process information outside Canada, including in the United States. While it is there, it is subject to the laws of that country, and authorities there may be able to access it. Write to us if you have questions about how these companies handle your information.</p>"
+       },
+       {
+        "title": "Cookies",
+        "body": "<p>We don’t use advertising or analytics cookies on this website. We save one small marker in your browser so the opening animation plays only once per visit. It is cleared when you close the tab.</p><p>YouTube may store information in your browser when you play a video. If you open our LeadConnector booking page, its own privacy terms apply.</p>"
+       },
+       {
+        "title": "How long we keep it",
+        "body": "<p>We keep your details for as long as we need them to answer you, manage your booking or work with you, or for as long as the law requires. You can ask us to delete them at any time by writing to <a href=\"mailto:brad@dentalmediacorp.com\">brad@dentalmediacorp.com</a>.</p>"
+       },
+       {
+        "title": "How we protect it",
+        "body": "<p>The website uses an encrypted connection, and access to your details is limited to the people who need them. No system is perfectly secure, but if something goes wrong that puts you at real risk, we will tell you and the privacy commissioner as the law requires.</p>"
+       },
+       {
+        "title": "Your rights",
+        "body": "<p>You can ask to see the information we have about you, correct it, or have it deleted. Write to <a href=\"mailto:brad@dentalmediacorp.com\">brad@dentalmediacorp.com</a> and we will answer within 30 days. We may need to confirm who you are first.</p><p>If you are not happy with our answer, you can contact the <a href=\"https://oipc.ab.ca/\" rel=\"noopener\" target=\"_blank\">Information and Privacy Commissioner of Alberta</a> or the <a href=\"https://www.priv.gc.ca/en/\" rel=\"noopener\" target=\"_blank\">Privacy Commissioner of Canada</a>.</p>"
+       },
+       {
+        "title": "Changes to this policy",
+        "body": "<p>If we change how we handle your information, we will update this page and the date at the top.</p>"
+       },
+       {
+        "title": "Contact us",
+        "body": "<p>Our privacy contact is Brad Crewe, CEO of Dental Media Corp.</p><p>Email: <a href=\"mailto:brad@dentalmediacorp.com\">brad@dentalmediacorp.com</a></p>"
+       }
+      ],
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "terms-of-service",
+   "path": "terms-of-service",
+   "title": "Terms of Use",
+   "order": 21,
+   "template": "",
+   "seo": {
+    "title": "Terms of Use | Dental Media Corp",
+    "desc": "The terms for using the Dental Media Corp website: our content, strategy calls, case study results and responsibilities.",
+    "og_title": "Terms of Use | Dental Media Corp",
+    "og_desc": ""
+   },
+   "schema": "",
+   "acf": {},
+   "faqs": [],
+   "blocks": [
+    {
+     "type": "legal-head",
+     "set": {
+      "label": "Legal",
+      "title": "Terms of use,\n*in plain words.*",
+      "text": "The simple rules for using this website, and what you can expect from us.",
+      "date": "Last updated: December 29, 2026",
+      "glow": ""
+     }
+    },
+    {
+     "type": "legal-body",
+     "set": {
+      "label": "Terms of Use",
+      "rows": [
+       {
+        "title": "Using this website",
+        "body": "<p>This website is run by Dental Media Corp, based in Calgary, Alberta. In these terms, “we” means Dental Media Corp. By using the website, you agree to these terms. If you don’t agree with them, please don’t use it.</p>"
+       },
+       {
+        "title": "Our services",
+        "body": "<p>The website describes what we do for dental practices. It is general information, not an offer or a contract. If we work together, our services, fees and responsibilities will be set out in a separate written agreement. If that agreement and these terms disagree, the agreement applies.</p>"
+       },
+       {
+        "title": "Booking a call",
+        "body": "<p>Strategy calls are free, and booking one doesn’t commit you to anything. Please give us correct details so we can reach you. Sometimes we may need to move or cancel a call, and we will let you know if we do.</p>"
+       },
+       {
+        "title": "Results",
+        "body": "<p>Our case studies, figures and reviews are individual examples. Results vary by clinic, market, competition, advertising budget and treatment offering. They are not a promise that your clinic will get the same results.</p>"
+       },
+       {
+        "title": "Not professional advice",
+        "body": "<p>Nothing on this website is legal, financial, medical or dental advice. If you are a patient with a question about your teeth or treatment, please speak to a dentist.</p>"
+       },
+       {
+        "title": "Our content",
+        "body": "<p>The text, videos, photos, designs and logos on this website, including Dental Connect, belong to us or to people who let us use them. Clinic names and logos belong to their owners. You can view and share links to our pages, but please ask us before you copy or reuse the content.</p>"
+       },
+       {
+        "title": "Fair use",
+        "body": "<p>Please don’t:</p><ul><li>send false details, spam or anything unlawful through our forms</li><li>send patient health information through our forms</li><li>try to break into, overload or damage the website</li><li>copy the website’s content in bulk using automated tools</li></ul>"
+       },
+       {
+        "title": "Other websites",
+        "body": "<p>We link to other websites and use tools from other companies, such as YouTube and LeadConnector. We don’t control them, and their own terms apply when you use them.</p>"
+       },
+       {
+        "title": "Our responsibility",
+        "body": "<p>We work to keep the website accurate and available, but we provide it “as is” and can’t promise it will always be complete, up to date or free of errors.</p><p>As far as the law allows, we are not responsible for any loss that comes from using this website or relying on what it says. Nothing in these terms limits rights or responsibilities that the law does not allow us to limit.</p>"
+       },
+       {
+        "title": "Privacy",
+        "body": "<p>Our <a href=\"/privacy-policy/\">Privacy Policy</a> explains what we collect through this website and how we use it.</p>"
+       },
+       {
+        "title": "Governing law",
+        "body": "<p>These terms follow the laws of Alberta and the laws of Canada that apply there. Any dispute about them will be dealt with by the courts of Alberta.</p>"
+       },
+       {
+        "title": "Changes to these terms",
+        "body": "<p>We may update these terms from time to time. The date at the top shows the latest version.</p>"
+       },
+       {
+        "title": "Contact us",
+        "body": "<p>Questions about these terms? Write to <a href=\"mailto:brad@dentalmediacorp.com\">brad@dentalmediacorp.com</a>.</p>"
+       }
+      ],
+      "glow": ""
+     }
+    }
+   ]
+  }
+ ],
+ "reviews": [
+  {
+   "name": "Dr. Mark Warawa",
+   "role": "Bright Smile Dental",
+   "quote": "We’ve opened up another operatory just to deal with the overflow of new patients.",
+   "photo": "@assets/img/testimonials/warawa.webp",
+   "google": "1",
+   "video": "LzVfobN6T40",
+   "tall": ""
+  },
+  {
+   "name": "Dr. Greg Broyde",
+   "role": "West Grande Prairie Dental & East Village Dental",
+   "quote": "For every dollar I spend, DMC makes sure that I get at least $6 to $10 back.",
+   "photo": "@assets/img/testimonials/broyde.webp",
+   "google": "1",
+   "video": "xulePDv7Zt8",
+   "tall": ""
+  },
+  {
+   "name": "Carson Dudley",
+   "role": "Riverbend Denture & Implant",
+   "quote": "Since partnering with DMC for the last nine months, we’ve seen our clinic generate about $250,000 worth of work.",
+   "photo": "@assets/img/testimonials/carson.webp",
+   "google": "",
+   "video": "i30AqnaFqr8",
+   "tall": ""
+  },
+  {
+   "name": "Rae-Lynne D.",
+   "role": "Modern Smiles & Northern Lights",
+   "quote": "DMC is the first marketing that’s actually paid off since I opened in 2012.",
+   "photo": "@assets/img/testimonials/rae-lynne.webp",
+   "google": "1",
+   "video": "NgVZUXrVF44",
+   "tall": ""
+  },
+  {
+   "name": "Dr. Albert Voravong",
+   "role": "Dental Media Corp client",
+   "quote": "Hear Dr. Voravong talk about working with Dental Media Corp.",
+   "photo": "@assets/img/testimonials/voravong.webp",
+   "google": "1",
+   "video": "1gKTOT7zsbY",
+   "tall": ""
+  },
+  {
+   "name": "Corey Hyde",
+   "role": "Owner, Centre Street Denture Clinic",
+   "quote": "Hear Corey talk about working with Dental Media Corp.",
+   "photo": "@assets/img/testimonials/corey.webp",
+   "google": "1",
+   "video": "PZ1iatxqWl8",
+   "tall": "1"
+  },
+  {
+   "name": "Val",
+   "role": "Office Manager, Westgate GP Dental",
+   "quote": "Hear Val talk about working with Dental Media Corp.",
+   "photo": "@assets/img/testimonials/val.webp",
+   "google": "1",
+   "video": "GWBPfeuAf4Q",
+   "tall": ""
+  },
+  {
+   "name": "Brandie",
+   "role": "Treatment Coordinator, Trader Ridge",
+   "quote": "Hear Brandie talk about working with Dental Media Corp.",
+   "photo": "@assets/img/testimonials/brandie.webp",
+   "google": "1",
+   "video": "YA7YKZU5grE",
+   "tall": ""
+  }
+ ],
+ "alt": {
+  "assets/img/clients/wgp-photo.jpg": "West Grande Prairie Dental storefront",
+  "assets/img/clients/riverbend-storefront.webp": "Riverbend Denture & Implant Clinic storefront sign",
+  "assets/img/clients/smilenow-storefront.webp": "The Smile Now Implant & Aesthetics Centre at sunset",
+  "assets/img/clients/wye-storefront-card.webp": "The Wye Dental storefront",
+  "assets/img/clients/wye-storefront.webp": "The Wye Dental storefront",
+  "assets/img/clients/modern-smiles-photo.webp": "A denture being made at Modern Smiles",
+  "assets/img/testimonials/warawa.webp": "Dr. Mark Warawa",
+  "assets/img/testimonials/broyde.webp": "Dr. Greg Broyde",
+  "assets/img/testimonials/carson.webp": "Carson Dudley",
+  "assets/img/testimonials/rae-lynne.webp": "Rae-Lynne",
+  "assets/img/testimonials/voravong.webp": "Dr. Albert Voravong",
+  "assets/img/testimonials/corey.webp": "Corey Hyde",
+  "assets/img/testimonials/val.webp": "Val",
+  "assets/img/testimonials/brandie.webp": "Brandie",
+  "assets/img/dashboard/laptop-bookings.webp": "Dental Connect bookings dashboard on a laptop: today's booked patients with their treatment and status",
+  "assets/img/dashboard/laptop-reporting.webp": "Dental Connect reporting dashboard on a laptop: accepted revenue, show rate, case acceptance and monthly revenue",
+  "assets/img/services/dental-marketing.webp": "A smiling receptionist at a dental clinic front desk",
+  "assets/img/svc/dental-call-centre-hero.webp": "A smiling call centre agent with a headset in a bright office",
+  "assets/img/services/video-production.webp": "A dental surgeon being interviewed on camera in her clinic",
+  "assets/img/services/maps-seo.webp": "A phone showing a local area on Google Maps",
+  "assets/img/svc/dental-website-design-clinic.webp": "Downtown Dental’s website, designed by us, on a desktop screen and a phone",
+  "assets/img/services/in-clinic-training.webp": "A clinic team member explaining a treatment plan to a patient on a screen",
+  "assets/img/siteimages/dentalconnect-reporting-dashboard.webp": "The Dental Connect reporting dashboard on a tablet: accepted revenue, patients booked, show rate and monthly revenue",
+  "assets/img/services/dental-implants.webp": "A smiling patient checking his teeth in a hand mirror",
+  "assets/img/services/full-arch.webp": "A full-arch implant-supported denture",
+  "assets/img/services/invisalign.webp": "A dentist reviewing a smile scan with a patient",
+  "assets/img/services/general-dentistry.webp": "A smiling patient in the dental chair",
+  "assets/img/svc/broyde-video.webp": "Dr. Greg Broyde in his clinic",
+  "assets/img/clients/riverbend-video.webp": "Carson Dudley at Riverbend Denture & Implant Clinic",
+  "assets/img/clients/smilenow-banner.webp": "The Smile Now Implant & Aesthetics Centre at sunset",
+  "assets/img/svc/marketing-video.webp": "A Dental Media Corp presenter inside a dental clinic",
+  "assets/img/svc/rae-lynne-video.webp": "Rae-Lynne from Modern Smiles in conversation",
+  "assets/img/svc/dental-marketing-card.webp": "A bright, modern dental surgery",
+  "assets/img/svc/dental-video-marketing-card.webp": "A professional video camera in a studio",
+  "assets/img/svc/dental-seo-card.webp": "Push pins marking places on a map",
+  "assets/img/svc/dental-call-centre-card.webp": "A smiling call centre agent with a headset",
+  "assets/img/svc/treatment-coordinator-training-card.webp": "A tablet showing a dental X-ray",
+  "assets/img/svc/dental-reporting-dashboard-card.webp": "A tablet showing a rising chart",
+  "assets/img/v5/patient-laugh.webp": "A patient laughing in the dental chair",
+  "assets/img/clients/riverbend-photo.webp": "A calm, modern clinic reception"
+ }
+}
