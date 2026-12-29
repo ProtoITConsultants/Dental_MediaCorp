@@ -1,0 +1,30 @@
+/* blog articles in WordPress (single.php): the blog page's head and cards, with the legal pages' text column.
+   build_assets.py adds this to blog.css. */
+.art .blg-top{align-items:end}
+.art .blg-txt{padding-top:0}
+.art-m{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:18px;font-size:var(--fs-small);color:var(--body)}
+.art-m span+span::before{content:"";display:inline-block;width:5px;height:5px;margin-right:14px;border-radius:50%;background:var(--acc-mid);vertical-align:.2em}
+.art-p{margin-top:clamp(32px,calc(5*var(--uvh)),56px);padding:var(--inset);border-radius:var(--r-card);background:#fff}
+.art-p img{display:block;width:100%;height:clamp(240px,calc(34*var(--uvw)),600px);object-fit:cover;border-radius:var(--r-inner)}
+.art-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px clamp(40px,calc(6*var(--uvw)),120px);margin-top:clamp(48px,calc(6*var(--uvh)),80px)}
+.art-s{position:sticky;top:120px;align-self:start}
+.art-s p{max-width:300px;margin-bottom:22px;font-size:var(--fs-h4);font-weight:600;letter-spacing:-.03em;line-height:1.2;color:var(--ink)}
+.art-b{max-width:720px;font-size:var(--fs-lead);line-height:1.6;color:var(--body)}
+.art-b>*+*{margin-top:1.1em}
+.art-b h2,.art-b h3{color:var(--ink);font-size:var(--fs-h3);font-weight:600;letter-spacing:-.035em;line-height:1.15}
+.art-b h3{font-size:var(--fs-h4)}
+.art-b>*+h2{margin-top:1.7em}
+.art-b strong,.art-b b{font-weight:600;color:var(--ink)}
+.art-b ul,.art-b ol{display:grid;gap:.6em}
+.art-b li{position:relative;padding-left:24px}
+.art-b ul>li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--teal-3)}
+.art-b ol{padding-left:24px;list-style:decimal}
+.art-b ol>li{padding-left:4px}
+.art-b a:not(.cta){color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .3s}
+.art-b a:not(.cta):hover{color:var(--ink)}
+.art-b img{max-width:100%;height:auto;border-radius:var(--r-inner)}
+.art-n{max-width:var(--max);margin:clamp(72px,calc(10*var(--uvh)),130px) auto 0}
+.art-n h2{font-size:var(--fs-h2);font-weight:700;letter-spacing:-.035em;line-height:1.09;color:var(--ink)}
+.art-n .bgrid{--cols:3}
+@media (max-width:1199px){.art-n .bgrid{--cols:2}}
+@media (max-width:899px){.art-g{grid-template-columns:minmax(0,1fr)}.art-s{position:static;order:2}.art-p img{height:auto;aspect-ratio:3/2}.art-n .bgrid{--cols:1}}

@@ -267,6 +267,7 @@ for t, pages in TYPES.items():
     final = emit(tree, words, used)
     # the preloader picture is a background, so it is only downloaded on the first page of a visit
     final += "html.is-pre .pre-obj{background:url(%PRE%) 68% 50%/cover no-repeat}"
+    if t == "blog": final += mini(re.sub(r"/\*.*?\*/", "", rd(os.path.join(HERE, "article.css")), flags=re.S))
     wr(f"{T}/assets/css/{t}.css", final); sizes[t] = (len(css), len(final))
 
 # ---------------------------------------------------------------- icons and fonts

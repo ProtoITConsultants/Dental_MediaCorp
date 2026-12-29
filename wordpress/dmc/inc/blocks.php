@@ -95,6 +95,7 @@ function dmc_block( $type, $set, $post_id ) {
 			$d['logo']     = esc_url( get_template_directory_uri() . '/assets/dmc-mark.png' );
 			break;
 		case 'blog-list':
+			$d['posts'] = dmc_blog_cards( $d['posts'] );
 			$n = [];
 			foreach ( $d['posts'] as &$x ) {
 				$x['slug'] = sanitize_title( str_replace( '&', '', $x['topic'] ) );
@@ -134,6 +135,37 @@ function dmc_page_blocks( $post_id ) {
 }
 
 /* which stylesheets a page needs: the one of its main block last, so it wins */
+/* The blog page's cards. A card typed into the block opens its published article (found by the card's #name, or by the title);
+   every other published post gets a card by itself, newest first. Once there are articles, cards without one are left out. */
+function dmc_mins( $post ) { return max( 1, (int) round( str_word_count( wp_strip_all_tags( $post->post_content ) ) / 200 ) ); }
+function dmc_topic( $post ) {
+	$t = get_the_category( $post->ID )[0] ?? null;
+	return $t && 'uncategorized' !== $t->slug ? html_entity_decode( $t->name, ENT_QUOTES ) : 'News';
+}
+function dmc_blog_cards( $cards ) {
+	$posts = get_posts( [ 'numberposts' => 200, 'post_status' => 'publish' ] );
+	if ( ! $posts ) return $cards;
+	$by = $icons = $out = [];
+	foreach ( $posts as $p ) {
+		$k = get_post_meta( $p->ID, '_dmc_card', true );
+		if ( $k ) $by[ "#$k" ] = $p;
+		$by[ $p->post_title ] ??= $p;
+	}
+	foreach ( $cards as $c ) {
+		$icons[ $c['topic'] ] ??= $c['icon'];
+		$p = $by[ $c['link'] ] ?? $by[ dmc_plain( $c['title'] ) ] ?? null;
+		if ( $p ) { $c['link'] = get_permalink( $p ); $c['mins'] = dmc_mins( $p ); $c['id'] = $p->ID; }
+		if ( $p || ! str_starts_with( $c['link'], '#' ) ) $out[] = $c;
+	}
+	$used = array_column( $out, 'id' );
+	$new  = [];
+	foreach ( $posts as $p ) if ( ! in_array( $p->ID, $used, true ) ) {
+		$t     = dmc_topic( $p );
+		$new[] = [ 'title' => get_the_title( $p ), 'topic' => $t, 'mins' => dmc_mins( $p ), 'link' => get_permalink( $p ), 'photo' => get_post_thumbnail_id( $p ) ?: '@assets/img/v11/mark-pre.webp', 'photo_pos' => '', 'icon' => $icons[ $t ] ?? 'fill/article', 'id' => $p->ID ];
+	}
+	return array_merge( $new, $out );
+}
+
 function dmc_bundles( $blocks ) {
 	$all = dmc_blocks();
 	$r   = [];

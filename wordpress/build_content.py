@@ -180,6 +180,18 @@ for i, n in enumerate(ORDER):
             w, d = section(el, n); d["glow"] = ""; p["blocks"].append({"type": w, "set": d})
     out["pages"].append(p)
 
+# the blog's articles: articles/*.md, linked to their card on the blog page by "card"; as blocks, so they open in the block editor
+def inl(s): return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", re.sub(r'(^|[\s(])"', "\\1\u0001", s).replace("&", "&amp;").replace("'", "\u2019").replace("\u0001", "\u201c").replace('"', "\u201d")))
+def article(f):
+    top, body = open(f, encoding="utf8").read().split("\n\n", 1); a = dict(l.split(": ", 1) for l in top.splitlines()); o = []
+    for x in body.strip().split("\n\n"):
+        if x.startswith("## "): o.append(f'<!-- wp:heading -->\n<h2 class="wp-block-heading">{inl(x[3:])}</h2>\n<!-- /wp:heading -->')
+        elif x.startswith("- "): o.append('<!-- wp:list -->\n<ul class="wp-block-list">' + "\n".join(f"<!-- wp:list-item -->\n<li>{inl(l[2:])}</li>\n<!-- /wp:list-item -->" for l in x.splitlines()) + "</ul>\n<!-- /wp:list -->")
+        else: o.append(f"<!-- wp:paragraph -->\n<p>{inl(x)}</p>\n<!-- /wp:paragraph -->")
+    c = next(c for p in out["pages"] if p["file"] == "blog" for c in p["blocks"][0]["set"]["posts"] if c["link"] == "#" + a["card"])
+    return {"card": a["card"], "slug": a["slug"], "title": c["title"], "topic": c["topic"].replace("&amp;", "&"), "photo": c["photo"], "desc": a["desc"], "seo": a["seo"] + " | Dental Media Corp", "body": "\n\n".join(o)}
+out["posts"] = [article(os.path.join(HERE, "articles", f)) for f in sorted(os.listdir(os.path.join(HERE, "articles")))]
+
 # everything about cookies and outside services that changes because the theme carries its own fonts, icons and scripts
 for p in out["pages"]:
     if p["file"] == "privacy-policy":

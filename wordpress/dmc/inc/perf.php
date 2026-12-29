@@ -97,7 +97,8 @@ add_action( 'wp_enqueue_scripts', function () {
 /* On pages made of our blocks: drop what page builders and WordPress add for their own blocks. Anything else a plugin
    adds later (analytics, a chat button) stays. */
 function dmc_strip() {
-	if ( null === dmc_current() ) return;
+	$post = is_singular( 'post' ) && ! get_post_meta( get_queried_object_id(), '_elementor_edit_mode', true );
+	if ( null === dmc_current() && ! $post ) return;
 	$ours = '~/plugins/(elementor|elementor-pro|pro-elements|essential-addons|royal-elementor|header-footer-elementor|elementskit)|/uploads/elementor/|/uploads/essential-addons~';
 	foreach ( [ wp_styles(), wp_scripts() ] as $d ) {
 		foreach ( $d->queue as $h ) {
@@ -130,6 +131,16 @@ add_filter( 'wp_speculation_rules_configuration', fn( $c ) => is_array( $c ) ? [
 add_filter( 'template_include', fn( $t ) => null !== dmc_current() ? DMC_DIR . '/page.php' : $t, PHP_INT_MAX );
 
 /* ---------- search engines ---------- */
+/* articles are signed by the company, not by whoever typed them in */
+add_filter( 'get_the_author_display_name', fn( $n ) => is_singular( 'post' ) ? 'Dental Media Corp' : $n );
+add_filter( 'rank_math/json_ld', function ( $d ) {
+	if ( ! is_singular( 'post' ) || ! is_array( $d ) ) return $d;
+	foreach ( $d as $k => $x ) {
+		if ( 'ProfilePage' === $k || 'Person' === ( $x['@type'] ?? '' ) ) unset( $d[ $k ] );
+		elseif ( isset( $x['author'] ) ) $d[ $k ]['author'] = [ '@type' => 'Organization', 'name' => 'Dental Media Corp', 'url' => home_url( '/' ) ];
+	}
+	return $d;
+}, PHP_INT_MAX );
 function dmc_schema() {
 	$id = get_queried_object_id();
 	$g  = json_decode( (string) get_post_meta( $id, 'dmc_schema', true ), true ) ?: [];

@@ -92,6 +92,18 @@ function dmc_add_page( $p, $over ) {
 	if ( $p['faqs'] ) dmc_save( $id, 'faqs', [ 'faqs' => $p['faqs'] ] );
 	if ( 'index' === $p['file'] ) update_option( 'dmc_home', $id );
 }
+/* a blog article: added as a draft, published by a person */
+function dmc_add_post( $a, $over ) {
+	$id = dmc_find( '_dmc_card', $a['card'], 'post' );
+	if ( $id && ! $over ) return;
+	$cat = term_exists( $a['topic'], 'category' ) ?: wp_insert_term( $a['topic'], 'category' );
+	if ( is_wp_error( $cat ) ) throw new Exception( $cat->get_error_message() );
+	$row = [ 'post_type' => 'post', 'post_title' => $a['title'], 'post_name' => $a['slug'], 'post_excerpt' => $a['desc'], 'post_content' => $a['body'], 'post_category' => [ (int) $cat['term_id'] ], 'comment_status' => 'closed', 'ping_status' => 'closed' ];
+	$id  = $id ? wp_update_post( wp_slash( [ 'ID' => $id ] + $row ), true ) : wp_insert_post( wp_slash( $row + [ 'post_status' => 'draft' ] ), true );
+	if ( is_wp_error( $id ) ) throw new Exception( $a['title'] . ': ' . $id->get_error_message() );
+	foreach ( [ '_dmc_card' => $a['card'], 'rank_math_title' => $a['seo'], 'rank_math_description' => $a['desc'] ] as $k => $v ) update_post_meta( $id, $k, wp_slash( $v ) );
+	if ( $pic = dmc_picture( ltrim( $a['photo'], '@' ) ) ) set_post_thumbnail( $id, $pic );
+}
 function dmc_add_reviews() {
 	foreach ( dmc_json( 'content' )['reviews'] as $i => $r ) {
 		if ( dmc_find( '_dmc_key', $r['video'], 'dmc_review' ) ) continue;
@@ -134,6 +146,7 @@ function dmc_steps() {
 	$s[] = [ 'reviews', 'dmc_add_reviews' ];
 	foreach ( dmc_json( 'content' )['pages'] as $p ) $s[] = [ 'page: ' . $p['title'], fn( $over ) => dmc_add_page( $p, $over ) ];
 	$s[] = [ 'menus and site settings', fn() => dmc_add_menus() ];
+	foreach ( dmc_json( 'content' )['posts'] ?? [] as $a ) $s[] = [ 'article: ' . $a['title'], fn( $over ) => dmc_add_post( $a, $over ) ];
 	return $s;
 }
 add_action( 'wp_ajax_dmc_setup', function () {
@@ -202,7 +215,9 @@ function dmc_setup_page() {
 	echo '<div class="wrap"><h1>DMC setup</h1><p>' . ( dmc_live() ? 'The new site is live.' : 'Visitors still see the previous site. You see the new one because you are signed in as an administrator.' ) . '</p><ul>';
 	foreach ( $need as $k => $ok ) echo '<li>' . ( $ok ? '✅' : '⚠️' ) . ' ' . esc_html( $k ) . ( $ok ? '' : ': not set up yet' ) . '</li>';
 	echo '</ul><p><a href="' . esc_url( admin_url( 'options-general.php?page=dmc-forms' ) ) . '">Website forms</a> is where the email account and the GoHighLevel token go.</p>';
-	echo '<h2>1. Content</h2><p>' . count( $pages ) . ' of ' . count( dmc_json( 'content' )['pages'] ) . ' pages are in WordPress.</p><p><label><input type="checkbox" id="dmc-over" /> Put pages that already exist back to the original text and pictures</label></p><p><button class="button button-primary" id="dmc-go">Import the content</button> <span id="dmc-say" role="status"></span></p>';
+	echo '<h2>1. Content</h2><p>' . count( $pages ) . ' of ' . count( dmc_json( 'content' )['pages'] ) . ' pages are in WordPress.</p><p><label><input type="checkbox" id="dmc-over" /> Put pages that already exist back to the original text and pictures</label></p><p><select id="dmc-only" aria-label="What to import"><option value="">Everything that is missing</option>';
+	foreach ( dmc_steps() as $i => $s ) if ( preg_match( '/^(page|article): /', $s[0] ) ) echo '<option value="' . $i . '">Put back ' . esc_html( $s[0] ) . '</option>';
+	echo '</select> <button class="button button-primary" id="dmc-go">Import the content</button> <span id="dmc-say" role="status"></span></p>';
 	if ( $pages ) {
 		echo '<table class="widefat striped" style="max-width:760px"><tbody>';
 		foreach ( $pages as $p ) echo '<tr><td>' . esc_html( $p->post_title ) . '</td><td>' . esc_html( $p->post_status ) . '</td><td><a href="' . esc_url( get_permalink( $p ) ) . '">View</a> · <a href="' . esc_url( admin_url( "post.php?post={$p->ID}&action=elementor" ) ) . '">Edit with Elementor</a> · <a href="' . esc_url( get_edit_post_link( $p->ID ) ) . '">Details (ACF)</a></td></tr>';
@@ -220,12 +235,12 @@ function dmc_setup_page() {
 	echo '<p>SiteGround keeps a ready copy of every page so it opens fast. The copy is replaced by itself after each edit. If a change does not show, clear it here.</p><p><button class="button">Clear the page cache</button></p></form></div>';
 	?><script>
 	document.getElementById('dmc-go').onclick = async (e) => {
-		const b = e.target, say = document.getElementById('dmc-say'), over = document.getElementById('dmc-over').checked ? 1 : '';
+		const b = e.target, say = document.getElementById('dmc-say'), only = document.getElementById('dmc-only').value, over = only || document.getElementById('dmc-over').checked ? 1 : '';
 		b.disabled = true;
-		for (let step = 0, of = 1, tries = 0; step < of;) {
+		for (let step = +only, of = step + 1, tries = 0; step < of;) {
 			const f = new FormData(); f.set('action', 'dmc_setup'); f.set('_ajax_nonce', <?php echo wp_json_encode( wp_create_nonce( 'dmc-setup' ) ); ?>); f.set('step', step); f.set('over', over);
 			const r = await fetch(ajaxurl, { method: 'POST', body: f }).then((x) => x.json()).catch((x) => ({ success: false, data: String(x) }));
-			if (r.success) { step = r.data.next; of = r.data.of; tries = 0; say.textContent = `${step} of ${of}: ${r.data.did}`; }
+			if (r.success) { step = r.data.next; of = only ? step : r.data.of; tries = 0; say.textContent = only ? r.data.did : `${step} of ${of}: ${r.data.did}`; }
 			else if (++tries > 2) { say.textContent = 'Stopped. ' + r.data; b.disabled = false; return; }
 		}
 		say.textContent = 'Done.'; location.reload();
