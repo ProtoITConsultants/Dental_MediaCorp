@@ -2812,6 +2812,27 @@
         line-height: 1.35;
         color: var(--mint-2);
       }
+      /* the live site's profiles: hairline rings that fill pink, as the arrow rings do */
+      .f-soc {
+        display: flex;
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .f-soc a {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: var(--r-pill);
+        font-size: 20px;
+        transition: color 0.35s, background-color 0.35s, border-color 0.35s;
+      }
+      .f-soc a:hover {
+        color: var(--acc-on);
+        background: var(--acc);
+        border-color: var(--acc);
+      }
       .f-cols {
         display: flex;
         gap: clamp(28px, calc(4 * var(--uvw)), 56px);
@@ -5002,7 +5023,7 @@
               <a href="dental-video-marketing.html">Dental Video Marketing</a>
               <a href="dental-seo.html">Dental SEO &amp; AI SEO</a>
               <a href="dental-website-design.html">Dental Website Design</a>
-              <a href="treatment-coordinator-training.html">In-Clinic Training</a>
+              <a href="treatment-coordinator-training.html">Consultation Training</a>
               <a href="dental-reporting-dashboard.html">Dental Reporting Dashboard</a>
             </div>
           </div>
@@ -5046,7 +5067,7 @@
           <li><a href="dental-video-marketing.html">Dental Video Marketing</a></li>
           <li><a href="dental-seo.html">Dental SEO &amp; AI SEO</a></li>
           <li><a href="dental-website-design.html">Dental Website Design</a></li>
-          <li><a href="treatment-coordinator-training.html">In-Clinic Training</a></li>
+          <li><a href="treatment-coordinator-training.html">Consultation Training</a></li>
           <li><a href="dental-reporting-dashboard.html">Dental Reporting Dashboard</a></li>
         </ul>
         <div class="mnav-rule"></div>
@@ -5285,6 +5306,13 @@
         <div>
           <a class="brand" href="index.html" aria-label="Dental Media Corp home"><img src="assets/dmc-mark.png" alt="" width="28" height="28" /><span><b>Dental Media Corp</b><small>Dental marketing</small></span></a>
           <p class="f-tag">The complete dental marketing &amp; patient acquisition system.</p>
+          <!-- Elementor: Social Icons widget (Phosphor logos, circle, hairline border). -->
+          <ul class="f-soc" aria-label="Follow us">
+            <li><a href="https://www.facebook.com/share/1ArvYs9CUz/" target="_blank" rel="noopener" aria-label="Dental Media Corp on Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.instagram.com/dentalmediacorp/" target="_blank" rel="noopener" aria-label="Dental Media Corp on Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.youtube.com/@DentalMediaCorp" target="_blank" rel="noopener" aria-label="Dental Media Corp on YouTube"><i class="ph ph-youtube-logo" aria-hidden="true"></i></a></li>
+            <li><a href="https://x.com/DentalMediaCorp" target="_blank" rel="noopener" aria-label="Dental Media Corp on X"><i class="ph ph-x-logo" aria-hidden="true"></i></a></li>
+          </ul>
         </div>
         <div class="f-cols">
           <nav aria-label="Services"><ul>
@@ -5302,7 +5330,7 @@
           <nav aria-label="More services"><ul>
             <li><a href="dental-seo.html">SEO &amp; AI SEO</a></li>
             <li><a href="dental-website-design.html">Website Design</a></li>
-            <li><a href="treatment-coordinator-training.html">In-Clinic Training</a></li>
+            <li><a href="treatment-coordinator-training.html">Consultation Training</a></li>
           </ul></nav>
           <nav aria-label="Company"><ul>
             <li><a href="case-studies.html">Case Studies</a></li>

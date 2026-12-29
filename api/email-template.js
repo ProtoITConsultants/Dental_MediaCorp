@@ -20,7 +20,7 @@ const SERVICES = {
   "dental-video-marketing": "Dental Video Marketing",
   "dental-seo": "Dental SEO & AI SEO",
   "dental-website-design": "Dental Website Design",
-  "treatment-coordinator-training": "In-Clinic Training",
+  "treatment-coordinator-training": "Consultation Training",
   "dental-reporting-dashboard": "Dental Reporting Dashboard",
 };
 const PAGES = { "": "Home", index: "Home", "case-studies": "Case Studies", reviews: "Reviews", blog: "Blog" };
