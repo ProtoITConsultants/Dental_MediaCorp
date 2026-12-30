@@ -1,12 +1,12 @@
 <section class="hero" id="hero" aria-labelledby="hero-title">
-<div class="h-obj" aria-hidden="true"><div class="h-obj-in">{{img mark|(min-width: 1946px) 720px, (min-width: 1136px) 37vw, 420px|hi deco}}</div></div>
+<div class="h-obj" aria-hidden="true"><div class="h-obj-in">{{img mark|(min-width: 1946px) 720px, (min-width: 1136px) 37vw, 420px|hi}}</div></div>
 <div class="wrap h-top"><div class="h-main">
 <h1 class="t-h1" id="hero-title">{{h title}}</h1>
 <p class="h-sub">{{sub}}</p>
 <div class="h-side">{{cta cta}}</div>
 </div></div>
 <div class="wrap h-row">
-<ul class="h-badges" aria-label="Partners and compliance">{{#badges}}<li>{{^image}}{{#is_google}}<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#g-logo" /></svg>{{/is_google}}{{^is_google}}<i class="{{icon icon}}{{#is_meta}} meta{{/is_meta}}" aria-hidden="true"></i>{{/is_google}}{{/image}}{{#image}}{{img image|60px|deco hidden|class="[[css]]"}}{{/image}}<span><b>{{bold}}</b> {{text}}</span></li>{{/badges}}</ul>
+<ul class="h-badges" aria-label="Partners and compliance">{{#badges}}<li>{{^image}}{{#is_google}}<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#g-logo" /></svg>{{/is_google}}{{^is_google}}<i class="{{icon icon}}{{#is_meta}} meta{{/is_meta}}" aria-hidden="true"></i>{{/is_google}}{{/image}}{{#image}}{{img image|60px|hidden|class="[[css]]"}}{{/image}}<span><b>{{bold}}</b> {{text}}</span></li>{{/badges}}</ul>
 <div class="h-stat">{{#stats}}<div class="h-num"><b><em>{{num}}</em></b><small>{{label}}</small></div>{{/stats}}</div>
 </div>
 <div class="h-say" id="testimonials" aria-label="What dentists say about us">{{> reviews-track}}</div>

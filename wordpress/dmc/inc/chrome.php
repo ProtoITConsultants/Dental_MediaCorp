@@ -44,7 +44,7 @@ function dmc_a( $item, $class = '', $after = '' ) {
 }
 function dmc_ph( $n, $w = 'ph' ) { return '<i class="' . $w . ' ph-' . $n . '" aria-hidden="true"></i>'; }
 function dmc_brand( $attr = '' ) {
-	return '<a class="brand" href="' . esc_url( home_url( '/' ) ) . '"' . $attr . '><img src="' . esc_url( get_template_directory_uri() ) . '/assets/dmc-mark.png" alt="" width="28" height="28" /><span><b>' . esc_html( dmc_site( 'company' ) ) . '</b><small>Dental marketing</small></span></a>';
+	return '<a class="brand" href="' . esc_url( home_url( '/' ) ) . '"' . $attr . '><img src="' . esc_url( get_template_directory_uri() ) . '/assets/dmc-mark.png" alt="' . esc_attr( dmc_site( 'company' ) ) . ' logo" width="28" height="28" /><span><b>' . esc_html( dmc_site( 'company' ) ) . '</b><small>Dental marketing</small></span></a>';
 }
 
 /* A link to a section of the home page works as a plain #link where this page has that section itself. */
@@ -96,7 +96,7 @@ function dmc_header() {
 	return '<header class="top" id="top"><nav class="nav" aria-label="Primary">' . dmc_brand( ' aria-label="Dental Media Corp home"' )
 		. '<div class="menu"><div class="dd"><a class="dd-t' . ( dmc_is_section( 'services' ) ? ' is-cur' : '' ) . '" href="' . esc_url( home_url( '/#services' ) ) . '" aria-haspopup="true">Services ' . dmc_ph( 'caret-down' ) . '</a><div class="dd-m" aria-label="Services">' . $svc . '</div></div>' . $main . '</div>'
 		. '<div class="nav-r">' . $blog . '<a class="nav-cta" href="' . $call . '">Book a Call</a><button class="burger" type="button" aria-controls="mnav" aria-expanded="false" aria-label="Open menu"><div><span></span><span></span><span></span></div></button></div></nav></header>'
-		. '<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" hidden><div class="mnav-in"><div class="mnav-hd">' . dmc_brand() . '<button class="mnav-x" type="button" aria-label="Close menu">' . dmc_ph( 'x' ) . '</button></div>'
+		. '<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" hidden><div class="mnav-in"><div class="mnav-hd">' . dmc_brand( ' aria-label="Dental Media Corp home"' ) . '<button class="mnav-x" type="button" aria-label="Close menu">' . dmc_ph( 'x' ) . '</button></div>'
 		. '<p class="mnav-cap">Services:</p><ul class="mnav-list">' . $mob . '</ul><div class="mnav-rule"></div><ul class="mnav-list mnav-2">' . $mmain . '</ul>'
 		. '<div class="mnav-foot">' . dmc_cta( 'Book a Strategy Call', '/#contact', 'light' ) . '<small>© ' . wp_date( 'Y' ) . ' ' . esc_html( dmc_site( 'company' ) ) . '</small></div></div></div>';
 }
