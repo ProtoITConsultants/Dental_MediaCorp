@@ -151,6 +151,9 @@ function dmc_schema() {
 	$g  = json_decode( (string) get_post_meta( $id, 'dmc_schema', true ), true ) ?: [];
 	$q  = array_filter( dmc_current() ?? [], fn( $b ) => 'faq' === $b[0] ) ? dmc_faqs( $id ) : [];
 	if ( $q ) $g[] = [ '@type' => 'FAQPage', 'mainEntity' => array_map( fn( $f ) => [ '@type' => 'Question', 'name' => dmc_plain( $f['q'] ), 'acceptedAnswer' => [ '@type' => 'Answer', 'text' => trim( preg_replace( '/\s+/', ' ', dmc_plain( str_replace( '</p>', ' </p>', $f['a'] ) ) ) ) ] ], $q ) ];
+	// the countries come from Site settings, the same list the footer shows
+	$c = array_values( array_filter( array_map( 'trim', explode( ',', dmc_site( 'countries' ) ) ) ) );
+	if ( $c ) foreach ( $g as $i => $x ) if ( isset( $x['areaServed'] ) ) $g[ $i ]['areaServed'] = array_map( fn( $n ) => [ '@type' => 'Country', 'name' => $n ], $c );
 	return $g;
 }
 add_action( 'wp_head', function () {

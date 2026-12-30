@@ -93,7 +93,7 @@ def ld_txt(sv):
             {"@type": "Service", "name": plain(sv['name']), "serviceType": plain(sv['name']), "url": url,
              "description": plain(sv['desc']),
              "provider": {"@type": "ProfessionalService", "name": "Dental Media Corp", "url": "https://dentalmediacorp.com/"},
-             "areaServed": {"@type": "Country", "name": "Canada"}},
+             "areaServed": [{"@type": "Country", "name": c} for c in ("Canada", "United States", "Australia")]},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dentalmediacorp.com/"},
                 {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://dentalmediacorp.com/#services"},
