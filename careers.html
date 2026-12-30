@@ -4916,6 +4916,24 @@
         gap: 32px clamp(40px, calc(5 * var(--uvw)), 96px);
         align-items: start;
       }
+      /* with a photo: the words on the left, the whole picture (never cropped) on the right, as in the hero */
+      .cr-std.has-ph .cr-in {
+        grid-template-rows: auto 1fr;
+      }
+      .cr-std.has-ph .cr-in > :not(.cr-std-ph) {
+        grid-column: 1;
+      }
+      .cr-std-ph {
+        grid-area: 1 / 2 / -1;
+        align-self: center;
+        border-radius: var(--r-card);
+        overflow: hidden;
+      }
+      .cr-std-ph img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
       .cr-std p {
         max-width: 36em;
         font-size: var(--fs-lead);
@@ -5168,6 +5186,12 @@
         .cr-std .cr-in,
         .cr-join .cr-in {
           grid-template-columns: minmax(0, 1fr);
+        }
+        .cr-std.has-ph .cr-in {
+          grid-template-rows: none;
+        }
+        .cr-std-ph {
+          grid-area: auto;
         }
         .cr-ceo figure {
           display: block;
@@ -5444,8 +5468,8 @@
 
       <div class="sbreak" aria-hidden="true"></div>
 
-      <!-- ============ 5. HOW WE WORK. Elementor: H2 | Text. -->
-      <section class="cr-std" aria-labelledby="std-title">
+      <!-- ============ 5. HOW WE WORK. Elementor: H2 and Text | Image. -->
+      <section class="cr-std has-ph" aria-labelledby="std-title">
         <div class="wrap">
           <div class="cr-in">
             <h2 class="t-h2" id="std-title">
@@ -5458,6 +5482,7 @@
               <p>We value accountability without micromanagement, collaboration without ego, and ambition without sacrificing respect for one another.</p>
               <p class="cr-big">When our people grow, our company grows.</p>
             </div>
+            <div class="cr-std-ph"><img src="assets/img/team/dmc-studio.webp" alt="Two Dental Media Corp team members on a tan sofa with podcast microphones, under the company name on the wall" width="1672" height="941" loading="lazy" decoding="async" /></div>
           </div>
         </div>
       </section>
@@ -5771,7 +5796,7 @@
         ScrollTrigger.batch(".hp", { start: "top 94%", once: true, onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, clearProps: "opacity,transform" }) });
 
         gsap.from(".cr-ceo figure", { y: 60, opacity: 0, duration: 1.3, ease: "expo.out", scrollTrigger: st(".cr-ceo", "top 85%") });
-        gsap.from(".cr-std p", { y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".cr-std", "top 80%") });
+        gsap.from([".cr-std p", ".cr-std-ph"], { y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".cr-std", "top 80%") });
         gsap.from([".cr-next p", ".cr-next .cta"], { y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".cr-next", "top 80%") });
         gsap.set(".cr-q figure", { opacity: 0, y: 50 });
         ScrollTrigger.batch(".cr-q figure", { start: "top 94%", once: true, onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.1, clearProps: "opacity,transform" }) });

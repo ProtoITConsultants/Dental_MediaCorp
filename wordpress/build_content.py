@@ -139,7 +139,7 @@ def lgbody(s): return {"label": s["aria-label"], "rows": [{"title": txt(r.h2), "
 def person(f): return {"name": txt(f.b), "role": txt(f.figcaption.span), "text": txt(f.blockquote)}
 def crquote(s): return {"photo": img(s.img), **person(s)}
 def loclist(s): return {"title": heading(s.h2), "places": [{"name": "".join(r.h3.find_all(string=True, recursive=False)).strip(), "small": txt(r.small), "text": txt(r.p), "link_text": txt(r.a), "link_url": link(r.a["href"])} for r in s.select(".loc-r")]}
-def crtext(s): p = s.select("p"); return {"title": heading(s.h2), "text": paras(p[:-1]), "big": txt(p[-1])}
+def crtext(s): p = s.select("p"); return {"title": heading(s.h2), "text": paras(p[:-1]), "big": txt(p[-1]), "photo": img(s.img)}
 def crnext(s): d = {"title": heading(s.h2), "text": paras(s.select(".wrap > p"))}; cta(d, s.select_one("a.cta")); return d
 def crform(s): return {"title": heading(s.h2), "text": paras(s.select(".cr-in > div:first-child > p")), "areas": "\n".join(txt(o) for o in s.select("option")[1:]), "button": txt(s.select_one("button .cta-t")), "done_title": txt(s.select_one("#crDone h3")), "done_text": txt(s.select_one("#crDone p"))}
 MAP = [("loc", "loc-list", loclist), ("cr-ceo", "cr-quote", crquote), ("cr-std", "cr-text", crtext), ("cr-say", "cr-team", lambda s: {"title": heading(s.h2), "items": [person(f) for f in s.select("figure")]}), ("cr-next", "cr-next", crnext), ("cr-join", "cr-form", crform),

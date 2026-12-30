@@ -1120,7 +1120,7 @@ ScrollTrigger.batch(sel, { start, once: true, onEnter: (b) => gsap.to(b, { opaci
 if (has(".svs")) gsap.from(".svs > div:last-child > *", { y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".svs", "top 86%") });
 if (has(".help-hd")) gsap.from([".help-hd .svs-p", ".help-hd .cta"], { y: 16, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1, scrollTrigger: st(".help-hd", "top 88%") });
 if (has(".cr-ceo")) gsap.from(".cr-ceo figure", { y: 60, opacity: 0, duration: 1.3, ease: "expo.out", scrollTrigger: st(".cr-ceo", "top 85%") });
-if (has(".cr-std")) gsap.from(".cr-std p", { y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".cr-std", "top 80%") });
+if (has(".cr-std")) gsap.from([".cr-std p", ".cr-std-ph"], { y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".cr-std", "top 80%") });
 if (has(".cr-next")) gsap.from([".cr-next p", ".cr-next .cta"], { y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".cr-next", "top 80%") });
 batch(".cr-q figure", 50, { duration: 1.1, ease: "expo.out", stagger: 0.1, clearProps: "opacity,transform" }, "top 94%");
 if (has(".cr-join")) gsap.from([".cr-join .cr-in > div > p", ".cr-form"], { y: 50, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.1, scrollTrigger: st(".cr-join", "top 82%") });

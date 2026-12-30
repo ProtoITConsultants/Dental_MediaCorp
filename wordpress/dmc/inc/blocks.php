@@ -12,7 +12,7 @@ H,
 <div class="loc-l">{{#places}}<article class="loc-r" id="{{@id}}"><h3>{{name}}{{#small}}<small>{{small}}</small>{{/small}}</h3><div><p>{{text}}</p>{{#link_text}}<a href="{{url link_url}}">{{link_text}}</a>{{/link_text}}</div></article>{{/places}}</div></div></div></section>
 H,
 	'cr-text'  => <<<'H'
-<section class="cr-std" aria-labelledby="std-title"><div class="wrap"><div class="cr-in"><h2 class="t-h2" id="std-title">{{h title}}</h2><div>{{ps text}}{{#big}}<p class="cr-big">{{big}}</p>{{/big}}</div></div></div></section>
+<section class="cr-std{{#photo}} has-ph{{/photo}}" aria-labelledby="std-title"><div class="wrap"><div class="cr-in"><h2 class="t-h2" id="std-title">{{h title}}</h2><div>{{ps text}}{{#big}}<p class="cr-big">{{big}}</p>{{/big}}</div>{{#photo}}<div class="cr-std-ph">{{img photo|(min-width: 900px) 48vw, 92vw|lazy}}</div>{{/photo}}</div></div></section>
 H,
 	'cr-team'  => <<<'H'
 <section class="cr-say" aria-labelledby="say-title"><div class="wrap"><div class="sh"><h2 class="t-h2" id="say-title">{{hr title}}</h2></div>
@@ -83,7 +83,7 @@ function dmc_blocks() {
 		'legal-body'    => [ 'Legal: text', 'legal', [ 'label' => [ 'text', 'Page name (screen readers)' ], 'rows' => [ 'list', 'Rows', [ 'title' => [ 'text', 'Title' ], 'body' => [ 'rich', 'Text' ] ] ] ] ],
 		'cr-quote'      => [ 'Careers: quote', 'careers', [ 'photo' => [ 'img', 'Photo' ], 'text' => [ 'area', 'Quote' ], 'name' => [ 'text', 'Name' ], 'role' => [ 'text', 'Role' ] ] ],
 		'loc-list'      => [ 'Locations: list', 'careers', $title + [ 'places' => [ 'list', 'Places', [ 'name' => [ 'text', 'Name (as in Site settings, so the footer can link to it)' ], 'small' => [ 'text', 'Small line under it' ], 'text' => [ 'area', 'Text' ], 'link_text' => [ 'text', 'Link text' ], 'link_url' => [ 'text', 'Link' ] ] ] ] ],
-		'cr-text'       => [ 'Careers: how we work', 'careers', $title + [ 'text' => [ 'area', 'Text (an empty row starts a new paragraph)' ], 'big' => [ 'text', 'Large last line' ] ] ],
+		'cr-text'       => [ 'Careers: how we work', 'careers', $title + [ 'text' => [ 'area', 'Text (an empty row starts a new paragraph)' ], 'big' => [ 'text', 'Large last line' ], 'photo' => [ 'img', 'Photo beside the text (optional, shown whole)' ] ] ],
 		'cr-team'       => [ 'Careers: team quotes', 'careers', $title + [ 'items' => [ 'list', 'Quotes', [ 'name' => [ 'text', 'Name' ], 'role' => [ 'text', 'Role' ], 'text' => [ 'area', 'Quote' ] ] ] ] ],
 		'cr-next'       => [ 'Careers: invitation', 'careers', $title + [ 'text' => [ 'area', 'Text' ] ] + $cta ],
 		'cr-form'       => [ 'Careers: form', 'careers', $title + [ 'text' => [ 'area', 'Text' ], 'areas' => [ 'lines', 'Areas to choose from (one per row)' ], 'button' => [ 'text', 'Button text' ], 'done_title' => [ 'text', 'After sending: title' ], 'done_text' => [ 'text', 'After sending: text' ] ], 'The form writes to Brad and saves the person in GoHighLevel with the tag “careers”.' ],

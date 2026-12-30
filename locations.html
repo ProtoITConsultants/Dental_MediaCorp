@@ -4992,6 +4992,24 @@
         gap: 32px clamp(40px, calc(5 * var(--uvw)), 96px);
         align-items: start;
       }
+      /* with a photo: the words on the left, the whole picture (never cropped) on the right, as in the hero */
+      .cr-std.has-ph .cr-in {
+        grid-template-rows: auto 1fr;
+      }
+      .cr-std.has-ph .cr-in > :not(.cr-std-ph) {
+        grid-column: 1;
+      }
+      .cr-std-ph {
+        grid-area: 1 / 2 / -1;
+        align-self: center;
+        border-radius: var(--r-card);
+        overflow: hidden;
+      }
+      .cr-std-ph img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
       .cr-std p {
         max-width: 36em;
         font-size: var(--fs-lead);
@@ -5244,6 +5262,12 @@
         .cr-std .cr-in,
         .cr-join .cr-in {
           grid-template-columns: minmax(0, 1fr);
+        }
+        .cr-std.has-ph .cr-in {
+          grid-template-rows: none;
+        }
+        .cr-std-ph {
+          grid-area: auto;
         }
         .cr-ceo figure {
           display: block;

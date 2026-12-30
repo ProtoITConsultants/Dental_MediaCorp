@@ -3118,6 +3118,7 @@
       "title": "High standards.\nGood people.\n*Big ambitions.*",
       "text": "We take our work seriously, but we believe the best results come from a team that enjoys working together.\n\nWe value accountability without micromanagement, collaboration without ego, and ambition without sacrificing respect for one another.",
       "big": "When our people grow, our company grows.",
+      "photo": "@assets/img/team/dmc-studio.webp",
       "glow": ""
      }
     },
@@ -3471,6 +3472,7 @@
   "assets/img/v5/patient-laugh.webp": "A patient laughing in the dental chair",
   "assets/img/clients/riverbend-photo.webp": "A calm, modern clinic reception",
   "assets/img/team/brad-crewe.webp": "Brad Crewe, CEO and founder of Dental Media Corp",
+  "assets/img/team/dmc-studio.webp": "Two Dental Media Corp team members on a tan sofa with podcast microphones, under the company name on the wall",
   "assets/img/clients/smilenow-photo.webp": "The Peace Bridge and the downtown skyline in Calgary, Alberta"
  },
  "posts": [
