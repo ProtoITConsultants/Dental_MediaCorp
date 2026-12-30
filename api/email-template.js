@@ -24,7 +24,7 @@ const SERVICES = {
   "treatment-coordinator-training": "Consultation Training",
   "dental-reporting-dashboard": "Dental Reporting Dashboard",
 };
-const PAGES = { "": "Home", index: "Home", "case-studies": "Case Studies", reviews: "Reviews", blog: "Blog", "privacy-policy": "Privacy Policy", "terms-of-service": "Terms of Use" };
+const PAGES = { "": "Home", index: "Home", "case-studies": "Case Studies", reviews: "Reviews", blog: "Blog", careers: "Careers", "privacy-policy": "Privacy Policy", "terms-of-service": "Terms of Use" };
 const about = (page) => {
   const slug = String(page || "").split("/").filter(Boolean).pop() || "";
   const key = slug.replace(/\.html$/, "");
@@ -35,7 +35,8 @@ const about = (page) => {
 
 // "New inquiry about Dental Implant Marketing: “We want more full-arch patients…”": the service (when it came from a
 // service page), then the start of the message on one line, without its greeting, cut at a word
-const subject = ({ q, page }) => {
+const subject = ({ q, page, job }) => {
+  if (job) return `New careers introduction from ${job.name}: ${job.area}`;
   const { service } = about(page);
   const line = q.replace(/\s+/g, " ").trim();
   let s = line.replace(/^(hi|hello|hey|good (morning|afternoon|evening))( there| brad| team| everyone)?\s*[,.!:-]+\s*/i, "") || line;
@@ -44,10 +45,10 @@ const subject = ({ q, page }) => {
   return `New ${service ? `inquiry about ${service}` : "website inquiry"}: “${s}”`;
 };
 
-const html = ({ q, email, page, logo = "cid:dmc-mark" }) => {
+const html = ({ q, email, page, job, logo = "cid:dmc-mark" }) => {
   const when = new Date().toLocaleString("en-CA", { timeZone: "America/Edmonton", dateStyle: "full", timeStyle: "short" });
   const { service, name } = about(page);
-  const reply = `mailto:${encodeURIComponent(email).replace("%40", "@")}?subject=${encodeURIComponent(`Re: Your ${service ? service + " " : ""}inquiry | Dental Media Corp`)}`;
+  const reply = `mailto:${encodeURIComponent(email).replace("%40", "@")}?subject=${encodeURIComponent(`Re: Your ${job ? "introduction" : `${service ? service + " " : ""}inquiry`} | Dental Media Corp`)}`;
   const row = (label, value, last) => `<tr>
         <td style="padding:14px 16px 14px 0;font-size:14px;color:${GREY};vertical-align:top;white-space:nowrap;${last ? "" : `border-bottom:1px solid ${LINE};`}">${label}</td>
         <td align="right" style="padding:14px 0;font-size:15px;line-height:1.4;font-weight:500;color:${INK};word-break:break-word;${last ? "" : `border-bottom:1px solid ${LINE};`}">${value}</td>
@@ -59,7 +60,7 @@ const html = ({ q, email, page, logo = "cid:dmc-mark" }) => {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light only" />
-<title>New inquiry from your website</title>
+<title>${job ? "New careers introduction" : "New inquiry from your website"}</title>
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
 <style>
@@ -83,22 +84,22 @@ const html = ({ q, email, page, logo = "cid:dmc-mark" }) => {
         <span style="display:block;margin-top:2px;font-size:10px;line-height:1.2;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:${MINT};">Dental marketing</span>
       </span>
       <div class="h1" style="margin-top:44px;font-size:36px;line-height:1.12;font-weight:700;letter-spacing:-0.035em;color:#ffffff;">
-        You have a new inquiry<br />
-        <span style="font-family:${SERIF};font-style:italic;font-weight:400;font-size:1.1em;letter-spacing:-0.01em;color:${MINT};">${service ? `about ${esc(service)}.` : "from your website."}</span>
+        ${job ? "Someone new wants to" : "You have a new inquiry"}<br />
+        <span style="font-family:${SERIF};font-style:italic;font-weight:400;font-size:1.1em;letter-spacing:-0.01em;color:${MINT};">${job ? "join the DMC team." : service ? `about ${esc(service)}.` : "from your website."}</span>
       </div>
       <div style="width:44px;height:3px;margin-top:22px;background:${PINK};border-radius:3px;font-size:0;line-height:0;">&nbsp;</div>
     </td></tr>
 
     <!-- the message -->
     <tr><td class="px" style="padding:36px 40px 0;">
-      <div style="font-size:14px;font-weight:500;color:${TEAL};">Their message</div>
+      <div style="font-size:14px;font-weight:500;color:${TEAL};">${job ? "About them" : "Their message"}</div>
       <div style="margin-top:12px;padding:22px 24px;background:#f7f7f7;border-radius:20px;font-size:17px;line-height:1.6;color:${INK};word-break:break-word;">${esc(q).replace(/\r?\n|\r/g, "<br />")}</div>
     </td></tr>
 
     <!-- who, where, when -->
     <tr><td class="px" style="padding:20px 40px 0;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-      ${row("Email", `<a href="mailto:${esc(email)}" style="color:${TEAL};text-decoration:none;">${esc(email)}</a>`)}
+      ${job ? row("Name", esc(job.name)) + row("Area", esc(job.area)) + (job.link ? row("Link", esc(job.link)) : "") : ""}${row("Email", `<a href="mailto:${esc(email)}" style="color:${TEAL};text-decoration:none;">${esc(email)}</a>`)}
       ${row("Sent from", `${esc(name)}${name === "Website" || /^Case study/.test(name) ? "" : " page"}`)}
       ${row("Received", esc(when), true)}
       </table>
@@ -108,7 +109,7 @@ const html = ({ q, email, page, logo = "cid:dmc-mark" }) => {
     <tr><td class="px" align="center" style="padding:28px 40px 12px;">
       <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
         <td bgcolor="${INK}" style="background:${INK};border-radius:999px;padding:7px 7px 7px 28px;">
-          <a href="${reply}" style="display:block;color:#ffffff;text-decoration:none;font-size:16px;font-weight:500;line-height:44px;white-space:nowrap;">Reply to this inquiry<span style="display:inline-block;width:44px;height:44px;margin-left:20px;border-radius:50%;background:${PINK};color:${INK};font-size:20px;line-height:44px;text-align:center;vertical-align:top;">&rarr;</span></a>
+          <a href="${reply}" style="display:block;color:#ffffff;text-decoration:none;font-size:16px;font-weight:500;line-height:44px;white-space:nowrap;">Reply to ${job ? esc(job.name.split(" ")[0]) : "this inquiry"}<span style="display:inline-block;width:44px;height:44px;margin-left:20px;border-radius:50%;background:${PINK};color:${INK};font-size:20px;line-height:44px;text-align:center;vertical-align:top;">&rarr;</span></a>
         </td>
       </tr></table>
     </td></tr>

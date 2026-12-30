@@ -1,5 +1,7 @@
 // Footer "Write your query" form: emails the inquiry to Brad through the SMTP account in .env (SMTP_USER, SMTP_PASS)
 // and saves it in GoHighLevel (contact + note + tag "website inquiry") when GHL_TOKEN is set.
+// The careers page's "Introduce yourself" form uses it too: a chosen "area" makes it a careers introduction, with its own
+// subject, email lines and the tag "careers", so applicants never look like dental leads.
 // Works as a Vercel function (api/query.js) and through server.js for local runs.
 const nodemailer = require("nodemailer");
 const fs = require("fs");
@@ -32,18 +34,23 @@ module.exports = async (req, res) => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254)
     return send(400, { ok: false, error: "Please enter a valid email address." });
 
+  const text = (v, max) => String(v || "").replace(/\s+/g, " ").trim().slice(0, max);
+  const job = b.area ? { name: text(b.name, 120), area: text(b.area, 60), link: text(b.link, 300) } : null;
+  if (job && job.name.length < 2) return send(400, { ok: false, error: "Please enter your name." });
+
   // independent of each other: the inquiry counts as received once Brad's inbox or GoHighLevel has it
-  const [mailed, saved] = await Promise.all([mail({ q, email, page }), save({ q, email, page })]);
+  const [mailed, saved] = await Promise.all([mail({ q, email, page, job }), save({ q, email, page, job })]);
   if (mailed || saved) return send(200, { ok: true });
   send(502, { ok: false, error: "Couldn't send right now. Please try again." });
 };
 
-async function save({ q, email, page }) {
+async function save({ q, email, page, job }) {
   if (!ghl.ready()) return false;
   try {
-    const id = await ghl.saveContact({ email });
-    await ghl.addNote(id, "Website inquiry", [["Message", q], ["Page", template.about(page).name]]);
-    await ghl.addTag(id, "website inquiry").catch((err) => console.error("query:", err.message));
+    const id = await ghl.saveContact({ email, name: job && job.name });
+    if (job) await ghl.addNote(id, "Careers introduction", [["Name", job.name], ["Area", job.area], ["Link", job.link], ["About them", q]]);
+    else await ghl.addNote(id, "Website inquiry", [["Message", q], ["Page", template.about(page).name]]);
+    await ghl.addTag(id, job ? "careers" : "website inquiry").catch((err) => console.error("query:", err.message));
     return true;
   } catch (err) {
     console.error("query:", err.message);
@@ -51,7 +58,7 @@ async function save({ q, email, page }) {
   }
 }
 
-async function mail({ q, email, page }) {
+async function mail({ q, email, page, job }) {
   const { SMTP_USER, SMTP_PASS, MAIL_TO, VERCEL_ENV } = process.env;
   if (!SMTP_USER || !SMTP_PASS) {
     console.error("query: SMTP_USER or SMTP_PASS is empty");
@@ -62,9 +69,9 @@ async function mail({ q, email, page }) {
     from: `"Dental Media Corp website" <${SMTP_USER}>`,
     to: VERCEL_ENV === "production" ? BRAD : MAIL_TO || BRAD, // the live site always writes to Brad; MAIL_TO is for tests only
     replyTo: { name: "", address: email }, // the sender must stay the SMTP account (servers refuse anything else); Reply goes to the visitor
-    subject: template.subject({ q, page }),
-    text: `New inquiry from ${email}\n\n${q}\n\n---\nSent from: ${template.about(page).name}\nPress Reply to answer them directly.`,
-    html: template({ q, email, page }),
+    subject: template.subject({ q, page, job }),
+    text: `${job ? `New careers introduction from ${job.name} (${email})\nArea: ${job.area}${job.link ? `\nLink: ${job.link}` : ""}` : `New inquiry from ${email}`}\n\n${q}\n\n---\nSent from: ${template.about(page).name}\nPress Reply to answer them directly.`,
+    html: template({ q, email, page, job }),
     attachments: fs.existsSync(LOGO) ? [{ filename: "dmc-mark.png", path: LOGO, cid: "dmc-mark" }] : [], // no logo is better than no email
   };
   const auth = { user: SMTP_USER, pass: SMTP_PASS };
