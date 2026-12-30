@@ -5,12 +5,12 @@ from bs4 import BeautifulSoup as B, Comment, NavigableString
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); T = os.path.join(HERE, "dmc")
 ORDER = ["index", "dental-marketing", "dental-call-centre", "dental-video-marketing", "dental-seo", "dental-website-design", "treatment-coordinator-training",
-         "dental-reporting-dashboard", "dental-implant-marketing", "full-arch-marketing", "invisalign-marketing", "general-dentistry-marketing", "case-studies",
+         "dental-reporting-dashboard", "dental-implant-marketing", "full-arch-marketing", "invisalign-marketing", "general-dentistry-marketing", "multi-location-dental-marketing", "case-studies",
          "case-west-grande-prairie-dental", "case-riverbend-denture-implant", "case-smile-now", "case-wye-dental", "case-modern-smiles", "reviews", "blog", "privacy-policy", "terms-of-service"]
 NAMES = {"dental-marketing": "Dental Marketing", "dental-call-centre": "Dental Call Centre", "dental-video-marketing": "Dental Video Marketing", "dental-seo": "Dental SEO & AI SEO",
          "dental-website-design": "Dental Website Design", "treatment-coordinator-training": "Consultation Training", "dental-reporting-dashboard": "Dental Reporting Dashboard",
          "dental-implant-marketing": "Dental Implant Marketing", "full-arch-marketing": "Full-Arch Marketing", "invisalign-marketing": "Invisalign Marketing",
-         "general-dentistry-marketing": "General Dentistry Marketing", "index": "Home", "case-studies": "Case Studies", "reviews": "Reviews", "blog": "Blog",
+         "general-dentistry-marketing": "General Dentistry Marketing", "multi-location-dental-marketing": "Multi-Location Dental Marketing", "index": "Home", "case-studies": "Case Studies", "reviews": "Reviews", "blog": "Blog",
          "privacy-policy": "Privacy Policy", "terms-of-service": "Terms of Use"}
 ALT = {}; USED = set()
 

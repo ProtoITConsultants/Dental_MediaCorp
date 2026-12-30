@@ -16,6 +16,7 @@ const SERVICES = {
   "full-arch-marketing": "Full-Arch Marketing",
   "invisalign-marketing": "Invisalign Marketing",
   "general-dentistry-marketing": "General Dentistry Marketing",
+  "multi-location-dental-marketing": "Multi-Location Dental Marketing",
   "dental-call-centre": "Dental Call Centre",
   "dental-video-marketing": "Dental Video Marketing",
   "dental-seo": "Dental SEO & AI SEO",

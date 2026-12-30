@@ -2039,10 +2039,157 @@
    ]
   },
   {
+   "file": "multi-location-dental-marketing",
+   "path": "multi-location-dental-marketing",
+   "title": "Multi-Location Dental Marketing",
+   "order": 12,
+   "template": "service",
+   "seo": {
+    "title": "Multi-Location Dental Marketing for DSOs & Dental Groups | Dental Media Corp",
+    "desc": "Marketing for DSOs and dental groups. We run campaigns for each location, contact every lead, book patients into the right clinic and report on it all in one place.",
+    "og_title": "Multi-Location Dental Marketing for DSOs & Dental Groups | Dental Media Corp",
+    "og_desc": "Marketing for DSOs and dental groups. We run campaigns for each location, contact every lead, book patients into the right clinic and report on it all in one place."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Service\",\n    \"name\": \"Multi-Location Dental Marketing\",\n    \"serviceType\": \"Multi-Location Dental Marketing\",\n    \"url\": \"https://dentalmediacorp.com/multi-location-dental-marketing/\",\n    \"description\": \"Marketing for DSOs and dental groups. We run campaigns for each location, contact every lead, book patients into the right clinic and report on it all in one place.\",\n    \"provider\": {\n      \"@type\": \"ProfessionalService\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    },\n    \"areaServed\": {\n      \"@type\": \"Country\",\n      \"name\": \"Canada\"\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Services\",\n        \"item\": \"https://dentalmediacorp.com/#services\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Dental Marketing\",\n        \"item\": \"https://dentalmediacorp.com/dental-marketing/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 4,\n        \"name\": \"Multi-Location Dental Marketing\",\n        \"item\": \"https://dentalmediacorp.com/multi-location-dental-marketing/\"\n      }\n    ]\n  }\n]",
+   "acf": {
+    "home": "",
+    "card": "",
+    "card_pos": "",
+    "question": "",
+    "text": ""
+   },
+   "faqs": [
+    {
+     "q": "What is multi-location dental marketing?",
+     "a": "<p>It’s marketing planned for a group of dental clinics instead of a single practice. Each location gets campaigns built for its own community and treatments, while strategy, branding, patient follow-up and reporting are managed together.</p>"
+    },
+    {
+     "q": "Is this only for large DSOs?",
+     "a": "<p>No. The same approach works for DSOs, group practices and owners with two or more locations. We build the plan around how your group is structured, whether marketing decisions are made centrally or clinic by clinic.</p>"
+    },
+    {
+     "q": "Can each location keep its own name and brand?",
+     "a": "<p>Yes. Some groups market every clinic under one name, while others keep the local name patients already know. We can build your campaigns, video content and landing pages around either approach.</p>"
+    },
+    {
+     "q": "Can we promote different treatments at different locations?",
+     "a": "<p>Yes. One clinic may want more dental implant consultations while another needs new patient appointments. We plan campaigns around the treatments each location offers and wants to grow.</p>"
+    },
+    {
+     "q": "How do patients get booked into the right location?",
+     "a": "<p>Our in-house call centre speaks with each prospective patient, confirms which clinic suits them and books the appointment directly into that location’s schedule. Your front desks don’t need to contact marketing leads.</p>"
+    },
+    {
+     "q": "Can we see results for each clinic?",
+     "a": "<p>Yes. Dental Connect tracks booked appointments, attendance and recorded treatment outcomes. Executive Mission Control gives dental groups a consolidated view across individual clinics or the entire organization.</p>"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "svc-hero",
+     "set": {
+      "title": "Multi-location dental\nmarketing for *DSOs.*",
+      "text": "Every clinic in your group has its own market, its own schedule and its own growth goals. We plan and run your marketing location by location, under one strategy for the whole group.\n\nFrom advertising and professional video production to patient qualification and appointment booking, one team handles patient acquisition for every location.",
+      "photo": "@assets/img/svc/dental-marketing-card.webp",
+      "photo_pos": "70% 60%",
+      "photo_pos_m": "78% 60%",
+      "stats": [
+       {
+        "num": "5k+",
+        "label": "Consultations"
+       },
+       {
+        "num": "$10M+",
+        "label": "Treatments"
+       }
+      ],
+      "bar_label": "What we handle",
+      "bar": [],
+      "checks_title": "Marketing built around each location’s next step",
+      "checks": [
+       {
+        "title": "Opening a new location?",
+        "text": "We build a launch campaign around the community it serves, creating local awareness and attracting new patients from opening day."
+       },
+       {
+        "title": "Bringing in an acquired practice?",
+        "text": "Patients already know its name and its team. We help it keep that local trust while its marketing, patient follow-up and reporting move in line with the rest of your group."
+       },
+       {
+        "title": "One location behind the rest?",
+        "text": "We look at its market, its campaigns and its booked appointments, then focus on the treatments and patients that location needs to grow."
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "svc-help",
+     "set": {
+      "title": "One strategy.\nEvery *location.*",
+      "text": "When every clinic has its own agency, website and follow-up process, it’s hard to see what’s working. Your operations team ends up chasing updates instead of supporting your clinics.\n\nWe bring it all together. Each location gets campaigns built for its own market, and your leadership team gets one partner and one view of performance.",
+      "items": [
+       {
+        "icon": "fill/map-pin",
+        "title": "A plan for each location",
+        "text": "We review each clinic’s market, competitors, treatments and available appointment times, then set its campaigns and budget around what that location needs."
+       },
+       {
+        "icon": "fill/google-logo",
+        "title": "Google and Meta campaigns",
+        "text": "We run campaigns for each location, targeted to the communities around it and the treatments it offers, and coordinate them so your clinics aren’t competing for the same patients."
+       },
+       {
+        "icon": "fill/film-slate",
+        "title": "Video from your own clinics",
+        "text": "We film your teams, your clinics and your patients’ stories, giving each location original content while your brand stays consistent across the group."
+       },
+       {
+        "icon": "fill/magnifying-glass",
+        "title": "Local search for every clinic",
+        "text": "We optimize each location’s Google Business Profile, local listings and web page to improve its visibility across Google Search, Google Maps and AI-powered search platforms."
+       },
+       {
+        "icon": "fill/headset",
+        "title": "One call centre for the group",
+        "text": "Our in-house call centre contacts, qualifies and follows up with prospective patients, then books them directly into the right location’s schedule."
+       },
+       {
+        "icon": "fill/presentation-chart",
+        "title": "Executive Mission Control",
+        "text": "See booked consultations, attendance and accepted treatment for one clinic or your entire organization in a single Dental Connect view."
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "What dentists say\n*about working with us.*",
+      "page": "",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "faq",
+     "set": {
+      "title": "Multi-location marketing,\n*answered.*",
+      "mark": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
    "file": "case-studies",
    "path": "case-studies",
    "title": "Case Studies",
-   "order": 12,
+   "order": 13,
    "template": "",
    "seo": {
     "title": "Dental Marketing Case Studies | Dental Media Corp",
@@ -2072,7 +2219,7 @@
    "file": "case-west-grande-prairie-dental",
    "path": "case-studies/west-grande-prairie-dental",
    "title": "West Grande Prairie Dental",
-   "order": 13,
+   "order": 14,
    "template": "case",
    "seo": {
     "title": "West Grande Prairie Dental Case Study: $97,000 in Revenue | Dental Media Corp",
@@ -2152,7 +2299,7 @@
    "file": "case-riverbend-denture-implant",
    "path": "case-studies/riverbend-denture-implant",
    "title": "Riverbend Denture & Implant",
-   "order": 14,
+   "order": 15,
    "template": "case",
    "seo": {
     "title": "Riverbend Denture & Implant Case Study: $250,000 in Revenue | Dental Media Corp",
@@ -2232,7 +2379,7 @@
    "file": "case-smile-now",
    "path": "case-studies/smile-now",
    "title": "Smile Now",
-   "order": 15,
+   "order": 16,
    "template": "case",
    "seo": {
     "title": "Smile Now Case Study: $161,000 in Revenue | Dental Media Corp",
@@ -2312,7 +2459,7 @@
    "file": "case-wye-dental",
    "path": "case-studies/wye-dental",
    "title": "Wye Dental",
-   "order": 16,
+   "order": 17,
    "template": "case",
    "seo": {
     "title": "Wye Dental Case Study: $92,000 in Revenue | Dental Media Corp",
@@ -2392,7 +2539,7 @@
    "file": "case-modern-smiles",
    "path": "case-studies/modern-smiles",
    "title": "Modern Smiles",
-   "order": 17,
+   "order": 18,
    "template": "case",
    "seo": {
     "title": "Modern Smiles Case Study: $72,000 in Revenue | Dental Media Corp",
@@ -2472,7 +2619,7 @@
    "file": "reviews",
    "path": "reviews",
    "title": "Reviews",
-   "order": 18,
+   "order": 19,
    "template": "",
    "seo": {
     "title": "Reviews | Dental Media Corp",
@@ -2529,7 +2676,7 @@
    "file": "blog",
    "path": "blog",
    "title": "Blog",
-   "order": 19,
+   "order": 20,
    "template": "",
    "seo": {
     "title": "Dental Marketing Blog | Dental Media Corp",
@@ -2661,7 +2808,7 @@
    "file": "privacy-policy",
    "path": "privacy-policy",
    "title": "Privacy Policy",
-   "order": 20,
+   "order": 21,
    "template": "",
    "seo": {
     "title": "Privacy Policy | Dental Media Corp",
@@ -2746,7 +2893,7 @@
    "file": "terms-of-service",
    "path": "terms-of-service",
    "title": "Terms of Use",
-   "order": 21,
+   "order": 22,
    "template": "",
    "seo": {
     "title": "Terms of Use | Dental Media Corp",
@@ -2934,12 +3081,12 @@
   "assets/img/services/full-arch.webp": "A full-arch implant-supported denture",
   "assets/img/services/invisalign.webp": "A dentist reviewing a smile scan with a patient",
   "assets/img/services/general-dentistry.webp": "A smiling patient in the dental chair",
+  "assets/img/svc/dental-marketing-card.webp": "A bright, modern dental treatment room",
   "assets/img/svc/broyde-video.webp": "Dr. Greg Broyde in his clinic",
   "assets/img/clients/riverbend-video.webp": "Carson Dudley at Riverbend Denture & Implant Clinic",
   "assets/img/clients/smilenow-banner.webp": "The Smile Now Implant & Aesthetics Centre at sunset",
   "assets/img/svc/marketing-video.webp": "A Dental Media Corp presenter inside a dental clinic",
   "assets/img/svc/rae-lynne-video.webp": "Rae-Lynne from Modern Smiles in conversation",
-  "assets/img/svc/dental-marketing-card.webp": "A bright, modern dental surgery",
   "assets/img/svc/dental-video-marketing-card.webp": "A professional video camera in a studio",
   "assets/img/svc/dental-seo-card.webp": "Push pins marking places on a map",
   "assets/img/svc/dental-call-centre-card.webp": "A smiling call centre agent with a headset",

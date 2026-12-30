@@ -4,7 +4,7 @@ defined( 'ABSPATH' ) || exit;
 
 function dmc_menu_defaults() {
 	$svc = [
-		[ 'Dental Marketing', '/dental-marketing/', [ [ 'Dental Implant Marketing', '/dental-implant-marketing/' ], [ 'Full-Arch Marketing', '/full-arch-marketing/' ], [ 'Invisalign Marketing', '/invisalign-marketing/' ], [ 'General Dentistry Marketing', '/general-dentistry-marketing/' ] ] ],
+		[ 'Dental Marketing', '/dental-marketing/', [ [ 'Dental Implant Marketing', '/dental-implant-marketing/' ], [ 'Full-Arch Marketing', '/full-arch-marketing/' ], [ 'Invisalign Marketing', '/invisalign-marketing/' ], [ 'General Dentistry Marketing', '/general-dentistry-marketing/' ], [ 'Multi-Location Marketing', '/multi-location-dental-marketing/' ] ] ],
 		[ 'Dental Call Centre', '/dental-call-centre/' ], [ 'Dental Video Marketing', '/dental-video-marketing/' ], [ 'Dental SEO & AI SEO', '/dental-seo/' ],
 		[ 'Dental Website Design', '/dental-website-design/' ], [ 'Consultation Training', '/treatment-coordinator-training/' ], [ 'Dental Reporting Dashboard', '/dental-reporting-dashboard/' ],
 	];
