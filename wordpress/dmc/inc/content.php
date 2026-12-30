@@ -34,13 +34,13 @@ function dmc_acf_fields() {
 			'google' => [ 'true_false', 'Google review (shows the Google logo)', [ 'ui' => 1 ] ], 'tall' => [ 'true_false', 'The video is vertical', [ 'ui' => 1 ] ],
 		] ],
 		'site'    => [ 'Site settings', [ [ 'options_page', '==', 'dmc-site' ] ], [
-			'tagline'   => [ 'text', 'Footer line' ], 'city' => [ 'text', 'City' ], 'company' => [ 'text', 'Company name' ],
+			'tagline'   => [ 'text', 'Footer line' ], 'city' => [ 'text', 'City' ], 'countries' => [ 'text', 'Countries (a comma between them)', [ 'default_value' => 'Canada, United States, Australia' ] ], 'company' => [ 'text', 'Company name' ],
 			'facebook'  => [ 'url', 'Facebook' ], 'instagram' => [ 'url', 'Instagram' ], 'youtube' => [ 'url', 'YouTube' ], 'x' => [ 'url', 'X' ],
 		] ],
 	];
 }
 function dmc_site_defaults() {
-	return [ 'tagline' => 'The complete dental marketing & patient acquisition system.', 'city' => 'Calgary, Alberta', 'company' => 'Dental Media Corp',
+	return [ 'tagline' => 'The complete dental marketing & patient acquisition system.', 'city' => 'Calgary, Alberta', 'countries' => 'Canada, United States, Australia', 'company' => 'Dental Media Corp',
 		'facebook' => 'https://www.facebook.com/share/1ArvYs9CUz/', 'instagram' => 'https://www.instagram.com/dentalmediacorp/', 'youtube' => 'https://www.youtube.com/@DentalMediaCorp', 'x' => 'https://x.com/DentalMediaCorp' ];
 }
 

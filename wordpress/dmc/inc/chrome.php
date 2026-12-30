@@ -103,12 +103,14 @@ function dmc_footer() {
 	$soc = '';
 	foreach ( [ 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'x' => 'X' ] as $k => $n )
 		if ( $u = dmc_site( $k ) ) $soc .= '<li><a href="' . esc_url( $u ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( dmc_site( 'company' ) . " on $n" ) . '">' . dmc_ph( "$k-logo" ) . '</a></li>';
+	$ctry = array_filter( array_map( 'trim', explode( ',', dmc_site( 'countries' ) ) ) );
+	$ctry = $ctry ? '<ul class="f-ctry" aria-label="Countries"><li>' . implode( '</li><li>', array_map( 'esc_html', $ctry ) ) . '</li></ul>' : '';
 	return '<div class="sbreak" aria-hidden="true"></div><footer class="foot"><div class="wrap f-g"><div>' . dmc_brand( ' aria-label="Dental Media Corp home"' ) . '<p class="f-tag">' . esc_html( dmc_site( 'tagline' ) ) . '</p>'
 		. ( $soc ? '<ul class="f-soc" aria-label="Follow us">' . $soc . '</ul>' : '' ) . '</div>'
 		. '<div class="f-cols">' . $ul( 'foot1', 'Services' ) . $ul( 'foot2', 'More services' ) . $ul( 'foot3', 'Company' ) . '</div>'
 		. '<div class="f-big"><form class="f-ask"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0" />'
 		. dmc_ph( 'envelope-simple f-ask-i' ) . dmc_ph( 'file-text f-ask-t' ) . '<textarea name="q" rows="1" placeholder="Write your query" aria-label="Your query"></textarea>'
 		. '<div class="f-ask-e" inert><div><input type="email" name="email" placeholder="Please enter your email" aria-label="Your email" autocomplete="email" /></div></div>'
-		. '<button class="f-ask-c" type="button" aria-label="Close the form">' . dmc_ph( 'caret-up' ) . '</button><button type="submit" aria-label="Send your query">' . dmc_ph( 'paper-plane-tilt', 'ph-fill' ) . '</button></form><span>' . esc_html( dmc_site( 'city' ) ) . '</span></div></div>'
+		. '<button class="f-ask-c" type="button" aria-label="Close the form">' . dmc_ph( 'caret-up' ) . '</button><button type="submit" aria-label="Send your query">' . dmc_ph( 'paper-plane-tilt', 'ph-fill' ) . '</button></form><div class="f-end"><div class="f-loc"><span>' . esc_html( dmc_site( 'city' ) ) . '</span>' . $ctry . '</div>' . dmc_cta( 'Book Now', '/#contact', 'light' ) . '</div></div></div>'
 		. '<div class="f-bot"><span>© ' . wp_date( 'Y' ) . ' ' . esc_html( dmc_site( 'company' ) ) . '</span><nav aria-label="Legal">' . implode( '', array_map( fn( $i ) => dmc_a( $i ), dmc_menu( 'legal' ) ) ) . '</nav></div></footer>';
 }
