@@ -13,10 +13,14 @@ function dmc_pictures() {
 }
 function dmc_picture( $src ) {
 	static $c = [];
-	return $c[ $src ] ?? ( ( $id = dmc_find( '_dmc_src', $src, 'attachment' ) ) ? $c[ $src ] = $id : 0 );
+	if ( isset( $c[ $src ] ) ) return $c[ $src ];
+	$id = dmc_find( '_dmc_src', $src, 'attachment' );
+	// a picture the live host did not let into the theme folder is uploaded by hand: found by its file name
+	if ( ! $id && ! is_file( DMC_DIR . '/' . $src ) ) $id = $GLOBALS['wpdb']->get_var( $GLOBALS['wpdb']->prepare( "SELECT post_id FROM {$GLOBALS['wpdb']->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value LIKE %s ORDER BY post_id DESC LIMIT 1", '%/' . $GLOBALS['wpdb']->esc_like( basename( $src ) ) ) );
+	return $id ? $c[ $src ] = (int) $id : 0;
 }
 function dmc_add_picture( $src ) {
-	if ( dmc_picture( $src ) ) return;
+	if ( dmc_picture( $src ) || ! is_file( DMC_DIR . '/' . $src ) ) return;
 	require_once ABSPATH . 'wp-admin/includes/image.php';
 	require_once ABSPATH . 'wp-admin/includes/file.php';
 	require_once ABSPATH . 'wp-admin/includes/media.php';

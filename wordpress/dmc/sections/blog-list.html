@@ -1,5 +1,5 @@
 <section class="blg" aria-labelledby="blog-title"><div class="wrap"><div class="blg-in">
-<div class="blg-top"><div><p class="eyb">{{label}}</p><h1 class="t-h1" id="blog-title">{{h title}}</h1></div><div class="blg-txt"><p>{{text}}</p><div class="hd-cta">{{cta cta}}</div></div></div>
+<div class="blg-top"><div><h1 class="t-h1" id="blog-title">{{h title}}</h1></div><div class="blg-txt"><p>{{text}}</p><div class="hd-cta">{{cta cta}}</div></div></div>
 {{> numbers-blg}}
 <div class="btabs" role="group" aria-label="Filter posts by topic">{{#topics}}<button class="bt{{#_first}} on{{/_first}}" type="button" data-topic="{{@slug}}" aria-pressed="{{#_first}}true{{/_first}}{{^_first}}false{{/_first}}">{{name}} <span>{{count}}</span></button>{{/topics}}</div>
 <div class="bgrid">{{#posts}}<article class="bc" data-topic="{{@slug}}"><a class="bc-in" href="{{url link}}" aria-label="{{@title}} ({{@mins}} min read)"><div class="bc-fig"><div class="bc-media">{{img photo|(min-width: 1200px) 31vw, (min-width: 700px) 46vw, 92vw|lazy pos}}</div><span class="bc-nt" aria-hidden="true"><span class="bc-by"><span class="bc-i"><i class="{{icon icon}}"></i></span></span></span></div><p class="bc-meta"><span>{{topic}}</span><span>{{mins}} min read</span></p><h3>{{title}}</h3></a></article>{{/posts}}</div>

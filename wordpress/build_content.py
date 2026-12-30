@@ -6,12 +6,12 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); T = os.path.join(HERE, "dmc")
 ORDER = ["index", "dental-marketing", "dental-call-centre", "dental-video-marketing", "dental-seo", "dental-website-design", "treatment-coordinator-training",
          "dental-reporting-dashboard", "dental-implant-marketing", "full-arch-marketing", "invisalign-marketing", "general-dentistry-marketing", "multi-location-dental-marketing", "case-studies",
-         "case-west-grande-prairie-dental", "case-riverbend-denture-implant", "case-smile-now", "case-wye-dental", "case-modern-smiles", "reviews", "blog", "privacy-policy", "terms-of-service", "careers"]
+         "case-west-grande-prairie-dental", "case-riverbend-denture-implant", "case-smile-now", "case-wye-dental", "case-modern-smiles", "reviews", "blog", "privacy-policy", "terms-of-service", "careers", "locations"]
 NAMES = {"dental-marketing": "Dental Marketing", "dental-call-centre": "Dental Call Centre", "dental-video-marketing": "Dental Video Marketing", "dental-seo": "Dental SEO & AI SEO",
          "dental-website-design": "Dental Website Design", "treatment-coordinator-training": "Consultation Training", "dental-reporting-dashboard": "Dental Reporting Dashboard",
          "dental-implant-marketing": "Dental Implant Marketing", "full-arch-marketing": "Full-Arch Marketing", "invisalign-marketing": "Invisalign Marketing",
          "general-dentistry-marketing": "General Dentistry Marketing", "multi-location-dental-marketing": "Multi-Location Dental Marketing", "index": "Home", "case-studies": "Case Studies", "reviews": "Reviews", "blog": "Blog",
-         "privacy-policy": "Privacy Policy", "terms-of-service": "Terms of Use", "careers": "Careers"}
+         "privacy-policy": "Privacy Policy", "terms-of-service": "Terms of Use", "careers": "Careers", "locations": "Locations"}
 ALT = {}; USED = set()
 
 def load(n):
@@ -101,7 +101,7 @@ def booking(s):
     return d
 def svchero(s):
     im = s.select_one(".svb-img img")
-    d = {"label": txt(s.select_one(".svh-top .eyb")), "title": heading(s.h1), "text": paras(s.select(".svh-txt > p")), "photo": img(im), "photo_pos": pos(im, "--pos"), "photo_pos_m": pos(im, "--pos-m"), "stats": stats(s.select_one(".svb-nums")), "bar_label": "What we handle", "bar": [], "checks_title": "", "checks": []}
+    d = {"title": heading(s.h1), "text": paras(s.select(".svh-txt > p")), "photo": img(im), "photo_pos": pos(im, "--pos"), "photo_pos_m": pos(im, "--pos-m"), "stats": stats(s.select_one(".svb-nums")), "bar_label": "What we handle", "bar": [], "checks_title": "", "checks": []}
     cta(d, s.select_one(".hd-cta a")); b = s.select_one(".svs-bar")
     if b: d["bar_label"] = b["aria-label"]; d["bar"] = [barrow(li) for li in b.find_all("li")]
     if s.select_one(".ck"):
@@ -120,28 +120,29 @@ def faq(s):
     if s.select_one(".fq-mark"): d["mark"] = img(s.select_one(".fq-mark img")); cta(d, s.select_one(".fq-cta a"))
     return d
 def casehero(s):
-    d = {"title": heading(s.h1), "label": txt(s.select_one(".cso .eyb")), "heading": heading(s.select_one(".cso h2")), "text": paras(s.select(".cso-r > p"))}; cta(d, s.select_one(".csh-cta a")); return d
+    d = {"title": heading(s.h1), "heading": heading(s.select_one(".cso h2")), "text": paras(s.select(".cso-r > p"))}; cta(d, s.select_one(".csh-cta a")); return d
 def video(s):
     im = s.select_one(".vt-media img"); q2 = s.select_one(".vt-d")
     return {"embed": s.select_one("#vtBox")["data-embed"], "still": img(im), "still_pos": pos(im), "line": txt(s.select_one(".vt-q > span")), "line2": txt(q2.span) if q2 else "", "play_label": s.select_one(".vt-play")["aria-label"], "button": txt(s.select_one(".vt-go .cta-t"))}
 def rvhead(s):
-    d = {"label": txt(s.select_one(".eyb")), "title": heading(s.h1), "text": txt(s.select_one(".rvh-txt")), "numbers": numbers(s.select_one(".rvh-bar"))}; cta(d, s.select_one(".hd-cta a")); return d
+    d = {"title": heading(s.h1), "text": txt(s.select_one(".rvh-txt")), "numbers": numbers(s.select_one(".rvh-bar"))}; cta(d, s.select_one(".hd-cta a")); return d
 def blog(s):
-    d = {"label": txt(s.select_one(".eyb")), "title": heading(s.h1), "text": txt(s.select_one(".blg-txt > p")), "numbers": numbers(s.select_one(".blg-bar")), "posts": []}; cta(d, s.select_one(".hd-cta a"))
+    d = {"title": heading(s.h1), "text": txt(s.select_one(".blg-txt > p")), "numbers": numbers(s.select_one(".blg-bar")), "posts": []}; cta(d, s.select_one(".hd-cta a"))
     for a in s.select("article"):
         im = a.img; m = a.select(".bc-meta span")
         d["posts"].append({"title": txt(a.h3), "topic": txt(m[0]), "mins": re.match(r"\d+", txt(m[1])).group(0), "link": link(a.a["href"]), "photo": img(im), "photo_pos": pos(im), "icon": icon(a.select_one(".bc-i i"))})
     return d
 def works(s):
-    d = {"label": txt(s.select_one(".eyb")), "title": heading(s.h1), "text": txt(s.select_one(".blg-txt > p")), "note": txt(s.select_one(".note"))}; cta(d, s.select_one(".hd-cta a")); return d
-def lghead(s): return {"label": txt(s.select_one(".eyb")), "title": heading(s.h1), "text": txt(s.select_one(".rvh-txt")), "date": txt(s.select_one(".lg-d"))}
+    d = {"title": heading(s.h1), "text": txt(s.select_one(".blg-txt > p")), "note": txt(s.select_one(".note"))}; cta(d, s.select_one(".hd-cta a")); return d
+def lghead(s): return {"title": heading(s.h1), "text": txt(s.select_one(".rvh-txt")), "date": txt(s.select_one(".lg-d"))}
 def lgbody(s): return {"label": s["aria-label"], "rows": [{"title": txt(r.h2), "body": re.sub(r'href="([\w-]+)\.html"', r'href="/\1/"', html(r.select_one(".lg-t")))} for r in s.select(".lg-r")]}
 def person(f): return {"name": txt(f.b), "role": txt(f.figcaption.span), "text": txt(f.blockquote)}
-def crquote(s): return {"label": txt(s.select_one(".eyb")), **{k: v for k, v in person(s).items()}}
+def crquote(s): return {"photo": img(s.img), **person(s)}
+def loclist(s): return {"title": heading(s.h2), "places": [{"name": "".join(r.h3.find_all(string=True, recursive=False)).strip(), "small": txt(r.small), "text": txt(r.p), "link_text": txt(r.a), "link_url": link(r.a["href"])} for r in s.select(".loc-r")]}
 def crtext(s): p = s.select("p"); return {"title": heading(s.h2), "text": paras(p[:-1]), "big": txt(p[-1])}
 def crnext(s): d = {"title": heading(s.h2), "text": paras(s.select(".wrap > p"))}; cta(d, s.select_one("a.cta")); return d
 def crform(s): return {"title": heading(s.h2), "text": paras(s.select(".cr-in > div:first-child > p")), "areas": "\n".join(txt(o) for o in s.select("option")[1:]), "button": txt(s.select_one("button .cta-t")), "done_title": txt(s.select_one("#crDone h3")), "done_text": txt(s.select_one("#crDone p"))}
-MAP = [("cr-ceo", "cr-quote", crquote), ("cr-std", "cr-text", crtext), ("cr-say", "cr-team", lambda s: {"title": heading(s.h2), "items": [person(f) for f in s.select("figure")]}), ("cr-next", "cr-next", crnext), ("cr-join", "cr-form", crform),
+MAP = [("loc", "loc-list", loclist), ("cr-ceo", "cr-quote", crquote), ("cr-std", "cr-text", crtext), ("cr-say", "cr-team", lambda s: {"title": heading(s.h2), "items": [person(f) for f in s.select("figure")]}), ("cr-next", "cr-next", crnext), ("cr-join", "cr-form", crform),
        ("hero", "home-hero", hero), ("pain", "home-problems", problems), ("meth", "home-method", method), ("cases", "home-cases", lambda s: {"title": heading(s.h2), "note": txt(s.select_one(".note"))}),
        ("svk-sec", "home-services", None), ("book", "booking", booking), ("help", "svc-help", helps), ("rvw", "reviews", revs), ("faq", "faq", faq), ("vt", "case-video", video), ("wks-list", "case-list", works), ("blg", "blog-list", blog), ("lgl", "legal-body", lgbody)]
 def section(s, page):

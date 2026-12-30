@@ -121,17 +121,14 @@ JS = f"""/* Dental Media Corp: every page's behaviour in one cached file. Each b
           }} else if (has("#case-title")) {{
             tl.from(".svb", {{ y: 60, opacity: 0, duration: 1.3, ease: "expo.out" }}, 0.25)
               .from(".svb-img img", {{ scale: 1.25, duration: 1.8, ease: "expo.out" }}, 0.25)
-              .from(".csh-tab .eyb", {{ y: 16, opacity: 0, duration: 0.9, ease: "power3.out" }}, 0.8)
               .from("#case-title .ln-m > span", {{ yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09 }}, 0.85)
               .from(".svb-stat", {{ y: 16, opacity: 0, duration: 0.9, ease: "power3.out" }}, 1);
           }} else if (has(".blg-top")) {{
-            tl.from(".blg-top .eyb", {{ y: 14, opacity: 0, duration: 0.9, ease: "power3.out" }}, 0.1)
-              .from(".blg-top .ln-m > span", {{ yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09 }}, 0.15)
+            tl.from(".blg-top .ln-m > span", {{ yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09 }}, 0.15)
               .from(".blg-txt p", {{ y: 18, opacity: 0, duration: 1, ease: "power3.out" }}, 0.4);
             if (has(".bt")) tl.from(".bt", {{ y: 16, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.04 }}, 0.5);
           }} else if (has("#lg-title")) {{
-            tl.from(".rvh .eyb", {{ y: 14, opacity: 0, duration: 0.9, ease: "power3.out" }}, 0.1)
-              .from("#lg-title .ln-m > span", {{ yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09 }}, 0.15)
+            tl.from("#lg-title .ln-m > span", {{ yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09 }}, 0.15)
               .from([".rvh-txt", ".lg-d"], {{ y: 18, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.1 }}, 0.4);
           }}
         }}
@@ -150,7 +147,7 @@ JS = f"""/* Dental Media Corp: every page's behaviour in one cached file. Each b
         batch(".cr-q figure", 50, {{ duration: 1.1, ease: "expo.out", stagger: 0.1, clearProps: "opacity,transform" }}, "top 94%");
         if (has(".cr-join")) gsap.from([".cr-join .cr-in > div > p", ".cr-form"], {{ y: 50, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.1, scrollTrigger: st(".cr-join", "top 82%") }});
         batch(".hp", 50, {{ duration: 1.1, ease: "expo.out", stagger: 0.08, clearProps: "opacity,transform" }}, "top 94%");
-        if (has(".cso")) gsap.from([".cso .eyb", ".cso-r > *"], {{ y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".cso", "top 86%") }});
+        if (has(".cso")) gsap.from(".cso-r > *", {{ y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".cso", "top 86%") }});
         if (has(".vt-box")) {{
           gsap.from(".vt-box", {{ y: 60, opacity: 0, duration: 1.3, ease: "expo.out", scrollTrigger: st(".vt", "top 85%") }});
           gsap.from(".vt-media img", {{ scale: 1.25, duration: 1.8, ease: "expo.out", scrollTrigger: st(".vt", "top 85%") }});
@@ -158,6 +155,7 @@ JS = f"""/* Dental Media Corp: every page's behaviour in one cached file. Each b
         }}
         if (has(".rvw-row")) gsap.from(".q-track > .q:nth-child(-n+6)", {{ x: 260, opacity: 0, duration: 1.4, ease: "expo.out", stagger: 0.07, scrollTrigger: st(".rvw-row", "top 88%") }});
         batch(".bc", 60, {{ duration: 1.1, ease: "expo.out", stagger: 0.1, clearProps: "opacity,transform" }}, "top 94%");
+        batch(".loc-r", 30, {{ duration: 0.9, ease: "power3.out", stagger: 0.06, clearProps: "opacity,transform" }}, "top 94%");
         batch(".lg-r", 30, {{ duration: 0.9, ease: "power3.out", stagger: 0.06, clearProps: "opacity,transform" }}, "top 94%");
         if (has(".pn")) gsap.from(".pn", {{ y: 50, opacity: 0, duration: 1.1, ease: "expo.out", clearProps: "opacity,transform", scrollTrigger: st(".pain-grid", "top 85%") }});
         if (has(".fq-mark")) gsap.fromTo(".fq-mark img", {{ rotation: -7, yPercent: 5 }}, {{ rotation: 7, yPercent: -5, ease: "none", scrollTrigger: {{ trigger: ".fq-grid", start: "top bottom", end: "bottom top", scrub: true }} }});
@@ -198,7 +196,7 @@ wr(f"{T}/assets/js/lib.js", "\n".join(re.sub(r"(?m)^\s*//# sourceMappingURL.*$",
 
 # ---------------------------------------------------------------- styles: per page type, only the rules that type can use
 TYPES = {"home": ["index"], "service": ["dental-seo", "dental-marketing", "dental-call-centre", "full-arch-marketing", "invisalign-marketing"], "service-checks": ["general-dentistry-marketing"],
-         "case": ["case-riverbend-denture-implant", "case-modern-smiles"], "blog": ["blog"], "cases": ["case-studies"], "reviews": ["reviews"], "legal": ["privacy-policy", "terms-of-service"], "careers": ["careers"]}
+         "case": ["case-riverbend-denture-implant", "case-modern-smiles"], "blog": ["blog"], "cases": ["case-studies"], "reviews": ["reviews"], "legal": ["privacy-policy", "terms-of-service"], "careers": ["careers", "locations"]}
 jswords = set()
 for m in re.finditer(r'class(?:List\.\w+\(|Name = )([^;\n]*)', JSMIN): jswords |= set(re.findall(r"[A-Za-z_][\w-]*", " ".join(re.findall(r'"([^"]*)"', m.group(1)))))
 for m in re.finditer(r'class="([^"]*)"', JSMIN): jswords |= set(m.group(1).split())

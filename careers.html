@@ -2792,6 +2792,12 @@
         display: flex;
         font-size: var(--fs-small);
       }
+      .f-loc a {
+        transition: color 0.3s;
+      }
+      .f-loc a:hover {
+        color: var(--acc);
+      }
       .f-ctry li + li {
         margin-left: 12px;
         padding-left: 12px;
@@ -4104,25 +4110,6 @@
           min-height: 360px;
         }
       }
-      /* the small label with a pink dot (row 1 and row 3) */
-      .eyb {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-size: var(--fs-small);
-        font-weight: 500;
-        color: var(--ink);
-      }
-      .eyb::before {
-        content: "";
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--acc-mid);
-      }
-      .svh-top .eyb {
-        margin-bottom: 22px;
-      }
       .svh-txt {
         max-width: 36em;
         margin-top: 28px;
@@ -4325,9 +4312,6 @@
         align-items: flex-end;
         justify-content: space-between;
         gap: 32px;
-      }
-      .help-hd .eyb {
-        margin-bottom: 20px;
       }
       /* the button sits level with the heading, the intro runs the full width under both (client) */
       @media (min-width: 900px) {
@@ -4869,29 +4853,35 @@
       .svs-bar i {
         color: var(--teal);
       }
-      /* a word from the CEO: the dashboards band's deep teal, as a card */
+      /* the CEO's quote: the dashboards band's deep teal, as a card; the portrait sits 6px in, as in the other cards */
       .cr-ceo {
         padding: var(--sec-y) 0;
       }
       .cr-ceo figure {
         display: grid;
-        grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-        gap: 32px clamp(32px, calc(4 * var(--uvw)), 80px);
-        padding: clamp(32px, calc(5 * var(--uvw)), 88px) clamp(24px, calc(5 * var(--uvw)), 88px);
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        grid-template-rows: 1fr auto auto 1fr;
+        column-gap: clamp(32px, calc(5 * var(--uvw)), 88px);
+        padding: 6px clamp(24px, calc(5 * var(--uvw)), 88px) 6px 6px;
         border-radius: var(--r-card);
         color: #fff;
         background: radial-gradient(60% 120% at 100% 100%, rgba(73, 184, 166, 0.6), rgba(42, 148, 136, 0.18) 55%, transparent 75%),
           linear-gradient(115deg, var(--ink) 0%, #12302c 45%, var(--deep) 70%, var(--teal) 130%);
       }
-      .cr-ceo .eyb {
-        align-self: start;
-        margin-top: 0.7em;
-        color: var(--mint-2);
+      .cr-ph {
+        grid-row: 1 / -1;
+        aspect-ratio: 4 / 5;
+        border-radius: var(--r-inner);
+        overflow: hidden;
       }
-      .cr-ceo .eyb::before {
-        background: var(--acc);
+      .cr-ph img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 12%;
       }
       .cr-ceo blockquote {
+        grid-area: 2 / 2;
         font-size: clamp(22px, calc(2.3 * var(--uvw)), 38px);
         font-weight: 500;
         line-height: 1.32;
@@ -4899,7 +4889,8 @@
         text-wrap: pretty;
       }
       .cr-ceo figcaption {
-        grid-column: 2;
+        grid-area: 3 / 2;
+        margin-top: 32px;
         padding-top: 24px;
         border-top: 1px solid rgba(255, 255, 255, 0.18);
       }
@@ -4995,6 +4986,56 @@
         font-size: var(--fs-small);
         font-weight: 600;
         color: var(--deep);
+      }
+      /* locations page: one hairline row per place, name | text */
+      .loc {
+        padding: var(--sec-y) 0;
+      }
+      .loc-l {
+        margin-top: var(--sec-head);
+        border-bottom: 1px solid rgba(13, 19, 18, 0.1);
+      }
+      .loc-r {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 16px clamp(40px, calc(5 * var(--uvw)), 96px);
+        padding: clamp(32px, calc(3 * var(--uvw)), 52px) 0;
+        border-top: 1px solid rgba(13, 19, 18, 0.1);
+        scroll-margin-top: 100px;
+      }
+      .loc-r h3 {
+        font-size: var(--fs-h3);
+        font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.035em;
+      }
+      .loc-r h3 small {
+        display: block;
+        margin-top: 8px;
+        font-size: var(--fs-body);
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: var(--teal);
+      }
+      .loc-r p {
+        max-width: 40em;
+        font-size: var(--fs-lead);
+        line-height: 1.45;
+        color: var(--ink);
+      }
+      .loc-r a {
+        display: inline-block;
+        margin-top: 16px;
+        font-size: var(--fs-body);
+        font-weight: 500;
+        color: var(--teal);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+        transition: color 0.3s;
+      }
+      .loc-r a:hover {
+        color: var(--ink);
       }
       /* the invitation, centred */
       .cr-next {
@@ -5123,16 +5164,21 @@
         }
       }
       @media (max-width: 899px) {
-        .cr-ceo figure,
+        .loc-r,
         .cr-std .cr-in,
         .cr-join .cr-in {
           grid-template-columns: minmax(0, 1fr);
         }
-        .cr-ceo .eyb {
-          margin-top: 0;
+        .cr-ceo figure {
+          display: block;
+          padding: 6px 6px 32px;
         }
-        .cr-ceo figcaption {
-          grid-column: 1;
+        .cr-ceo figure > :not(.cr-ph) {
+          margin-inline: 18px;
+        }
+        .cr-ph {
+          aspect-ratio: 1;
+          margin-bottom: 28px;
         }
         .cr-q figure,
         .cr-q figure:nth-child(n) {
@@ -5305,7 +5351,6 @@
           <div class="svh-in">
             <div class="svh-top">
               <div>
-                <p class="eyb">Careers</p>
                 <h1 class="t-h1" id="cr-title">
                   <span class="ln-m"><span>Big ambitions.</span></span>
                   <span class="ln-m"><span>Bigger opportunities.</span></span>
@@ -5332,12 +5377,12 @@
         </div>
       </section>
 
-      <!-- ============ 2. A WORD FROM OUR CEO
-           Elementor: Container with the deep-teal gradient. Label | Text (quote), name, role. -->
-      <section class="cr-ceo" aria-label="A word from our CEO">
+      <!-- ============ 2. THE CEO'S QUOTE
+           Elementor: Container with the deep-teal gradient. Image | Text (quote), name, role. -->
+      <section class="cr-ceo" aria-label="Quote from Brad Crewe">
         <div class="wrap">
           <figure class="cr-in">
-            <p class="eyb">A word from our CEO</p>
+            <div class="cr-ph"><img src="assets/img/team/brad-crewe.webp" alt="Brad Crewe, CEO and founder of Dental Media Corp" width="1400" height="2271" loading="lazy" decoding="async" /></div>
             <blockquote>“I believe the best teams are built by people who support one another, push boundaries and continually raise the standard, not just for themselves, but for everyone around them. That’s the culture we’re building at DMC.”</blockquote>
             <figcaption><b>Brad Crewe</b><span>CEO &amp; Founder, Dental Media Corp</span></figcaption>
           </figure>
@@ -5494,9 +5539,10 @@
           <p class="f-tag">The complete dental marketing &amp; patient acquisition system.</p>
           <!-- Elementor: Social Icons widget (Phosphor logos, circle, hairline border). -->
           <ul class="f-soc" aria-label="Follow us">
-            <li><a href="https://www.facebook.com/share/1ArvYs9CUz/" target="_blank" rel="noopener" aria-label="Dental Media Corp on Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.facebook.com/p/Dental-Media-Corp-61578676050551/" target="_blank" rel="noopener" aria-label="Dental Media Corp on Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a></li>
             <li><a href="https://www.instagram.com/dentalmediacorp/" target="_blank" rel="noopener" aria-label="Dental Media Corp on Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i></a></li>
             <li><a href="https://www.youtube.com/@DentalMediaCorp" target="_blank" rel="noopener" aria-label="Dental Media Corp on YouTube"><i class="ph ph-youtube-logo" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.tiktok.com/@dentalmediacorp" target="_blank" rel="noopener" aria-label="Dental Media Corp on TikTok"><i class="ph ph-tiktok-logo" aria-hidden="true"></i></a></li>
             <li><a href="https://x.com/DentalMediaCorp" target="_blank" rel="noopener" aria-label="Dental Media Corp on X"><i class="ph ph-x-logo" aria-hidden="true"></i></a></li>
           </ul>
         </div>
@@ -5539,7 +5585,7 @@
             <button type="submit" aria-label="Send your query"><i class="ph-fill ph-paper-plane-tilt" aria-hidden="true"></i></button>
           </form>
           <div class="f-end">
-            <div class="f-loc"><span>Calgary, Alberta</span><ul class="f-ctry" aria-label="Countries"><li>Canada</li><li>United States</li><li>Australia</li></ul></div>
+            <div class="f-loc"><a href="locations.html#calgary-alberta">Headquarters: Calgary, Alberta</a><ul class="f-ctry" aria-label="Locations"><li><a href="locations.html#canada">Canada</a></li><li><a href="locations.html#united-states">United States</a></li><li><a href="locations.html#australia">Australia</a></li></ul></div>
             <a class="cta light" href="index.html#contact"><span class="cta-t">Book Now</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
           </div>
         </div>

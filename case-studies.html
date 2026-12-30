@@ -2816,6 +2816,12 @@
         display: flex;
         font-size: var(--fs-small);
       }
+      .f-loc a {
+        transition: color 0.3s;
+      }
+      .f-loc a:hover {
+        color: var(--acc);
+      }
       .f-ctry li + li {
         margin-left: 12px;
         padding-left: 12px;
@@ -4101,30 +4107,12 @@
         gap: 40px clamp(40px, calc(6 * var(--uvw)), 120px);
         align-items: start;
       }
-      .eyb {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-size: var(--fs-small);
-        font-weight: 500;
-        color: var(--ink);
-      }
-      .eyb::before {
-        content: "";
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--acc-mid);
-      }
       /* under the right-hand intro: the strategy call button (user), the page head's one action */
       .hd-cta {
         margin-top: 28px;
       }
-      .blg-top .eyb {
-        margin-bottom: 22px;
-      }
       .blg-txt {
-        padding-top: calc(var(--fs-small) * 1.4 + 22px);
+        padding-top: 10px;
       }
       .blg-txt p {
         font-size: var(--fs-lead);
@@ -4728,7 +4716,6 @@
           <div class="blg-in">
             <div class="blg-top">
               <div>
-                <p class="eyb">Case Studies</p>
                 <h1 class="t-h1" id="work-title">
                   <span class="ln-m"><span>Real clinics,</span></span>
                   <span class="ln-m"><span>real <span class="hl">results.</span></span></span>
@@ -4777,7 +4764,7 @@
             <article class="bc">
               <a class="bc-in" href="case-smile-now.html" aria-label="Smile Now: $161,000 in revenue from a $13,000 ad spend. View the case study">
                 <div class="bc-fig">
-                  <div class="bc-media"><img src="assets/img/clients/smilenow-storefront.webp" alt="The Smile Now Implant &amp;amp; Aesthetics Centre at sunset" width="569" height="1020" loading="lazy" decoding="async" /></div>
+                  <div class="bc-media"><img src="assets/img/clients/smilenow-storefront.webp" alt="The Smile Now Implant &amp; Aesthetics Centre at sunset" width="569" height="1020" loading="lazy" decoding="async" /></div>
                   <span class="bc-nt" aria-hidden="true"><span class="bc-by"><span class="cc-sp"><b>$13k</b> ad spend</span></span></span>
                 </div>
                 <div class="cc">
@@ -4841,9 +4828,10 @@
           <p class="f-tag">The complete dental marketing &amp; patient acquisition system.</p>
           <!-- Elementor: Social Icons widget (Phosphor logos, circle, hairline border). -->
           <ul class="f-soc" aria-label="Follow us">
-            <li><a href="https://www.facebook.com/share/1ArvYs9CUz/" target="_blank" rel="noopener" aria-label="Dental Media Corp on Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.facebook.com/p/Dental-Media-Corp-61578676050551/" target="_blank" rel="noopener" aria-label="Dental Media Corp on Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a></li>
             <li><a href="https://www.instagram.com/dentalmediacorp/" target="_blank" rel="noopener" aria-label="Dental Media Corp on Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i></a></li>
             <li><a href="https://www.youtube.com/@DentalMediaCorp" target="_blank" rel="noopener" aria-label="Dental Media Corp on YouTube"><i class="ph ph-youtube-logo" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.tiktok.com/@dentalmediacorp" target="_blank" rel="noopener" aria-label="Dental Media Corp on TikTok"><i class="ph ph-tiktok-logo" aria-hidden="true"></i></a></li>
             <li><a href="https://x.com/DentalMediaCorp" target="_blank" rel="noopener" aria-label="Dental Media Corp on X"><i class="ph ph-x-logo" aria-hidden="true"></i></a></li>
           </ul>
         </div>
@@ -4886,7 +4874,7 @@
             <button type="submit" aria-label="Send your query"><i class="ph-fill ph-paper-plane-tilt" aria-hidden="true"></i></button>
           </form>
           <div class="f-end">
-            <div class="f-loc"><span>Calgary, Alberta</span><ul class="f-ctry" aria-label="Countries"><li>Canada</li><li>United States</li><li>Australia</li></ul></div>
+            <div class="f-loc"><a href="locations.html#calgary-alberta">Headquarters: Calgary, Alberta</a><ul class="f-ctry" aria-label="Locations"><li><a href="locations.html#canada">Canada</a></li><li><a href="locations.html#united-states">United States</a></li><li><a href="locations.html#australia">Australia</a></li></ul></div>
             <a class="cta light" href="index.html#contact"><span class="cta-t">Book Now</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
           </div>
         </div>
@@ -5048,7 +5036,6 @@
         gsap
           .timeline()
           .from(".nav > *", { y: -16, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.07 }, 0)
-          .from(".blg-top .eyb", { y: 14, opacity: 0, duration: 0.9, ease: "power3.out" }, 0.1)
           .from("#work-title .ln-m > span", { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09 }, 0.15)
           .from(".blg-txt p", { y: 18, opacity: 0, duration: 1, ease: "power3.out" }, 0.4)
           ;

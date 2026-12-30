@@ -81,8 +81,8 @@ function dmc_document( $main, $bundles, $editor = false ) {
 }
 
 /* plain pages of the theme itself: a post, a list of posts, not found */
-function dmc_simple( $label, $title, $text, $html = '' ) {
-	$h = '<section class="rvh" aria-labelledby="lg-title"><div class="wrap"><div class="rvh-in"><div><p class="eyb">' . esc_html( $label ) . '</p><h1 class="t-h1" id="lg-title">' . dmc_heading( $title, 'h' ) . '</h1></div><div><p class="rvh-txt">' . esc_html( $text ) . '</p></div></div></div></section>';
+function dmc_simple( $title, $text, $html = '' ) {
+	$h = '<section class="rvh" aria-labelledby="lg-title"><div class="wrap"><div class="rvh-in"><div><h1 class="t-h1" id="lg-title">' . dmc_heading( $title, 'h' ) . '</h1></div><div><p class="rvh-txt">' . esc_html( $text ) . '</p></div></div></div></section>';
 	if ( $html ) $h .= '<section class="lgl"><div class="wrap"><div class="lg"><div class="lg-t">' . $html . '</div></div></div></section>';
 	dmc_document( $h, [ 'legal' ] );
 }

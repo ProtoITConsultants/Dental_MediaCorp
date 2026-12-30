@@ -5,7 +5,7 @@ the_post();
 if ( dmc_is_editor() || get_post_meta( get_the_ID(), '_elementor_edit_mode', true ) ) { require __DIR__ . '/page.php'; return; }
 $post  = get_post();
 $topic = dmc_topic( $post );
-$html  = '<article class="blg art"><div class="wrap"><div class="blg-in"><header class="blg-top"><div><p class="eyb">' . esc_html( $topic ) . '</p><h1 class="t-h1">' . dmc_heading( get_the_title(), 'h' ) . '</h1></div><div class="blg-txt"><p>' . esc_html( $post->post_excerpt ) . '</p>'
+$html  = '<article class="blg art"><div class="wrap"><div class="blg-in"><header class="blg-top"><div><h1 class="t-h1">' . dmc_heading( get_the_title(), 'h' ) . '</h1></div><div class="blg-txt"><p>' . esc_html( $post->post_excerpt ) . '</p>'
 	. '<div class="art-m"><span>' . dmc_mins( $post ) . ' min read</span><span><time datetime="' . esc_attr( get_the_date( 'Y-m-d' ) ) . '">' . esc_html( get_the_date( 'F j, Y' ) ) . '</time></span></div></div></header>';
 if ( has_post_thumbnail() ) $html .= '<div class="art-p">' . dmc_img( get_post_thumbnail_id(), '(min-width: 1400px) 1330px, 94vw', [ 'hi' ] ) . '</div>';
 $html .= '<div class="art-g"><aside class="art-s"><p>Want more patients without more work for your front desk?</p>' . dmc_cta( 'Book a Strategy Call', '/#contact' ) . '</aside><div class="art-b">' . apply_filters( 'the_content', get_the_content() ) . '</div></div>';

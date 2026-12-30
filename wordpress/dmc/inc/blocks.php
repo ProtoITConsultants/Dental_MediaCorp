@@ -2,10 +2,14 @@
 /* Every section of the site: its fields (they become the controls in Elementor) and the data it reads from ACF. */
 defined( 'ABSPATH' ) || exit;
 
-/* The careers page's own templates. They are here, not in sections/, because the live host lets us change the theme's files but not add new ones. */
+/* The careers and locations pages' own templates. They are here, not in sections/, because the live host lets us change the theme's files but not add new ones. */
 const DMC_TPL = [
 	'cr-quote' => <<<'H'
-<section class="cr-ceo" aria-label="{{@label}}"><div class="wrap"><figure class="cr-in"><p class="eyb">{{label}}</p><blockquote>{{text}}</blockquote><figcaption><b>{{name}}</b><span>{{role}}</span></figcaption></figure></div></section>
+<section class="cr-ceo" aria-label="Quote from {{@name}}"><div class="wrap"><figure class="cr-in">{{#photo}}<div class="cr-ph">{{img photo|(min-width: 900px) 34vw, 92vw|lazy}}</div>{{/photo}}<blockquote>{{text}}</blockquote><figcaption><b>{{name}}</b><span>{{role}}</span></figcaption></figure></div></section>
+H,
+	'loc-list' => <<<'H'
+<section class="loc" aria-labelledby="places-title"><div class="wrap"><div class="cr-in"><h2 class="t-h2" id="places-title">{{h title}}</h2>
+<div class="loc-l">{{#places}}<article class="loc-r" id="{{@id}}"><h3>{{name}}{{#small}}<small>{{small}}</small>{{/small}}</h3><div><p>{{text}}</p>{{#link_text}}<a href="{{url link_url}}">{{link_text}}</a>{{/link_text}}</div></article>{{/places}}</div></div></div></section>
 H,
 	'cr-text'  => <<<'H'
 <section class="cr-std" aria-labelledby="std-title"><div class="wrap"><div class="cr-in"><h2 class="t-h2" id="std-title">{{h title}}</h2><div>{{ps text}}{{#big}}<p class="cr-big">{{big}}</p>{{/big}}</div></div></div></section>
@@ -36,7 +40,7 @@ function dmc_blocks() {
 	if ( $b ) return $b;
 	$title = [ 'title' => [ 'lines', 'Heading (each row is a line, *stars* make the accent)' ] ];
 	$cta   = [ 'cta_text' => [ 'text', 'Button text' ], 'cta_url' => [ 'text', 'Button link' ] ];
-	$intro = [ 'label' => [ 'text', 'Small label' ] ] + $title + [ 'text' => [ 'area', 'Text' ] ];
+	$intro = $title + [ 'text' => [ 'area', 'Text' ] ];
 	$nums  = [ 'numbers' => [ 'list', 'Numbers', [ 'icon' => [ 'icon', 'Icon' ], 'bold' => [ 'text', 'Number' ], 'text' => [ 'text', 'Words' ], 'stars' => [ 'yes', 'Show five stars' ] ] ] ];
 	$stats = [ 'stats' => [ 'list', 'Numbers', [ 'num' => [ 'text', 'Number' ], 'label' => [ 'text', 'Words' ] ] ] ];
 	$note  = [ 'icon' => [ 'icon', 'Icon' ], 'title' => [ 'text', 'Bold line' ], 'text' => [ 'text', 'Small line' ] ];
@@ -63,21 +67,22 @@ function dmc_blocks() {
 			'calendar' => [ 'pick', 'Calendar', [ 'eUrf2zbFwuzAXtbJs1I8' => 'Intro Call (45 min)', '709qVi9A1w9vEmue5l75' => 'Discovery Call (30 min)' ] ],
 			'call' => [ 'text', 'Name of the call' ], 'length' => [ 'text', 'Length' ], 'desc' => [ 'area', 'Text' ], 'dash' => [ 'yes', 'Show the dashboards above the calendar' ],
 		] + $dash( 1, 'Bookings' ) + $dash( 2, 'Reporting' ) ],
-		'svc-hero'      => [ 'Service: top', 'service', [ 'label' => [ 'text', 'Small label (optional)' ] ] + $title + [ 'text' => [ 'area', 'Text (an empty row starts a new paragraph)' ], 'photo' => [ 'img', 'Photo' ], 'photo_pos' => [ 'text', 'Photo position, e.g. 50% 40%' ], 'photo_pos_m' => [ 'text', 'Photo position on phones' ] ] + $cta + $stats + [
+		'svc-hero'      => [ 'Service: top', 'service', $title + [ 'text' => [ 'area', 'Text (an empty row starts a new paragraph)' ], 'photo' => [ 'img', 'Photo' ], 'photo_pos' => [ 'text', 'Photo position, e.g. 50% 40%' ], 'photo_pos_m' => [ 'text', 'Photo position on phones' ] ] + $cta + $stats + [
 			'bar_label' => [ 'text', 'Name of the row below (screen readers)' ], 'bar' => [ 'list', 'Row below the photo', [ 'icon' => [ 'icon', 'Icon' ], 'bold' => [ 'text', 'Bold word' ], 'text' => [ 'text', 'Words' ] ] ],
 			'checks_title' => [ 'text', 'Checklist title' ], 'checks' => [ 'list', 'Checklist', [ 'title' => [ 'text', 'Title' ], 'text' => [ 'area', 'Text' ] ] ],
 		] ],
 		'svc-help'      => [ 'Service: how we help', 'service', $title + [ 'text' => [ 'area', 'Text' ], 'items' => [ 'list', 'Cards', [ 'icon' => [ 'icon', 'Icon' ], 'title' => [ 'text', 'Title' ], 'text' => [ 'area', 'Text' ] ] ] ] + $cta ],
 		'reviews'       => [ 'Client reviews', '', $title + [ 'page' => [ 'yes', 'Reviews page (no heading)' ] ], 'The reviews come from Reviews in the menu.' ],
 		'faq'           => [ 'FAQs', '', $title + [ 'mark' => [ 'img', 'Picture beside the questions (optional)' ] ] + $cta, 'The questions are in the FAQs box of this page (ACF).' ],
-		'case-hero'     => [ 'Case study: top', 'case', $title + [ 'label' => [ 'text', 'Small label' ], 'heading' => [ 'lines', 'Second heading' ], 'text' => [ 'area', 'Text (an empty row starts a new paragraph)' ] ] + $cta, 'The clinic, its numbers and photo are in the Case study box of this page (ACF).' ],
+		'case-hero'     => [ 'Case study: top', 'case', $title + [ 'heading' => [ 'lines', 'Second heading' ], 'text' => [ 'area', 'Text (an empty row starts a new paragraph)' ] ] + $cta, 'The clinic, its numbers and photo are in the Case study box of this page (ACF).' ],
 		'case-video'    => [ 'Case study: video', 'case', [ 'embed' => [ 'text', 'Video embed address' ], 'still' => [ 'img', 'Picture' ], 'still_pos' => [ 'text', 'Picture position' ], 'line' => [ 'text', 'First line' ], 'line2' => [ 'text', 'Second line' ], 'play_label' => [ 'text', 'Play button name (screen readers)' ], 'button' => [ 'text', 'Button text' ] ] ],
 		'case-list'     => [ 'Case studies: all', 'cases', $intro + $cta + [ 'note' => [ 'text', 'Small note' ] ], 'The clinics come from the Case Studies pages.' ],
 		'review-head'   => [ 'Reviews: top', 'reviews', $intro + $nums + $cta ],
 		'blog-list'     => [ 'Blog: list', 'blog', $intro + $nums + [ 'posts' => [ 'list', 'Posts', [ 'title' => [ 'text', 'Title' ], 'topic' => [ 'text', 'Topic' ], 'mins' => [ 'text', 'Minutes to read' ], 'link' => [ 'text', 'Link' ], 'photo' => [ 'img', 'Photo' ], 'photo_pos' => [ 'text', 'Photo position' ], 'icon' => [ 'icon', 'Icon' ] ] ] ] + $cta ],
 		'legal-head'    => [ 'Legal: top', 'legal', $intro + [ 'date' => [ 'text', 'Last updated line' ] ] ],
 		'legal-body'    => [ 'Legal: text', 'legal', [ 'label' => [ 'text', 'Page name (screen readers)' ], 'rows' => [ 'list', 'Rows', [ 'title' => [ 'text', 'Title' ], 'body' => [ 'rich', 'Text' ] ] ] ] ],
-		'cr-quote'      => [ 'Careers: quote', 'careers', [ 'label' => [ 'text', 'Small label' ], 'text' => [ 'area', 'Quote' ], 'name' => [ 'text', 'Name' ], 'role' => [ 'text', 'Role' ] ] ],
+		'cr-quote'      => [ 'Careers: quote', 'careers', [ 'photo' => [ 'img', 'Photo' ], 'text' => [ 'area', 'Quote' ], 'name' => [ 'text', 'Name' ], 'role' => [ 'text', 'Role' ] ] ],
+		'loc-list'      => [ 'Locations: list', 'careers', $title + [ 'places' => [ 'list', 'Places', [ 'name' => [ 'text', 'Name (as in Site settings, so the footer can link to it)' ], 'small' => [ 'text', 'Small line under it' ], 'text' => [ 'area', 'Text' ], 'link_text' => [ 'text', 'Link text' ], 'link_url' => [ 'text', 'Link' ] ] ] ] ],
 		'cr-text'       => [ 'Careers: how we work', 'careers', $title + [ 'text' => [ 'area', 'Text (an empty row starts a new paragraph)' ], 'big' => [ 'text', 'Large last line' ] ] ],
 		'cr-team'       => [ 'Careers: team quotes', 'careers', $title + [ 'items' => [ 'list', 'Quotes', [ 'name' => [ 'text', 'Name' ], 'role' => [ 'text', 'Role' ], 'text' => [ 'area', 'Quote' ] ] ] ] ],
 		'cr-next'       => [ 'Careers: invitation', 'careers', $title + [ 'text' => [ 'area', 'Text' ] ] + $cta ],
@@ -127,6 +132,7 @@ function dmc_block( $type, $set, $post_id ) {
 			static $nth = 0;
 			$d['nth'] = ++$nth > 1 ? "-$nth" : '';
 			break;
+		case 'loc-list': foreach ( $d['places'] as &$x ) $x['id'] = sanitize_title( $x['name'] ); break;  // the footer links to these
 		case 'cr-form': $d['options'] = array_map( fn( $l ) => [ 'name' => $l ], dmc_lines( $d['areas'] ) ); break;
 		case 'booking':
 			$d['book_url'] = esc_url( rest_url( 'dmc/v1/book' ) );

@@ -52,7 +52,8 @@ function dmc_links( $html ) {
 	$home = esc_url( home_url( '/' ) );
 	preg_match_all( '/\sid="([\w-]+)"/', $html, $m );
 	$ids  = array_flip( $m[1] );
-	$html = preg_replace_callback( '~href="' . preg_quote( $home, '~' ) . '#([\w-]+)"~', fn( $x ) => isset( $ids[ $x[1] ] ) ? 'href="#' . $x[1] . '"' : $x[0], $html );
+	$here = is_page() ? '|' . preg_quote( esc_url( get_permalink() ), '~' ) : '';
+	$html = preg_replace_callback( '~href="(?:' . preg_quote( $home, '~' ) . $here . ')#([\w-]+)"~', fn( $x ) => isset( $ids[ $x[1] ] ) ? 'href="#' . $x[1] . '"' : $x[0], $html );
 	return isset( $ids['hero'] ) ? str_replace( 'class="brand" href="' . $home . '"', 'class="brand" href="#main"', $html ) : $html;
 }
 
@@ -104,16 +105,17 @@ function dmc_header() {
 function dmc_footer() {
 	$ul  = fn( $loc, $name ) => '<nav aria-label="' . $name . '"><ul>' . implode( '', array_map( fn( $i ) => '<li>' . dmc_a( $i ) . ( $i[2] ? '<ul class="f-sub">' . implode( '', array_map( fn( $s ) => '<li>' . dmc_a( $s ) . '</li>', $i[2] ) ) . '</ul>' : '' ) . '</li>', dmc_menu( $loc ) ) ) . '</ul></nav>';
 	$soc = '';
-	foreach ( [ 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'x' => 'X' ] as $k => $n )
+	foreach ( [ 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'tiktok' => 'TikTok', 'x' => 'X' ] as $k => $n )
 		if ( $u = dmc_site( $k ) ) $soc .= '<li><a href="' . esc_url( $u ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( dmc_site( 'company' ) . " on $n" ) . '">' . dmc_ph( "$k-logo" ) . '</a></li>';
 	$ctry = array_filter( array_map( 'trim', explode( ',', dmc_site( 'countries' ) ) ) );
-	$ctry = $ctry ? '<ul class="f-ctry" aria-label="Countries"><li>' . implode( '</li><li>', array_map( 'esc_html', $ctry ) ) . '</li></ul>' : '';
+	$loc  = fn( $n, $t ) => '<a href="' . esc_url( home_url( '/locations/#' . sanitize_title( $n ) ) ) . '">' . esc_html( $t ) . '</a>';
+	$ctry = $ctry ? '<ul class="f-ctry" aria-label="Locations"><li>' . implode( '</li><li>', array_map( fn( $n ) => $loc( $n, $n ), $ctry ) ) . '</li></ul>' : '';
 	return '<div class="sbreak" aria-hidden="true"></div><footer class="foot"><div class="wrap f-g"><div>' . dmc_brand( ' aria-label="Dental Media Corp home"' ) . '<p class="f-tag">' . esc_html( dmc_site( 'tagline' ) ) . '</p>'
 		. ( $soc ? '<ul class="f-soc" aria-label="Follow us">' . $soc . '</ul>' : '' ) . '</div>'
 		. '<div class="f-cols">' . $ul( 'foot1', 'Services' ) . $ul( 'foot2', 'More services' ) . $ul( 'foot3', 'Company' ) . '</div>'
 		. '<div class="f-big"><form class="f-ask"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0" />'
 		. dmc_ph( 'envelope-simple f-ask-i' ) . dmc_ph( 'file-text f-ask-t' ) . '<textarea name="q" rows="1" placeholder="Write your query" aria-label="Your query"></textarea>'
 		. '<div class="f-ask-e" inert><div><input type="email" name="email" placeholder="Please enter your email" aria-label="Your email" autocomplete="email" /></div></div>'
-		. '<button class="f-ask-c" type="button" aria-label="Close the form">' . dmc_ph( 'caret-up' ) . '</button><button type="submit" aria-label="Send your query">' . dmc_ph( 'paper-plane-tilt', 'ph-fill' ) . '</button></form><div class="f-end"><div class="f-loc"><span>' . esc_html( dmc_site( 'city' ) ) . '</span>' . $ctry . '</div>' . dmc_cta( 'Book Now', '/#contact', 'light' ) . '</div></div></div>'
+		. '<button class="f-ask-c" type="button" aria-label="Close the form">' . dmc_ph( 'caret-up' ) . '</button><button type="submit" aria-label="Send your query">' . dmc_ph( 'paper-plane-tilt', 'ph-fill' ) . '</button></form><div class="f-end"><div class="f-loc">' . $loc( dmc_site( 'city' ), 'Headquarters: ' . dmc_site( 'city' ) ) . $ctry . '</div>' . dmc_cta( 'Book Now', '/#contact', 'light' ) . '</div></div></div>'
 		. '<div class="f-bot"><span>© ' . wp_date( 'Y' ) . ' ' . esc_html( dmc_site( 'company' ) ) . '</span><nav aria-label="Legal">' . implode( '', array_map( fn( $i ) => dmc_a( $i ), dmc_menu( 'legal' ) ) ) . '</nav></div></footer>';
 }

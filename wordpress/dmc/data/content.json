@@ -12,7 +12,7 @@
     "og_title": "Dental Marketing & Patient Acquisition System | Dental Media Corp",
     "og_desc": "The complete dental marketing team. We create the ads, film the videos, contact every lead, qualify each patient and book them into your schedule, so your team can focus on the patients who come in."
    },
-   "schema": "[\n  {\n    \"@type\": \"ProfessionalService\",\n    \"@id\": \"https://dentalmediacorp.com/#organization\",\n    \"name\": \"Dental Media Corp\",\n    \"url\": \"https://dentalmediacorp.com/\",\n    \"logo\": \"https://dentalmediacorp.com/wp-content/uploads/2026/05/8560fb8d-9590-4810-8738-efb10acfff81-1-e1778793175497.png\",\n    \"description\": \"The Complete Dental Marketing & Patient Acquisition System. We combine high-performing Google and Meta Ads, premium dental video production, and a dedicated human dental call centre to attract, qualify, and book high-value patients.\",\n    \"email\": \"brad@dentalmediacorp.com\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"addressLocality\": \"Calgary\",\n      \"addressRegion\": \"AB\",\n      \"addressCountry\": \"CA\"\n    },\n    \"areaServed\": [\n      {\n        \"@type\": \"Country\",\n        \"name\": \"Canada\"\n      },\n      {\n        \"@type\": \"Country\",\n        \"name\": \"United States\"\n      },\n      {\n        \"@type\": \"Country\",\n        \"name\": \"Australia\"\n      }\n    ],\n    \"sameAs\": [\n      \"https://www.facebook.com/share/1ArvYs9CUz/\",\n      \"https://www.instagram.com/dentalmediacorp/\",\n      \"https://www.youtube.com/@DentalMediaCorp\",\n      \"https://x.com/DentalMediaCorp\"\n    ]\n  },\n  {\n    \"@type\": \"WebSite\",\n    \"@id\": \"https://dentalmediacorp.com/#website\",\n    \"url\": \"https://dentalmediacorp.com/\",\n    \"name\": \"Dental Media Corp\",\n    \"publisher\": {\n      \"@id\": \"https://dentalmediacorp.com/#organization\"\n    },\n    \"inLanguage\": \"en-CA\"\n  }\n]",
+   "schema": "[\n  {\n    \"@type\": \"ProfessionalService\",\n    \"@id\": \"https://dentalmediacorp.com/#organization\",\n    \"name\": \"Dental Media Corp\",\n    \"url\": \"https://dentalmediacorp.com/\",\n    \"logo\": \"https://dentalmediacorp.com/wp-content/uploads/2026/05/8560fb8d-9590-4810-8738-efb10acfff81-1-e1778793175497.png\",\n    \"description\": \"The Complete Dental Marketing & Patient Acquisition System. We combine high-performing Google and Meta Ads, premium dental video production, and a dedicated human dental call centre to attract, qualify, and book high-value patients.\",\n    \"email\": \"brad@dentalmediacorp.com\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"addressLocality\": \"Calgary\",\n      \"addressRegion\": \"AB\",\n      \"addressCountry\": \"CA\"\n    },\n    \"areaServed\": [\n      {\n        \"@type\": \"Country\",\n        \"name\": \"Canada\"\n      },\n      {\n        \"@type\": \"Country\",\n        \"name\": \"United States\"\n      },\n      {\n        \"@type\": \"Country\",\n        \"name\": \"Australia\"\n      }\n    ],\n    \"sameAs\": [\n      \"https://www.facebook.com/p/Dental-Media-Corp-61578676050551/\",\n      \"https://www.instagram.com/dentalmediacorp/\",\n      \"https://www.youtube.com/@DentalMediaCorp\",\n      \"https://www.tiktok.com/@dentalmediacorp\",\n      \"https://x.com/DentalMediaCorp\"\n    ]\n  },\n  {\n    \"@type\": \"WebSite\",\n    \"@id\": \"https://dentalmediacorp.com/#website\",\n    \"url\": \"https://dentalmediacorp.com/\",\n    \"name\": \"Dental Media Corp\",\n    \"publisher\": {\n      \"@id\": \"https://dentalmediacorp.com/#organization\"\n    },\n    \"inLanguage\": \"en-CA\"\n  }\n]",
    "acf": {},
    "faqs": [
     {
@@ -367,7 +367,6 @@
     {
      "type": "svc-hero",
      "set": {
-      "label": "",
       "title": "Dental marketing that\nfills your *schedule.*",
       "text": "We create and run your Google and Meta ads, film inside your clinic, contact every lead and book qualified patients straight into your schedule.",
       "photo": "@assets/img/services/dental-marketing.webp",
@@ -536,7 +535,6 @@
     {
      "type": "svc-hero",
      "set": {
-      "label": "",
       "title": "More patients in your chair.\nLess work for your *front desk.*",
       "text": "Our dedicated in-house dental call centre handles patient inquiries, qualification, ongoing follow-up and appointment booking on behalf of your practice.\n\nWe act as an extension of your team, turning marketing inquiries into qualified appointments while your front desk focuses on patient care.",
       "photo": "@assets/img/svc/dental-call-centre-hero.webp",
@@ -701,7 +699,6 @@
     {
      "type": "svc-hero",
      "set": {
-      "label": "",
       "title": "Videos that make\npatients *trust you.*",
       "text": "We bring a professional production team to your practice, capturing your expertise, your team and real patient transformations to create emotionally compelling content that connects with prospective patients.\n\nFrom script development and creative direction to filming and editing, we handle the entire production process.",
       "photo": "@assets/img/services/video-production.webp",
@@ -869,7 +866,6 @@
     {
      "type": "svc-hero",
      "set": {
-      "label": "",
       "title": "Get found by patients\nsearching for the *treatments you offer.*",
       "text": "When prospective patients search for a dentist, explore treatment options or ask AI platforms for recommendations, your practice should be part of the conversation.\n\nWe help increase your visibility across Google Search, Google Maps and AI-powered search platforms, building a long-term patient acquisition strategy without relying solely on paid advertising.",
       "photo": "@assets/img/services/maps-seo.webp",
@@ -1034,7 +1030,6 @@
     {
      "type": "svc-hero",
      "set": {
-      "label": "",
       "title": "Websites that turn\nvisitors into *patients.*",
       "text": "Your website is often the first impression a prospective patient has of your practice. We design and build modern, patient-focused dental websites that establish trust, showcase your expertise and make booking an appointment easy.\n\nFrom custom design and copywriting to development and launch, we handle the entire process.",
       "photo": "@assets/img/svc/dental-website-design-clinic.webp",
@@ -1194,7 +1189,6 @@
     {
      "type": "svc-hero",
      "set": {
-      "label": "",
       "title": "More patients saying\nyes to *treatment.*",
       "text": "A successful consultation is about more than presenting a treatment plan. It’s about understanding the patient’s motivations, building trust and communicating the value of treatment.\n\nWe train your team to lead confident, patient-focused consultations that improve case acceptance and support practice growth.",
       "photo": "@assets/img/services/in-clinic-training.webp",
@@ -1359,7 +1353,6 @@
     {
      "type": "svc-hero",
      "set": {
-      "label": "",
       "title": "Your marketing investment.\nFull *transparency.*",
       "text": "Dental Connect is our proprietary patient acquisition and reporting platform, giving your practice complete visibility into the patient journey — from booked consultations to accepted treatment.\n\nKnow exactly what your marketing is generating, where opportunities exist and how your practice is performing.",
       "photo": "@assets/img/siteimages/dentalconnect-reporting-dashboard.webp",
@@ -1515,7 +1508,6 @@
     {
      "type": "svc-hero",
      "set": {
-      "label": "",
       "title": "Attract more dental implant patients.\nGrow your *implant practice.*",
       "text": "We create emotionally compelling dental implant campaigns that connect with patients looking for a permanent solution to missing teeth.\n\nFrom advertising and professional video production to patient qualification and appointment booking, we handle the entire patient acquisition journey.",
       "photo": "@assets/img/services/dental-implants.webp",
@@ -1666,7 +1658,6 @@
     {
      "type": "svc-hero",
      "set": {
-      "label": "",
       "title": "Grow your full-arch practice\nwith more *qualified patients.*",
       "text": "We understand what drives patients to seek full-arch treatment: difficulty eating the foods they love, ongoing dental pain, and the embarrassment and loss of confidence associated with missing or failing teeth.\n\nRather than advertising discounted pricing, we create emotionally compelling campaigns that connect with these patients and showcase the life-changing potential of full-arch treatment. From professional video production and targeted advertising to patient qualification and consultation booking, we handle the entire patient acquisition journey.",
       "photo": "@assets/img/services/full-arch.webp",
@@ -1822,7 +1813,6 @@
     {
      "type": "svc-hero",
      "set": {
-      "label": "",
       "title": "Attract more Invisalign patients.\nTransform *more smiles.*",
       "text": "A straighter smile is about more than appearance. It’s about confidence, self-esteem and feeling comfortable in everyday life.\n\nWe create emotionally compelling Invisalign campaigns that connect with these motivations, handling everything from advertising and video production to patient qualification and consultation booking.",
       "photo": "@assets/img/services/invisalign.webp",
@@ -1956,7 +1946,6 @@
     {
      "type": "svc-hero",
      "set": {
-      "label": "",
       "title": "Grow your patient base.\nBuild a thriving *dental practice.*",
       "text": "Whether you’re opening a new dental practice, looking to regain market share or simply wanting a more consistent flow of new patients, we build targeted marketing campaigns to support your growth.\n\nFrom advertising and professional video production to patient qualification and appointment booking, we handle the entire patient acquisition journey.",
       "photo": "@assets/img/services/general-dentistry.webp",
@@ -2099,7 +2088,6 @@
     {
      "type": "svc-hero",
      "set": {
-      "label": "",
       "title": "Multi-location dental\nmarketing for *DSOs.*",
       "text": "Every clinic in your group has its own market, its own schedule and its own growth goals. We plan and run your marketing location by location, under one strategy for the whole group.\n\nFrom advertising and professional video production to patient qualification and appointment booking, one team handles patient acquisition for every location.",
       "photo": "@assets/img/svc/dental-marketing-card.webp",
@@ -2216,7 +2204,6 @@
     {
      "type": "case-list",
      "set": {
-      "label": "Case Studies",
       "title": "Real clinics,\nreal *results.*",
       "text": "Dental clinics across Canada that handed us their marketing. We ran the ads, called the leads and booked the patients. Here is what came back.",
       "note": "Individual campaign examples. Results vary by clinic, market, and treatment offering.",
@@ -2264,7 +2251,6 @@
      "type": "case-hero",
      "set": {
       "title": "$97,000 in revenue\nfrom a *$5,000 ad spend.*",
-      "label": "The project",
       "heading": "A busy clinic that wanted\nmore *booked patients.*",
       "text": "West Grande Prairie Dental wanted more new patients without adding work for the front desk. We created the ads, filmed the videos, called every lead and booked qualified patients into their schedule. Their team just saw the patients who walked in.",
       "cta_text": "Book a strategy call",
@@ -2344,7 +2330,6 @@
      "type": "case-hero",
      "set": {
       "title": "$250,000 in revenue\nfrom a *$22,500 ad spend.*",
-      "label": "The project",
       "heading": "Implant patients,\nbooked *for the team.*",
       "text": "Riverbend Denture & Implant wanted more patients ready for dentures and implants. We ran the campaigns, contacted every enquiry and booked the right patients straight into their calendar, so the team could focus on treatment.",
       "cta_text": "Book a strategy call",
@@ -2424,7 +2409,6 @@
      "type": "case-hero",
      "set": {
       "title": "$161,000 in revenue\nfrom a *$13,000 ad spend.*",
-      "label": "The project",
       "heading": "A growing clinic\nin a *busy city.*",
       "text": "Smile Now wanted to stand out in a crowded Calgary market. We created ads people trust, followed up with every lead and booked qualified patients into their schedule. Their team just met the patients who came in.",
       "cta_text": "Book a strategy call",
@@ -2504,7 +2488,6 @@
      "type": "case-hero",
      "set": {
       "title": "$92,000 in revenue\nfrom a *$6,000 ad spend.*",
-      "label": "The project",
       "heading": "A friendly team that\nwanted *more patients.*",
       "text": "Wye Dental wanted a steady flow of new patients without chasing leads. We ran their ads, filmed their team, called every enquiry and booked patients into their schedule, so the team could do what it does best.",
       "cta_text": "Book a strategy call",
@@ -2584,7 +2567,6 @@
      "type": "case-hero",
      "set": {
       "title": "$72,000 in revenue\nfrom a *$6,000 ad spend.*",
-      "label": "The project",
       "heading": "Denture patients,\nready for *treatment.*",
       "text": "Modern Smiles wanted marketing that finally paid off. We created the ads, contacted every lead and booked patients ready for dentures into their schedule. Their team just welcomed the patients who walked in.",
       "cta_text": "Book a strategy call",
@@ -2646,7 +2628,6 @@
     {
      "type": "review-head",
      "set": {
-      "label": "Reviews",
       "title": "Real reviews from\n*real clinics.*",
       "text": "Dentists across Canada on what changed once we took over their marketing: the ads, the calls and the bookings, so their team could focus on patients.",
       "numbers": [
@@ -2703,7 +2684,6 @@
     {
      "type": "blog-list",
      "set": {
-      "label": "The Blog",
       "title": "Dental marketing,\nexplained *simply.*",
       "text": "Short, practical guides for dental clinics: how patients find you, what makes them trust you, and how more enquiries become booked patients.",
       "numbers": [
@@ -2835,7 +2815,6 @@
     {
      "type": "legal-head",
      "set": {
-      "label": "Legal",
       "title": "Privacy policy,\n*in plain words.*",
       "text": "What we collect when you use this website, why we need it, and how you stay in control of it.",
       "date": "Last updated: December 29, 2026",
@@ -2920,7 +2899,6 @@
     {
      "type": "legal-head",
      "set": {
-      "label": "Legal",
       "title": "Terms of use,\n*in plain words.*",
       "text": "The simple rules for using this website, and what you can expect from us.",
       "date": "Last updated: December 29, 2026",
@@ -3009,7 +2987,6 @@
     {
      "type": "svc-hero",
      "set": {
-      "label": "Careers",
       "title": "Big ambitions.\nBigger opportunities.\n*More than just a career.*",
       "text": "Build your future with Dental Media Corp. Be part of something extraordinary.\n\nWe’re looking for people who thrive on challenges and are driven to make an impact. People who want to grow, raise the standard and celebrate wins together.",
       "photo": "@assets/img/services/video-production.webp",
@@ -3044,7 +3021,7 @@
     {
      "type": "cr-quote",
      "set": {
-      "label": "A word from our CEO",
+      "photo": "@assets/img/team/brad-crewe.webp",
       "name": "Brad Crewe",
       "role": "CEO & Founder, Dental Media Corp",
       "text": "“I believe the best teams are built by people who support one another, push boundaries and continually raise the standard, not just for themselves, but for everyone around them. That’s the culture we’re building at DMC.”",
@@ -3201,6 +3178,166 @@
      }
     }
    ]
+  },
+  {
+   "file": "locations",
+   "path": "locations",
+   "title": "Locations",
+   "order": 24,
+   "template": "",
+   "seo": {
+    "title": "Dental Marketing in Canada, the U.S. & Australia | Dental Media Corp",
+    "desc": "Dental Media Corp is headquartered in Calgary, Alberta, and helps dental practices in Canada, the United States and Australia. See how we work where you are.",
+    "og_title": "Dental Marketing in Canada, the U.S. & Australia | Dental Media Corp",
+    "og_desc": "Dental Media Corp is headquartered in Calgary, Alberta, and helps dental practices in Canada, the United States and Australia. See how we work where you are."
+   },
+   "schema": "[\n  {\n    \"@type\": \"ProfessionalService\",\n    \"name\": \"Dental Media Corp\",\n    \"url\": \"https://dentalmediacorp.com/\",\n    \"image\": \"https://dentalmediacorp.com/assets/img/clients/smilenow-photo.webp\",\n    \"description\": \"Dental Media Corp is headquartered in Calgary, Alberta, and helps dental practices in Canada, the United States and Australia. See how we work where you are.\",\n    \"email\": \"brad@dentalmediacorp.com\",\n    \"address\": {\n      \"@type\": \"PostalAddress\",\n      \"addressLocality\": \"Calgary\",\n      \"addressRegion\": \"AB\",\n      \"addressCountry\": \"CA\"\n    },\n    \"areaServed\": [\n      {\n        \"@type\": \"Country\",\n        \"name\": \"Canada\"\n      },\n      {\n        \"@type\": \"Country\",\n        \"name\": \"United States\"\n      },\n      {\n        \"@type\": \"Country\",\n        \"name\": \"Australia\"\n      }\n    ]\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Locations\",\n        \"item\": \"https://dentalmediacorp.com/locations/\"\n      }\n    ]\n  }\n]",
+   "acf": {},
+   "faqs": [
+    {
+     "q": "Where is Dental Media Corp located?",
+     "a": "<p>Our headquarters are in Calgary, Alberta, Canada. We work with dental practices in Canada, the United States and Australia.</p>"
+    },
+    {
+     "q": "Do I need to be near Calgary to work with you?",
+     "a": "<p>No. Strategy calls are held online, and your campaigns, patient follow-up, appointment booking and reporting are all managed remotely. Your team can stay focused on patients.</p>"
+    },
+    {
+     "q": "Will our campaigns be built for our local market?",
+     "a": "<p>Yes. We look at your area, your competitors, the treatments you offer and your available appointment times, then plan your campaigns and budget around them.</p>"
+    },
+    {
+     "q": "Do you work with groups that have several locations?",
+     "a": "<p>Yes. We plan and run marketing for DSOs, group practices and owners with two or more clinics, with campaigns for each location and one view of performance across the group.</p>"
+    },
+    {
+     "q": "How do we get started?",
+     "a": "<p>Book a strategy call online and choose a time that suits you. We’ll talk about your practice, the patients you want to see more of and how we can help.</p>"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "svc-hero",
+     "set": {
+      "title": "Dental marketing in\nCanada, the U.S.\n*and Australia.*",
+      "text": "From our headquarters in Calgary, Alberta, we help dental practices in three countries attract new patients.\n\nWe create the ads, film the videos, contact every lead and book qualified patients into your schedule. Your team just sees the patients.",
+      "photo": "@assets/img/clients/smilenow-photo.webp",
+      "photo_pos": "42% 50%",
+      "photo_pos_m": "45% 50%",
+      "stats": [],
+      "bar_label": "Where we are and how we work",
+      "bar": [
+       {
+        "icon": "fill/map-pin",
+        "bold": "Calgary, Alberta",
+        "text": "Headquarters"
+       },
+       {
+        "icon": "fill/globe-hemisphere-west",
+        "bold": "Three countries",
+        "text": "Canada, U.S., Australia"
+       },
+       {
+        "icon": "fill/users-three",
+        "bold": "One team",
+        "text": "From first ad to booking"
+       }
+      ],
+      "checks_title": "",
+      "checks": [],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": ""
+     }
+    },
+    {
+     "type": "loc-list",
+     "set": {
+      "title": "Where we *work.*",
+      "places": [
+       {
+        "name": "Calgary, Alberta",
+        "small": "Headquarters",
+        "text": "Dental Media Corp is based in Calgary and led by CEO and founder Brad Crewe. Strategy, advertising, video, patient follow-up and reporting are handled by one team, so your practice always has one partner to talk to.",
+        "link_text": "Hear from our team",
+        "link_url": "/careers/"
+       },
+       {
+        "name": "Canada",
+        "small": "",
+        "text": "Dental and denture clinics across Canada have handed us their marketing, including Smile Now in Calgary and West Grande Prairie Dental. Our video team travels to practices to film original content, and we are PIPEDA compliant.",
+        "link_text": "Read the case studies",
+        "link_url": "/case-studies/"
+       },
+       {
+        "name": "United States",
+        "small": "",
+        "text": "Dental practices in the United States get the same complete service: campaigns built around the treatments you want to grow, follow-up from our in-house call centre and qualified patients booked into your schedule. We are HIPAA compliant.",
+        "link_text": "See how our dental marketing works",
+        "link_url": "/dental-marketing/"
+       },
+       {
+        "name": "Australia",
+        "small": "",
+        "text": "For practices in Australia, we plan campaigns around your local market, contact every lead and book qualified patients into your schedule. Your strategy call is online, and the booking calendar shows open times in your own time zone.",
+        "link_text": "Book a strategy call",
+        "link_url": "/#contact"
+       }
+      ],
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "svc-help",
+     "set": {
+      "title": "One complete service,\nwherever you *practise.*",
+      "text": "",
+      "items": [
+       {
+        "icon": "fill/megaphone",
+        "title": "Google and Meta ads",
+        "text": "Campaigns targeted to the communities around your practice and the treatments you want to grow."
+       },
+       {
+        "icon": "fill/film-slate",
+        "title": "Video production",
+        "text": "Original videos of your team, your clinic and your patients’ stories, planned, filmed and edited for you."
+       },
+       {
+        "icon": "fill/headset",
+        "title": "In-house call centre",
+        "text": "Our team contacts, qualifies and follows up with every lead, then books patients directly into your schedule."
+       },
+       {
+        "icon": "fill/magnifying-glass",
+        "title": "SEO and AI SEO",
+        "text": "Help local patients find your practice on Google, on Google Maps and in AI search."
+       },
+       {
+        "icon": "fill/layout",
+        "title": "Website design",
+        "text": "A fast, clear website that shows what makes your practice different and makes booking easy."
+       },
+       {
+        "icon": "fill/presentation-chart",
+        "title": "Reporting dashboard",
+        "text": "See booked consultations, attendance and accepted treatment in Dental Connect, wherever you are."
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "/#contact",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "faq",
+     "set": {
+      "title": "Working with us,\n*answered.*",
+      "mark": "",
+      "glow": ""
+     }
+    }
+   ]
   }
  ],
  "reviews": [
@@ -3332,7 +3469,9 @@
   "assets/img/svc/treatment-coordinator-training-card.webp": "A tablet showing a dental X-ray",
   "assets/img/svc/dental-reporting-dashboard-card.webp": "A tablet showing a rising chart",
   "assets/img/v5/patient-laugh.webp": "A patient laughing in the dental chair",
-  "assets/img/clients/riverbend-photo.webp": "A calm, modern clinic reception"
+  "assets/img/clients/riverbend-photo.webp": "A calm, modern clinic reception",
+  "assets/img/team/brad-crewe.webp": "Brad Crewe, CEO and founder of Dental Media Corp",
+  "assets/img/clients/smilenow-photo.webp": "The Peace Bridge and the downtown skyline in Calgary, Alberta"
  },
  "posts": [
   {

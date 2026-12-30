@@ -2764,6 +2764,12 @@
         display: flex;
         font-size: var(--fs-small);
       }
+      .f-loc a {
+        transition: color 0.3s;
+      }
+      .f-loc a:hover {
+        color: var(--acc);
+      }
       .f-ctry li + li {
         margin-left: 12px;
         padding-left: 12px;
@@ -4047,27 +4053,8 @@
         gap: 40px clamp(40px, calc(6 * var(--uvw)), 120px);
         align-items: start;
       }
-      /* the small label with a pink dot (row 1 and row 3) */
-      .eyb {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-size: var(--fs-small);
-        font-weight: 500;
-        color: var(--ink);
-      }
-      .eyb::before {
-        content: "";
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--acc-mid);
-      }
-      .svh-top .eyb {
-        margin-bottom: 22px;
-      }
       .svh-txt {
-        padding-top: calc(var(--fs-small) * 1.4 + 22px); /* level with the H1, under the label */
+        padding-top: 10px; /* level with the H1 */
       }
       /* the same as the home hero's subline (.h-side p): lead size, 1.45, grey */
       .svh-txt p {
@@ -4195,9 +4182,6 @@
         align-items: flex-end;
         justify-content: space-between;
         gap: 32px;
-      }
-      .help-hd .eyb {
-        margin-bottom: 20px;
       }
       .hp-g {
         display: grid;
@@ -4556,14 +4540,11 @@
         max-width: var(--max);
         margin-inline: auto;
       }
-      .rvh .eyb {
-        margin-bottom: 22px;
-      }
       .rvh .t-h1 {
         --fs-h1: clamp(38px, calc(4.2 * var(--uvw)), 68px);
       }
       .rvh-txt {
-        padding-top: calc(var(--fs-small) * 1.4 + 22px); /* level with the H1, as on the blog */
+        padding-top: 10px; /* level with the H1, as on the blog */
         font-size: var(--fs-lead);
         line-height: 1.45;
         color: var(--grey);
@@ -4863,7 +4844,6 @@
         <div class="wrap">
           <div class="rvh-in">
             <div>
-              <p class="eyb">Legal</p>
               <h1 class="t-h1" id="lg-title">
                 <span class="ln-m"><span>Privacy policy,</span></span>
                 <span class="ln-m"><span><span class="hl">in plain words.</span></span></span>
@@ -4905,9 +4885,10 @@
           <p class="f-tag">The complete dental marketing &amp; patient acquisition system.</p>
           <!-- Elementor: Social Icons widget (Phosphor logos, circle, hairline border). -->
           <ul class="f-soc" aria-label="Follow us">
-            <li><a href="https://www.facebook.com/share/1ArvYs9CUz/" target="_blank" rel="noopener" aria-label="Dental Media Corp on Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.facebook.com/p/Dental-Media-Corp-61578676050551/" target="_blank" rel="noopener" aria-label="Dental Media Corp on Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a></li>
             <li><a href="https://www.instagram.com/dentalmediacorp/" target="_blank" rel="noopener" aria-label="Dental Media Corp on Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i></a></li>
             <li><a href="https://www.youtube.com/@DentalMediaCorp" target="_blank" rel="noopener" aria-label="Dental Media Corp on YouTube"><i class="ph ph-youtube-logo" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.tiktok.com/@dentalmediacorp" target="_blank" rel="noopener" aria-label="Dental Media Corp on TikTok"><i class="ph ph-tiktok-logo" aria-hidden="true"></i></a></li>
             <li><a href="https://x.com/DentalMediaCorp" target="_blank" rel="noopener" aria-label="Dental Media Corp on X"><i class="ph ph-x-logo" aria-hidden="true"></i></a></li>
           </ul>
         </div>
@@ -4950,7 +4931,7 @@
             <button type="submit" aria-label="Send your query"><i class="ph-fill ph-paper-plane-tilt" aria-hidden="true"></i></button>
           </form>
           <div class="f-end">
-            <div class="f-loc"><span>Calgary, Alberta</span><ul class="f-ctry" aria-label="Countries"><li>Canada</li><li>United States</li><li>Australia</li></ul></div>
+            <div class="f-loc"><a href="locations.html#calgary-alberta">Headquarters: Calgary, Alberta</a><ul class="f-ctry" aria-label="Locations"><li><a href="locations.html#canada">Canada</a></li><li><a href="locations.html#united-states">United States</a></li><li><a href="locations.html#australia">Australia</a></li></ul></div>
             <a class="cta light" href="index.html#contact"><span class="cta-t">Book Now</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
           </div>
         </div>
@@ -5237,7 +5218,6 @@
         gsap
           .timeline()
           .from(".nav > *", { y: -16, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.07 }, 0)
-          .from(".rvh .eyb", { y: 14, opacity: 0, duration: 0.9, ease: "power3.out" }, 0.1)
           .from("#lg-title .ln-m > span", { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09 }, 0.15)
           .from([".rvh-txt", ".lg-d"], { y: 18, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.1 }, 0.4);
         gsap.set(".lg-r", { opacity: 0, y: 30 });

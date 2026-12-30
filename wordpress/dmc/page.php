@@ -20,4 +20,4 @@ if ( $editor || get_post_meta( get_the_ID(), '_elementor_edit_mode', true ) ) {
 	dmc_document( $html, $editor ? [ ...array_diff( [ 'careers', 'legal', 'blog', 'cases', 'reviews', 'case', 'service', 'service-checks', 'home' ], $own ), ...$own ] : $own, $editor );
 	return;
 }
-dmc_simple( '', get_the_title(), '', apply_filters( 'the_content', get_the_content() ) );
+dmc_simple( get_the_title(), '', apply_filters( 'the_content', get_the_content() ) );

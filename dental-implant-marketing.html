@@ -2877,6 +2877,12 @@
         display: flex;
         font-size: var(--fs-small);
       }
+      .f-loc a {
+        transition: color 0.3s;
+      }
+      .f-loc a:hover {
+        color: var(--acc);
+      }
       .f-ctry li + li {
         margin-left: 12px;
         padding-left: 12px;
@@ -4179,25 +4185,6 @@
           min-height: 360px;
         }
       }
-      /* the small label with a pink dot (row 1 and row 3) */
-      .eyb {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-size: var(--fs-small);
-        font-weight: 500;
-        color: var(--ink);
-      }
-      .eyb::before {
-        content: "";
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--acc-mid);
-      }
-      .svh-top .eyb {
-        margin-bottom: 22px;
-      }
       .svh-txt {
         max-width: 36em;
         margin-top: 28px;
@@ -4416,9 +4403,6 @@
         align-items: flex-end;
         justify-content: space-between;
         gap: 32px;
-      }
-      .help-hd .eyb {
-        margin-bottom: 20px;
       }
       /* the button sits level with the heading, the intro runs the full width under both (client) */
       @media (min-width: 900px) {
@@ -5312,9 +5296,10 @@
           <p class="f-tag">The complete dental marketing &amp; patient acquisition system.</p>
           <!-- Elementor: Social Icons widget (Phosphor logos, circle, hairline border). -->
           <ul class="f-soc" aria-label="Follow us">
-            <li><a href="https://www.facebook.com/share/1ArvYs9CUz/" target="_blank" rel="noopener" aria-label="Dental Media Corp on Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.facebook.com/p/Dental-Media-Corp-61578676050551/" target="_blank" rel="noopener" aria-label="Dental Media Corp on Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a></li>
             <li><a href="https://www.instagram.com/dentalmediacorp/" target="_blank" rel="noopener" aria-label="Dental Media Corp on Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i></a></li>
             <li><a href="https://www.youtube.com/@DentalMediaCorp" target="_blank" rel="noopener" aria-label="Dental Media Corp on YouTube"><i class="ph ph-youtube-logo" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.tiktok.com/@dentalmediacorp" target="_blank" rel="noopener" aria-label="Dental Media Corp on TikTok"><i class="ph ph-tiktok-logo" aria-hidden="true"></i></a></li>
             <li><a href="https://x.com/DentalMediaCorp" target="_blank" rel="noopener" aria-label="Dental Media Corp on X"><i class="ph ph-x-logo" aria-hidden="true"></i></a></li>
           </ul>
         </div>
@@ -5357,7 +5342,7 @@
             <button type="submit" aria-label="Send your query"><i class="ph-fill ph-paper-plane-tilt" aria-hidden="true"></i></button>
           </form>
           <div class="f-end">
-            <div class="f-loc"><span>Calgary, Alberta</span><ul class="f-ctry" aria-label="Countries"><li>Canada</li><li>United States</li><li>Australia</li></ul></div>
+            <div class="f-loc"><a href="locations.html#calgary-alberta">Headquarters: Calgary, Alberta</a><ul class="f-ctry" aria-label="Locations"><li><a href="locations.html#canada">Canada</a></li><li><a href="locations.html#united-states">United States</a></li><li><a href="locations.html#australia">Australia</a></li></ul></div>
             <a class="cta light" href="index.html#contact"><span class="cta-t">Book Now</span><span class="cta-i"><i class="ph ph-arrow-right" aria-hidden="true"></i><i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
           </div>
         </div>
