@@ -1,5 +1,5 @@
 <?php
-/* The section templates (sections/*.html) and the small language they are written in. The same render runs on the site
+/* The section templates (sections/*.html; the careers ones are DMC_TPL in blocks.php) and the small language they are written in. The same render runs on the site
    and inside the Elementor editor, so both always show the same thing.
    {{key}} text, {{@key}} attribute, {{&key}} rich text, {{h|hr|h2|spans key}} heading lines, {{ps key class}} paragraphs,
    {{img key|sizes|flags|attributes}}, {{icon key}}, {{url key}}, {{cta key light}}, {{arrows}}, {{#k}}..{{/k}}, {{^k}}..{{/k}}, {{> part}} */
@@ -14,7 +14,7 @@ function dmc_json( $file ) {
 function dmc_tree( $name ) {
 	static $c = [];
 	if ( isset( $c[ $name ] ) ) return $c[ $name ];
-	$src   = trim( file_get_contents( DMC_DIR . '/sections/' . $name . '.html' ) );
+	$src   = trim( DMC_TPL[ $name ] ?? file_get_contents( DMC_DIR . '/sections/' . $name . '.html' ) );
 	$parts = preg_split( '/\{\{(.*?)\}\}/s', $src, -1, PREG_SPLIT_DELIM_CAPTURE );
 	$stack = [ [ null, null, [] ] ];
 	foreach ( $parts as $i => $p ) {
@@ -91,6 +91,7 @@ function dmc_token( $arg, $ctx ) {
 		case 'cta':   return dmc_cta( dmc_get( $ctx, $key . '_text' ), dmc_get( $ctx, $key . '_url' ), trim( $x ) );
 		case 'spans': return implode( ' ', array_map( fn( $l ) => '<span>' . dmc_text( $l ) . '</span>', dmc_lines( $v ) ) );
 		case 'ps':
+			if ( '' === trim( (string) $v ) ) return '';
 			$c = trim( $x ) ?: ( $a[1] ?? '' );
 			$c = $c ? ' class="' . esc_attr( $c ) . '"' : '';
 			return implode( '', array_map( fn( $p ) => "<p$c>" . dmc_text( trim( $p ) ) . '</p>', preg_split( '/\R\s*\R/', trim( $v ) ) ) );

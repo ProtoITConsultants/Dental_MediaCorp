@@ -1,6 +1,6 @@
 <?php
 defined( 'ABSPATH' ) || exit;
-define( 'DMC_V', '1.1.2' );
+define( 'DMC_V', '1.2.0' );
 define( 'DMC_DIR', __DIR__ );
 
 /* Launch switch. Until "Go live" is pressed (Appearance > DMC setup) only signed-in administrators see this theme;

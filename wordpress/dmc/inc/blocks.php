@@ -2,6 +2,34 @@
 /* Every section of the site: its fields (they become the controls in Elementor) and the data it reads from ACF. */
 defined( 'ABSPATH' ) || exit;
 
+/* The careers page's own templates. They are here, not in sections/, because the live host lets us change the theme's files but not add new ones. */
+const DMC_TPL = [
+	'cr-quote' => <<<'H'
+<section class="cr-ceo" aria-label="{{@label}}"><div class="wrap"><figure class="cr-in"><p class="eyb">{{label}}</p><blockquote>{{text}}</blockquote><figcaption><b>{{name}}</b><span>{{role}}</span></figcaption></figure></div></section>
+H,
+	'cr-text'  => <<<'H'
+<section class="cr-std" aria-labelledby="std-title"><div class="wrap"><div class="cr-in"><h2 class="t-h2" id="std-title">{{h title}}</h2><div>{{ps text}}{{#big}}<p class="cr-big">{{big}}</p>{{/big}}</div></div></div></section>
+H,
+	'cr-team'  => <<<'H'
+<section class="cr-say" aria-labelledby="say-title"><div class="wrap"><div class="sh"><h2 class="t-h2" id="say-title">{{hr title}}</h2></div>
+<div class="cr-q cr-in">{{#items}}<figure><i class="ph-fill ph-quotes" aria-hidden="true"></i><blockquote>{{text}}</blockquote><figcaption><b>{{name}}</b><span>{{role}}</span></figcaption></figure>{{/items}}</div></div></section>
+H,
+	'cr-next'  => <<<'H'
+<section class="cr-next" aria-labelledby="next-title"><div class="wrap"><h2 class="t-h2" id="next-title">{{hr title}}</h2>{{ps text}}{{cta cta}}</div></section>
+H,
+	'cr-form'  => <<<'H'
+<section class="cr-join" aria-labelledby="join-title"><div class="wrap"><div class="cr-in" id="introduce"><div><h2 class="t-h2" id="join-title">{{h title}}</h2>{{ps text}}</div>
+<div class="cr-form"><form id="crForm" novalidate><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0" />
+<div class="bk-fields"><div class="field"><label for="cr-name">Full name *</label><input id="cr-name" name="name" type="text" autocomplete="name" maxlength="120" required aria-describedby="cr-name-e" /><span class="err" id="cr-name-e" aria-live="polite"></span></div>
+<div class="field"><label for="cr-email">Email *</label><input id="cr-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="cr-email-e" /><span class="err" id="cr-email-e" aria-live="polite"></span></div>
+<div class="field"><label for="cr-area">Where do you see yourself? *</label><select id="cr-area" name="area" required aria-describedby="cr-area-e"><option value="">Choose an area</option>{{#options}}<option>{{name}}</option>{{/options}}</select><span class="err" id="cr-area-e" aria-live="polite"></span></div>
+<div class="field"><label for="cr-link">LinkedIn or portfolio link</label><input id="cr-link" name="link" type="text" inputmode="url" autocomplete="url" maxlength="300" /></div>
+<div class="field full"><label for="cr-q">Tell us about yourself *</label><textarea id="cr-q" name="q" maxlength="2000" required aria-describedby="cr-q-e"></textarea><span class="err" id="cr-q-e" aria-live="polite"></span></div></div>
+<p class="cr-fail" role="alert"></p><button class="cta" type="submit"><span class="cta-t">{{button}}</span>{{arrows}}</button></form>
+<div class="cr-done" id="crDone" role="status" tabindex="-1" hidden><i class="ph-fill ph-check-circle" aria-hidden="true"></i><h3>{{done_title}}</h3><p>{{done_text}}</p></div></div></div></div></section>
+H,
+];
+
 /* field = key => [ type, label, extra ]; types: text, lines (one line per row, *accent*), area, rich, img, icon, yes, list, pick */
 function dmc_blocks() {
 	static $b;
@@ -35,7 +63,7 @@ function dmc_blocks() {
 			'calendar' => [ 'pick', 'Calendar', [ 'eUrf2zbFwuzAXtbJs1I8' => 'Intro Call (45 min)', '709qVi9A1w9vEmue5l75' => 'Discovery Call (30 min)' ] ],
 			'call' => [ 'text', 'Name of the call' ], 'length' => [ 'text', 'Length' ], 'desc' => [ 'area', 'Text' ], 'dash' => [ 'yes', 'Show the dashboards above the calendar' ],
 		] + $dash( 1, 'Bookings' ) + $dash( 2, 'Reporting' ) ],
-		'svc-hero'      => [ 'Service: top', 'service', $title + [ 'text' => [ 'area', 'Text (an empty row starts a new paragraph)' ], 'photo' => [ 'img', 'Photo' ], 'photo_pos' => [ 'text', 'Photo position, e.g. 50% 40%' ], 'photo_pos_m' => [ 'text', 'Photo position on phones' ] ] + $cta + $stats + [
+		'svc-hero'      => [ 'Service: top', 'service', [ 'label' => [ 'text', 'Small label (optional)' ] ] + $title + [ 'text' => [ 'area', 'Text (an empty row starts a new paragraph)' ], 'photo' => [ 'img', 'Photo' ], 'photo_pos' => [ 'text', 'Photo position, e.g. 50% 40%' ], 'photo_pos_m' => [ 'text', 'Photo position on phones' ] ] + $cta + $stats + [
 			'bar_label' => [ 'text', 'Name of the row below (screen readers)' ], 'bar' => [ 'list', 'Row below the photo', [ 'icon' => [ 'icon', 'Icon' ], 'bold' => [ 'text', 'Bold word' ], 'text' => [ 'text', 'Words' ] ] ],
 			'checks_title' => [ 'text', 'Checklist title' ], 'checks' => [ 'list', 'Checklist', [ 'title' => [ 'text', 'Title' ], 'text' => [ 'area', 'Text' ] ] ],
 		] ],
@@ -49,6 +77,11 @@ function dmc_blocks() {
 		'blog-list'     => [ 'Blog: list', 'blog', $intro + $nums + [ 'posts' => [ 'list', 'Posts', [ 'title' => [ 'text', 'Title' ], 'topic' => [ 'text', 'Topic' ], 'mins' => [ 'text', 'Minutes to read' ], 'link' => [ 'text', 'Link' ], 'photo' => [ 'img', 'Photo' ], 'photo_pos' => [ 'text', 'Photo position' ], 'icon' => [ 'icon', 'Icon' ] ] ] ] + $cta ],
 		'legal-head'    => [ 'Legal: top', 'legal', $intro + [ 'date' => [ 'text', 'Last updated line' ] ] ],
 		'legal-body'    => [ 'Legal: text', 'legal', [ 'label' => [ 'text', 'Page name (screen readers)' ], 'rows' => [ 'list', 'Rows', [ 'title' => [ 'text', 'Title' ], 'body' => [ 'rich', 'Text' ] ] ] ] ],
+		'cr-quote'      => [ 'Careers: quote', 'careers', [ 'label' => [ 'text', 'Small label' ], 'text' => [ 'area', 'Quote' ], 'name' => [ 'text', 'Name' ], 'role' => [ 'text', 'Role' ] ] ],
+		'cr-text'       => [ 'Careers: how we work', 'careers', $title + [ 'text' => [ 'area', 'Text (an empty row starts a new paragraph)' ], 'big' => [ 'text', 'Large last line' ] ] ],
+		'cr-team'       => [ 'Careers: team quotes', 'careers', $title + [ 'items' => [ 'list', 'Quotes', [ 'name' => [ 'text', 'Name' ], 'role' => [ 'text', 'Role' ], 'text' => [ 'area', 'Quote' ] ] ] ] ],
+		'cr-next'       => [ 'Careers: invitation', 'careers', $title + [ 'text' => [ 'area', 'Text' ] ] + $cta ],
+		'cr-form'       => [ 'Careers: form', 'careers', $title + [ 'text' => [ 'area', 'Text' ], 'areas' => [ 'lines', 'Areas to choose from (one per row)' ], 'button' => [ 'text', 'Button text' ], 'done_title' => [ 'text', 'After sending: title' ], 'done_text' => [ 'text', 'After sending: text' ] ], 'The form writes to Brad and saves the person in GoHighLevel with the tag “careers”.' ],
 	];
 	return $b;
 }
@@ -90,6 +123,11 @@ function dmc_block( $type, $set, $post_id ) {
 			$d['case'] = dmc_case( $post_id );
 			if ( $d['case']['spend_note'] ) $d['case']['spend_note'] = ' ' . $d['case']['spend_note'];
 			break;
+		case 'svc-help':  // a second one on the page gets its own ids
+			static $nth = 0;
+			$d['nth'] = ++$nth > 1 ? "-$nth" : '';
+			break;
+		case 'cr-form': $d['options'] = array_map( fn( $l ) => [ 'name' => $l ], dmc_lines( $d['areas'] ) ); break;
 		case 'booking':
 			$d['book_url'] = esc_url( rest_url( 'dmc/v1/book' ) );
 			$d['logo']     = esc_url( get_template_directory_uri() . '/assets/dmc-mark.png' );
@@ -176,7 +214,7 @@ function dmc_bundles( $blocks ) {
 	}
 	$r = array_keys( $r );
 	if ( in_array( 'home', $r, true ) ) $r = array_diff( $r, [ 'case' ] );  // the home page's sheet already has the calendar
-	if ( in_array( 'service-checks', $r, true ) ) $r = array_diff( $r, [ 'service' ] );
+	if ( array_intersect( [ 'service-checks', 'careers' ], $r ) ) $r = array_diff( $r, [ 'service' ] );  // both hold it already
 	return array_reverse( array_values( $r ) ) ?: [ 'legal' ];
 }
 

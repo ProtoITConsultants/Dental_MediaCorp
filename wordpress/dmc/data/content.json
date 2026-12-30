@@ -367,6 +367,7 @@
     {
      "type": "svc-hero",
      "set": {
+      "label": "",
       "title": "Dental marketing that\nfills your *schedule.*",
       "text": "We create and run your Google and Meta ads, film inside your clinic, contact every lead and book qualified patients straight into your schedule.",
       "photo": "@assets/img/services/dental-marketing.webp",
@@ -535,6 +536,7 @@
     {
      "type": "svc-hero",
      "set": {
+      "label": "",
       "title": "More patients in your chair.\nLess work for your *front desk.*",
       "text": "Our dedicated in-house dental call centre handles patient inquiries, qualification, ongoing follow-up and appointment booking on behalf of your practice.\n\nWe act as an extension of your team, turning marketing inquiries into qualified appointments while your front desk focuses on patient care.",
       "photo": "@assets/img/svc/dental-call-centre-hero.webp",
@@ -699,6 +701,7 @@
     {
      "type": "svc-hero",
      "set": {
+      "label": "",
       "title": "Videos that make\npatients *trust you.*",
       "text": "We bring a professional production team to your practice, capturing your expertise, your team and real patient transformations to create emotionally compelling content that connects with prospective patients.\n\nFrom script development and creative direction to filming and editing, we handle the entire production process.",
       "photo": "@assets/img/services/video-production.webp",
@@ -866,6 +869,7 @@
     {
      "type": "svc-hero",
      "set": {
+      "label": "",
       "title": "Get found by patients\nsearching for the *treatments you offer.*",
       "text": "When prospective patients search for a dentist, explore treatment options or ask AI platforms for recommendations, your practice should be part of the conversation.\n\nWe help increase your visibility across Google Search, Google Maps and AI-powered search platforms, building a long-term patient acquisition strategy without relying solely on paid advertising.",
       "photo": "@assets/img/services/maps-seo.webp",
@@ -1030,6 +1034,7 @@
     {
      "type": "svc-hero",
      "set": {
+      "label": "",
       "title": "Websites that turn\nvisitors into *patients.*",
       "text": "Your website is often the first impression a prospective patient has of your practice. We design and build modern, patient-focused dental websites that establish trust, showcase your expertise and make booking an appointment easy.\n\nFrom custom design and copywriting to development and launch, we handle the entire process.",
       "photo": "@assets/img/svc/dental-website-design-clinic.webp",
@@ -1189,6 +1194,7 @@
     {
      "type": "svc-hero",
      "set": {
+      "label": "",
       "title": "More patients saying\nyes to *treatment.*",
       "text": "A successful consultation is about more than presenting a treatment plan. It’s about understanding the patient’s motivations, building trust and communicating the value of treatment.\n\nWe train your team to lead confident, patient-focused consultations that improve case acceptance and support practice growth.",
       "photo": "@assets/img/services/in-clinic-training.webp",
@@ -1353,6 +1359,7 @@
     {
      "type": "svc-hero",
      "set": {
+      "label": "",
       "title": "Your marketing investment.\nFull *transparency.*",
       "text": "Dental Connect is our proprietary patient acquisition and reporting platform, giving your practice complete visibility into the patient journey — from booked consultations to accepted treatment.\n\nKnow exactly what your marketing is generating, where opportunities exist and how your practice is performing.",
       "photo": "@assets/img/siteimages/dentalconnect-reporting-dashboard.webp",
@@ -1508,6 +1515,7 @@
     {
      "type": "svc-hero",
      "set": {
+      "label": "",
       "title": "Attract more dental implant patients.\nGrow your *implant practice.*",
       "text": "We create emotionally compelling dental implant campaigns that connect with patients looking for a permanent solution to missing teeth.\n\nFrom advertising and professional video production to patient qualification and appointment booking, we handle the entire patient acquisition journey.",
       "photo": "@assets/img/services/dental-implants.webp",
@@ -1658,6 +1666,7 @@
     {
      "type": "svc-hero",
      "set": {
+      "label": "",
       "title": "Grow your full-arch practice\nwith more *qualified patients.*",
       "text": "We understand what drives patients to seek full-arch treatment: difficulty eating the foods they love, ongoing dental pain, and the embarrassment and loss of confidence associated with missing or failing teeth.\n\nRather than advertising discounted pricing, we create emotionally compelling campaigns that connect with these patients and showcase the life-changing potential of full-arch treatment. From professional video production and targeted advertising to patient qualification and consultation booking, we handle the entire patient acquisition journey.",
       "photo": "@assets/img/services/full-arch.webp",
@@ -1813,6 +1822,7 @@
     {
      "type": "svc-hero",
      "set": {
+      "label": "",
       "title": "Attract more Invisalign patients.\nTransform *more smiles.*",
       "text": "A straighter smile is about more than appearance. It’s about confidence, self-esteem and feeling comfortable in everyday life.\n\nWe create emotionally compelling Invisalign campaigns that connect with these motivations, handling everything from advertising and video production to patient qualification and consultation booking.",
       "photo": "@assets/img/services/invisalign.webp",
@@ -1946,6 +1956,7 @@
     {
      "type": "svc-hero",
      "set": {
+      "label": "",
       "title": "Grow your patient base.\nBuild a thriving *dental practice.*",
       "text": "Whether you’re opening a new dental practice, looking to regain market share or simply wanting a more consistent flow of new patients, we build targeted marketing campaigns to support your growth.\n\nFrom advertising and professional video production to patient qualification and appointment booking, we handle the entire patient acquisition journey.",
       "photo": "@assets/img/services/general-dentistry.webp",
@@ -2088,6 +2099,7 @@
     {
      "type": "svc-hero",
      "set": {
+      "label": "",
       "title": "Multi-location dental\nmarketing for *DSOs.*",
       "text": "Every clinic in your group has its own market, its own schedule and its own growth goals. We plan and run your marketing location by location, under one strategy for the whole group.\n\nFrom advertising and professional video production to patient qualification and appointment booking, one team handles patient acquisition for every location.",
       "photo": "@assets/img/svc/dental-marketing-card.webp",
@@ -2973,6 +2985,218 @@
         "body": "<p>Questions about these terms? Write to <a href=\"mailto:brad@dentalmediacorp.com\">brad@dentalmediacorp.com</a>.</p>"
        }
       ],
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "careers",
+   "path": "careers",
+   "title": "Careers",
+   "order": 23,
+   "template": "",
+   "seo": {
+    "title": "Careers at Dental Media Corp | Join Our Dental Marketing Team",
+    "desc": "Build your future with Dental Media Corp. Remote flexibility, career advancement and performance-based incentives for people who want to grow and make an impact.",
+    "og_title": "Careers at Dental Media Corp | Join Our Dental Marketing Team",
+    "og_desc": "Build your future with Dental Media Corp. Remote flexibility, career advancement and performance-based incentives for people who want to grow and make an impact."
+   },
+   "schema": "[\n  {\n    \"@type\": \"WebPage\",\n    \"name\": \"Careers at Dental Media Corp\",\n    \"url\": \"https://dentalmediacorp.com/careers/\",\n    \"description\": \"Build your future with Dental Media Corp. Remote flexibility, career advancement and performance-based incentives for people who want to grow and make an impact.\",\n    \"isPartOf\": {\n      \"@type\": \"WebSite\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\"\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Careers\",\n        \"item\": \"https://dentalmediacorp.com/careers/\"\n      }\n    ]\n  }\n]",
+   "acf": {},
+   "faqs": [],
+   "blocks": [
+    {
+     "type": "svc-hero",
+     "set": {
+      "label": "Careers",
+      "title": "Big ambitions.\nBigger opportunities.\n*More than just a career.*",
+      "text": "Build your future with Dental Media Corp. Be part of something extraordinary.\n\nWe’re looking for people who thrive on challenges and are driven to make an impact. People who want to grow, raise the standard and celebrate wins together.",
+      "photo": "@assets/img/services/video-production.webp",
+      "photo_pos": "60% 45%",
+      "photo_pos_m": "60% 45%",
+      "stats": [],
+      "bar_label": "What we offer",
+      "bar": [
+       {
+        "icon": "fill/globe-hemisphere-west",
+        "bold": "Remote",
+        "text": "Flexibility"
+       },
+       {
+        "icon": "fill/trend-up",
+        "bold": "Career",
+        "text": "Advancement"
+       },
+       {
+        "icon": "fill/trophy",
+        "bold": "Performance-Based",
+        "text": "Incentives"
+       }
+      ],
+      "checks_title": "",
+      "checks": [],
+      "cta_text": "Join the team redefining dental marketing",
+      "cta_url": "#introduce",
+      "glow": ""
+     }
+    },
+    {
+     "type": "cr-quote",
+     "set": {
+      "label": "A word from our CEO",
+      "name": "Brad Crewe",
+      "role": "CEO & Founder, Dental Media Corp",
+      "text": "“I believe the best teams are built by people who support one another, push boundaries and continually raise the standard, not just for themselves, but for everyone around them. That’s the culture we’re building at DMC.”",
+      "glow": ""
+     }
+    },
+    {
+     "type": "svc-help",
+     "set": {
+      "title": "Find your place\nat *DMC.*",
+      "text": "",
+      "items": [
+       {
+        "icon": "fill/film-slate",
+        "title": "Creative & Content",
+        "text": "Videographers, video editors, designers, copywriters and creative strategists who want to create work that doesn’t just look incredible but delivers meaningful results."
+       },
+       {
+        "icon": "fill/chart-line-up",
+        "title": "Performance Marketing",
+        "text": "Media buyers, digital strategists and analytical thinkers who love solving problems, testing new ideas and turning data into measurable growth."
+       },
+       {
+        "icon": "fill/headset",
+        "title": "Patient Acquisition",
+        "text": "Dental professionals, appointment setters and exceptional communicators who want to help patients take the first step toward transforming their smiles."
+       },
+       {
+        "icon": "fill/cpu",
+        "title": "Technology & Innovation",
+        "text": "Developers, automation specialists and forward-thinking problem-solvers who want to build smarter systems and shape the future of dental marketing."
+       },
+       {
+        "icon": "fill/magnifying-glass",
+        "title": "SEO & Web Development",
+        "text": "Technical specialists, website designers and search strategists who understand how to turn digital experiences into real business opportunities."
+       },
+       {
+        "icon": "fill/handshake",
+        "title": "Client Success & Leadership",
+        "text": "Relationship builders, strategic thinkers and natural leaders who take pride in delivering exceptional experiences and helping others succeed."
+       }
+      ],
+      "cta_text": "",
+      "cta_url": "",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "svc-help",
+     "set": {
+      "title": "Be part of\nsomething *bigger.*",
+      "text": "As DMC expands, so does the opportunity to develop new skills, take on greater responsibilities and step into leadership. Be part of a company that’s as ambitious about your future as you are.",
+      "items": [
+       {
+        "icon": "fill/users-three",
+        "title": "Work with talented people.",
+        "text": "Surround yourself with people who are passionate about what they do, challenge conventional thinking and genuinely want to see each other succeed."
+       },
+       {
+        "icon": "fill/globe-hemisphere-west",
+        "title": "Remote flexibility.",
+        "text": "Build your career from wherever you do your best work. We embrace remote opportunities, giving talented people the flexibility to grow professionally without being tied to a traditional office."
+       },
+       {
+        "icon": "fill/trophy",
+        "title": "Performance-based incentives.",
+        "text": "Be recognized for your contribution. Through performance-based incentives and opportunities for advancement, we believe in rewarding those who go above and beyond, take ownership and consistently raise the standard."
+       },
+       {
+        "icon": "fill/chart-bar",
+        "title": "Make a measurable impact.",
+        "text": "Your work doesn’t disappear into a monthly report. You’ll see how your contributions help dental practices grow and connect patients with the care they need."
+       },
+       {
+        "icon": "fill/lightbulb",
+        "title": "Bring your ideas to life.",
+        "text": "We value initiative, creativity and fresh perspectives. Great ideas can come from anywhere, and we want people who aren’t afraid to share them."
+       },
+       {
+        "icon": "fill/sparkle",
+        "title": "Embrace the future.",
+        "text": "From artificial intelligence and automation to advanced marketing strategies and proprietary software, we’re constantly exploring better ways to do what we do."
+       }
+      ],
+      "cta_text": "",
+      "cta_url": "",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "cr-text",
+     "set": {
+      "title": "High standards.\nGood people.\n*Big ambitions.*",
+      "text": "We take our work seriously, but we believe the best results come from a team that enjoys working together.\n\nWe value accountability without micromanagement, collaboration without ego, and ambition without sacrificing respect for one another.",
+      "big": "When our people grow, our company grows.",
+      "glow": ""
+     }
+    },
+    {
+     "type": "cr-team",
+     "set": {
+      "title": "What our team says\n*about working at DMC.*",
+      "items": [
+       {
+        "name": "Jackie R.",
+        "role": "Client Success Manager",
+        "text": "Coming to DMC was a night-and-day difference from my previous experience. From the beginning, I felt welcomed and supported by the entire team. It’s an environment where I’ve been able to grow professionally, and I’m excited about what comes next."
+       },
+       {
+        "name": "Olivia M.",
+        "role": "Operations Team",
+        "text": "I’m incredibly proud of what we’ve accomplished together. Being involved in important decisions and seeing the company evolve has been one of the most rewarding parts of my role. I’m excited to continue being part of DMC’s growth."
+       },
+       {
+        "name": "Manuel C.",
+        "role": "Dental Appointment Setter",
+        "text": "The difference between when I started and where the company is today is incredible. The technology, systems and quality of our day-to-day work have improved dramatically. I’m proud to have been part of that progress and excited about the opportunities ahead."
+       },
+       {
+        "name": "Natalie S.",
+        "role": "Dental Appointment Setter",
+        "text": "One of my favourite things about working at DMC is that our ideas are genuinely listened to. We’ve suggested improvements and actually seen them implemented. It’s exciting to be part of a company that’s constantly evolving and gives you the opportunity to grow alongside it."
+       },
+       {
+        "name": "Alex T.",
+        "role": "Sales & Training Coordinator",
+        "text": "Working at DMC has challenged me to step up my game and develop new skills. The leadership team encourages me to find my own approach while giving me the guidance I need to improve. It’s an environment where you’re constantly learning and becoming better at what you do."
+       }
+      ],
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "cr-next",
+     "set": {
+      "title": "Your next chapter\n*starts here.*",
+      "text": "We’re always interested in meeting exceptional people. Tell us a little about yourself, your experience, what you’re passionate about and where you’d like to take your career.",
+      "cta_text": "Introduce Yourself",
+      "cta_url": "#introduce",
+      "glow": ""
+     }
+    },
+    {
+     "type": "cr-form",
+     "set": {
+      "title": "Let’s build something\n*extraordinary.*",
+      "text": "The future of dental marketing is being built right now. Come be part of it.",
+      "areas": "Creative & Content\nPerformance Marketing\nPatient Acquisition\nTechnology & Innovation\nSEO & Web Development\nClient Success & Leadership",
+      "button": "Join the DMC Team",
+      "done_title": "Thanks for introducing yourself",
+      "done_text": "Your message is on its way to our team.",
       "glow": ""
      }
     }

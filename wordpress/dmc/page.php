@@ -17,7 +17,7 @@ if ( $editor || get_post_meta( get_the_ID(), '_elementor_edit_mode', true ) ) {
 	$html = ob_get_clean();
 	$own  = dmc_bundles( array_filter( array_map( fn( $t ) => str_contains( $html, "dmc-$t" ) ? [ $t, [] ] : null, array_keys( dmc_blocks() ) ) ) );
 	$own  = $own && [ 'legal' ] !== $own ? $own : [ 'service' ];
-	dmc_document( $html, $editor ? [ ...array_diff( [ 'legal', 'blog', 'cases', 'reviews', 'case', 'service', 'service-checks', 'home' ], $own ), ...$own ] : $own, $editor );
+	dmc_document( $html, $editor ? [ ...array_diff( [ 'careers', 'legal', 'blog', 'cases', 'reviews', 'case', 'service', 'service-checks', 'home' ], $own ), ...$own ] : $own, $editor );
 	return;
 }
 dmc_simple( '', get_the_title(), '', apply_filters( 'the_content', get_the_content() ) );

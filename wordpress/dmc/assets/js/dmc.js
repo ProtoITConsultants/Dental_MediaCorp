@@ -1093,8 +1093,8 @@ if (has("#svc-title")) {
 tl.from("#svc-title .ln-m > span", { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09 }, 0.15)
 .from(".svh-txt p", { y: 18, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.1 }, 0.4)
 .from(".svb", { y: 60, opacity: 0, duration: 1.3, ease: "expo.out" }, 0.45)
-.from(".svb-img img", { scale: 1.25, duration: 1.8, ease: "expo.out" }, 0.45)
-.from(".svb-tab", { y: 16, opacity: 0, duration: 0.9, ease: "power3.out" }, 1);
+.from(".svb-img img", { scale: 1.25, duration: 1.8, ease: "expo.out" }, 0.45);
+if (has(".svb-tab")) tl.from(".svb-tab", { y: 16, opacity: 0, duration: 0.9, ease: "power3.out" }, 1);
 if (has(".svs-bar")) tl.from(".svh .svs-bar", { y: 30, opacity: 0, duration: 1.1, ease: "expo.out" }, 0.8);
 } else if (has("#case-title")) {
 tl.from(".svb", { y: 60, opacity: 0, duration: 1.3, ease: "expo.out" }, 0.25)
@@ -1122,6 +1122,11 @@ ScrollTrigger.batch(sel, { start, once: true, onEnter: (b) => gsap.to(b, { opaci
 };
 if (has(".svs")) gsap.from(".svs > div:last-child > *", { y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".svs", "top 86%") });
 if (has(".help-hd")) gsap.from([".help-hd .svs-p", ".help-hd .cta"], { y: 16, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1, scrollTrigger: st(".help-hd", "top 88%") });
+if (has(".cr-ceo")) gsap.from(".cr-ceo figure", { y: 60, opacity: 0, duration: 1.3, ease: "expo.out", scrollTrigger: st(".cr-ceo", "top 85%") });
+if (has(".cr-std")) gsap.from(".cr-std p", { y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".cr-std", "top 80%") });
+if (has(".cr-next")) gsap.from([".cr-next p", ".cr-next .cta"], { y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".cr-next", "top 80%") });
+batch(".cr-q figure", 50, { duration: 1.1, ease: "expo.out", stagger: 0.1, clearProps: "opacity,transform" }, "top 94%");
+if (has(".cr-join")) gsap.from([".cr-join .cr-in > div > p", ".cr-form"], { y: 50, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.1, scrollTrigger: st(".cr-join", "top 82%") });
 batch(".hp", 50, { duration: 1.1, ease: "expo.out", stagger: 0.08, clearProps: "opacity,transform" }, "top 94%");
 if (has(".cso")) gsap.from([".cso .eyb", ".cso-r > *"], { y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".cso", "top 86%") });
 if (has(".vt-box")) {
@@ -1244,6 +1249,60 @@ const ro = new ResizeObserver((es) => es.forEach((e) => (e.target === g ? fit() 
 ro.observe(g);
 cards.forEach((c) => ro.observe(c));
 if (document.fonts) document.fonts.ready.then(() => (fit(), cards.forEach(cut)));
+})();
+(() => {
+if (!document.getElementById("crForm")) return;
+const f = document.getElementById("crForm"),
+done = document.getElementById("crDone"),
+fail = f.querySelector(".cr-fail"),
+btn = f.querySelector("button[type=submit]"),
+label = btn.querySelector(".cta-t"),
+name = label.textContent;
+const API = (window.DMC && DMC.query) || "/wp-json/dmc/v1/query";
+const v = (k) => f.elements[k].value.trim();
+const RULES = {
+name: () => v("name").length < 2 && "Please enter your name.",
+email: () => !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email")) && "Please enter a valid email address.",
+area: () => !v("area") && "Please choose an area.",
+q: () => !v("q") && "Please tell us a little about yourself.",
+};
+const mark = (k, msg) => {
+const box = f.elements[k].closest(".field");
+box.classList.toggle("bad", !!msg);
+box.querySelector(".err").textContent = msg || "";
+msg ? f.elements[k].setAttribute("aria-invalid", "true") : f.elements[k].removeAttribute("aria-invalid");
+};
+Object.keys(RULES).forEach((k) => f.elements[k].addEventListener("input", () => mark(k, "")));
+f.addEventListener("submit", async (e) => {
+e.preventDefault();
+if (btn.disabled) return;
+fail.textContent = "";
+const bad = Object.keys(RULES).filter((k) => {
+const msg = RULES[k]();
+mark(k, msg);
+return msg;
+});
+if (bad.length) return f.elements[bad[0]].focus();
+btn.disabled = true;
+label.textContent = "Sending";
+try {
+const r = await fetch(API, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ name: v("name"), email: v("email"), area: v("area"), link: v("link"), q: v("q"), website: f.elements.website.value, page: location.pathname }),
+});
+const d = await r.json().catch(() => ({}));
+if (!r.ok || !d.ok) throw new Error(d.error || "");
+f.hidden = true;
+done.hidden = false;
+done.focus({ preventScroll: true });
+} catch (err) {
+fail.textContent = err.message && err.message !== "Failed to fetch" ? err.message : "Couldn't send right now. Please try again.";
+} finally {
+btn.disabled = false;
+label.textContent = name;
+}
+});
 })();
 {
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

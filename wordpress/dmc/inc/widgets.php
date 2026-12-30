@@ -86,6 +86,11 @@ class DMC_W_review_head extends DMC_Widget { const T = 'review-head'; }
 class DMC_W_blog_list extends DMC_Widget { const T = 'blog-list'; }
 class DMC_W_legal_head extends DMC_Widget { const T = 'legal-head'; }
 class DMC_W_legal_body extends DMC_Widget { const T = 'legal-body'; }
+class DMC_W_cr_quote extends DMC_Widget { const T = 'cr-quote'; }
+class DMC_W_cr_text extends DMC_Widget { const T = 'cr-text'; }
+class DMC_W_cr_team extends DMC_Widget { const T = 'cr-team'; }
+class DMC_W_cr_next extends DMC_Widget { const T = 'cr-next'; }
+class DMC_W_cr_form extends DMC_Widget { const T = 'cr-form'; }
 
 function dmc_register_widgets( $m ) {
 	foreach ( array_keys( dmc_blocks() ) as $t ) {

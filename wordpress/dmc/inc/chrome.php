@@ -13,7 +13,7 @@ function dmc_menu_defaults() {
 		'main'     => [ 'Header: links', [ [ 'DMC Method', '/#dmc' ], [ 'Case Studies', '/case-studies/' ], [ 'Reviews', '/reviews/' ], [ 'FAQ', '/#faq' ], [ 'Blog', '/blog/' ] ] ],
 		'foot1'    => [ 'Footer: services', [ $svc[0], [ 'Call Centre', '/dental-call-centre/' ], [ 'Video Marketing', '/dental-video-marketing/' ] ] ],
 		'foot2'    => [ 'Footer: more services', [ [ 'SEO & AI SEO', '/dental-seo/' ], [ 'Website Design', '/dental-website-design/' ], [ 'Consultation Training', '/treatment-coordinator-training/' ] ] ],
-		'foot3'    => [ 'Footer: company', [ [ 'Case Studies', '/case-studies/' ], [ 'The DMC Method', '/#dmc' ], [ 'FAQ', '/#faq' ], [ 'Blog', '/blog/' ] ] ],
+		'foot3'    => [ 'Footer: company', [ [ 'Case Studies', '/case-studies/' ], [ 'The DMC Method', '/#dmc' ], [ 'FAQ', '/#faq' ], [ 'Blog', '/blog/' ], [ 'Careers', '/careers/' ] ] ],
 		'legal'    => [ 'Footer: legal', [ [ 'Terms of Use', '/terms-of-service/' ], [ 'Privacy Policy', '/privacy-policy/' ] ] ],
 	];
 }
@@ -89,6 +89,9 @@ function dmc_header() {
 		if ( $i === $last ) $blog = dmc_a( $l, trim( "nav-txt $cur" ) );
 		else $main .= dmc_a( $l, $cur );
 	}
+	// the footer's company links that the bar has no room for (Careers) close the phone menu's list
+	$in = array_column( $links, 1 );
+	foreach ( dmc_menu( 'foot3' ) as $l ) if ( ! in_array( $l[1], $in, true ) ) $mmain .= '<li>' . dmc_a( $l ) . '</li>';
 	$call = esc_url( home_url( '/#contact' ) );
 	return '<header class="top" id="top"><nav class="nav" aria-label="Primary">' . dmc_brand( ' aria-label="Dental Media Corp home"' )
 		. '<div class="menu"><div class="dd"><a class="dd-t' . ( dmc_is_section( 'services' ) ? ' is-cur' : '' ) . '" href="' . esc_url( home_url( '/#services' ) ) . '" aria-haspopup="true">Services ' . dmc_ph( 'caret-down' ) . '</a><div class="dd-m" aria-label="Services">' . $svc . '</div></div>' . $main . '</div>'

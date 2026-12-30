@@ -26,7 +26,8 @@ function dmc_css( $bundles, $html ) {
 	$c = '';
 	foreach ( [ [ 'Satoshi', 400, 'normal', 'satoshi-400' ], [ 'Satoshi', 500, 'normal', 'satoshi-500' ], [ 'Satoshi', 700, 'normal', 'satoshi-700' ], [ 'Instrument Serif', 400, 'italic', 'iserif-italic' ] ] as $f )
 		$c .= "@font-face{font-family:\"$f[0]\";font-weight:$f[1];font-style:$f[2];font-display:swap;src:url($u/fonts/$f[3].woff2) format(\"woff2\")}";
-	foreach ( $bundles as $b ) $c .= file_get_contents( DMC_DIR . "/assets/css/$b.css" );
+	// the careers page's sheet is style.css below its header (the live host can't take new files)
+	foreach ( $bundles as $b ) $c .= 'careers' === $b ? preg_replace( '~^/\*.*?\*/\s*~s', '', file_get_contents( DMC_DIR . '/style.css' ) ) : file_get_contents( DMC_DIR . "/assets/css/$b.css" );
 	$c = str_replace( '%PRE%', "$u/img/v11/mark-pre.webp", $c );
 	// only the icons this page shows, plus the ones the scripts put in
 	preg_match_all( '/\bph(?:-(fill|bold))? ph-([a-z-]+)/', $html, $m, PREG_SET_ORDER );

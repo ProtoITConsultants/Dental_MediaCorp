@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light only" />
-<title>New inquiry from your website</title>
+<title>{{title}}</title>
 <style>
   @media (max-width: 520px) {
     .px { padding-left: 24px !important; padding-right: 24px !important; }
@@ -25,19 +25,19 @@
         <span style="display:block;margin-top:2px;font-size:10px;line-height:1.2;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#bfe6dc;">Dental marketing</span>
       </span>
       <div class="h1" style="margin-top:44px;font-size:36px;line-height:1.12;font-weight:700;letter-spacing:-0.035em;color:#ffffff;">
-        You have a new inquiry<br />
+        {{top}}<br />
         <span style="font-family:'Instrument Serif', Georgia, 'Times New Roman', serif;font-style:italic;font-weight:400;font-size:1.1em;letter-spacing:-0.01em;color:#bfe6dc;">{{head}}</span>
       </div>
       <div style="width:44px;height:3px;margin-top:22px;background:#ff9fc4;border-radius:3px;font-size:0;line-height:0;">&nbsp;</div>
     </td></tr>
 
     <tr><td class="px" style="padding:36px 40px 0;">
-      <div style="font-size:14px;font-weight:500;color:#1b7f73;">Their message</div>
+      <div style="font-size:14px;font-weight:500;color:#1b7f73;">{{what}}</div>
       <div style="margin-top:12px;padding:22px 24px;background:#f7f7f7;border-radius:20px;font-size:17px;line-height:1.6;color:#0d1312;word-break:break-word;">{{q}}</div>
     </td></tr>
 
     <tr><td class="px" style="padding:20px 40px 0;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{{rows}}
       <tr>
         <td style="padding:14px 16px 14px 0;font-size:14px;color:#6f7b78;vertical-align:top;white-space:nowrap;border-bottom:1px solid #e3e8e5;">Email</td>
         <td align="right" style="padding:14px 0;font-size:15px;line-height:1.4;font-weight:500;color:#0d1312;word-break:break-word;border-bottom:1px solid #e3e8e5;"><a href="mailto:{{email}}" style="color:#1b7f73;text-decoration:none;">{{email}}</a></td>
@@ -56,7 +56,7 @@
     <tr><td class="px" align="center" style="padding:28px 40px 12px;">
       <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
         <td bgcolor="#0d1312" style="background:#0d1312;border-radius:999px;padding:7px 7px 7px 28px;">
-          <a href="{{reply}}" style="display:block;color:#ffffff;text-decoration:none;font-size:16px;font-weight:500;line-height:44px;white-space:nowrap;">Reply to this inquiry<span style="display:inline-block;width:44px;height:44px;margin-left:20px;border-radius:50%;background:#ff9fc4;color:#0d1312;font-size:20px;line-height:44px;text-align:center;vertical-align:top;">&rarr;</span></a>
+          <a href="{{reply}}" style="display:block;color:#ffffff;text-decoration:none;font-size:16px;font-weight:500;line-height:44px;white-space:nowrap;">{{button}}<span style="display:inline-block;width:44px;height:44px;margin-left:20px;border-radius:50%;background:#ff9fc4;color:#0d1312;font-size:20px;line-height:44px;text-align:center;vertical-align:top;">&rarr;</span></a>
         </td>
       </tr></table>
     </td></tr>

@@ -44,6 +44,9 @@ core = "\n".join(home[:next(k for k, l in enumerate(home) if "const goTo" in l)]
 ask = rd(os.path.join(ROOT, "assets/js/f-ask.js"))
 ask = re.sub(r"// Live Server.*?\nconst API = .*?;\n", 'const API = (window.DMC && DMC.query) || "/wp-json/dmc/v1/query";\n', ask, flags=re.S)
 assert "localhost" not in ask
+career = inline("careers")[-1]
+career = re.sub(r"const API = .*?;\n", 'const API = (window.DMC && DMC.query) || "/wp-json/dmc/v1/query";\n', career, count=1).replace("(() => {\n", '(() => {\nif (!document.getElementById("crForm")) return;\n', 1)
+assert "localhost" not in career and "crForm" in career
 ch = "\n".join
 JS = f"""/* Dental Media Corp: every page's behaviour in one cached file. Each block runs only when its section is on the page.
    Assembled by wordpress/build_assets.py from the static pages; edit there. */
@@ -112,8 +115,8 @@ JS = f"""/* Dental Media Corp: every page's behaviour in one cached file. Each b
             tl.from("#svc-title .ln-m > span", {{ yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.09 }}, 0.15)
               .from(".svh-txt p", {{ y: 18, opacity: 0, duration: 1, ease: "power3.out", stagger: 0.1 }}, 0.4)
               .from(".svb", {{ y: 60, opacity: 0, duration: 1.3, ease: "expo.out" }}, 0.45)
-              .from(".svb-img img", {{ scale: 1.25, duration: 1.8, ease: "expo.out" }}, 0.45)
-              .from(".svb-tab", {{ y: 16, opacity: 0, duration: 0.9, ease: "power3.out" }}, 1);
+              .from(".svb-img img", {{ scale: 1.25, duration: 1.8, ease: "expo.out" }}, 0.45);
+            if (has(".svb-tab")) tl.from(".svb-tab", {{ y: 16, opacity: 0, duration: 0.9, ease: "power3.out" }}, 1);
             if (has(".svs-bar")) tl.from(".svh .svs-bar", {{ y: 30, opacity: 0, duration: 1.1, ease: "expo.out" }}, 0.8);
           }} else if (has("#case-title")) {{
             tl.from(".svb", {{ y: 60, opacity: 0, duration: 1.3, ease: "expo.out" }}, 0.25)
@@ -141,6 +144,11 @@ JS = f"""/* Dental Media Corp: every page's behaviour in one cached file. Each b
         }};
         if (has(".svs")) gsap.from(".svs > div:last-child > *", {{ y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".svs", "top 86%") }});
         if (has(".help-hd")) gsap.from([".help-hd .svs-p", ".help-hd .cta"], {{ y: 16, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1, scrollTrigger: st(".help-hd", "top 88%") }});
+        if (has(".cr-ceo")) gsap.from(".cr-ceo figure", {{ y: 60, opacity: 0, duration: 1.3, ease: "expo.out", scrollTrigger: st(".cr-ceo", "top 85%") }});
+        if (has(".cr-std")) gsap.from(".cr-std p", {{ y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".cr-std", "top 80%") }});
+        if (has(".cr-next")) gsap.from([".cr-next p", ".cr-next .cta"], {{ y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".cr-next", "top 80%") }});
+        batch(".cr-q figure", 50, {{ duration: 1.1, ease: "expo.out", stagger: 0.1, clearProps: "opacity,transform" }}, "top 94%");
+        if (has(".cr-join")) gsap.from([".cr-join .cr-in > div > p", ".cr-form"], {{ y: 50, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.1, scrollTrigger: st(".cr-join", "top 82%") }});
         batch(".hp", 50, {{ duration: 1.1, ease: "expo.out", stagger: 0.08, clearProps: "opacity,transform" }}, "top 94%");
         if (has(".cso")) gsap.from([".cso .eyb", ".cso-r > *"], {{ y: 30, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, scrollTrigger: st(".cso", "top 86%") }});
         if (has(".vt-box")) {{
@@ -171,6 +179,7 @@ JS = f"""/* Dental Media Corp: every page's behaviour in one cached file. Each b
         addEventListener("load", () => ScrollTrigger.refresh());
       }})();
 {hp.strip()}
+{career.strip()}
 {{
 {ask}
 }}
@@ -189,7 +198,7 @@ wr(f"{T}/assets/js/lib.js", "\n".join(re.sub(r"(?m)^\s*//# sourceMappingURL.*$",
 
 # ---------------------------------------------------------------- styles: per page type, only the rules that type can use
 TYPES = {"home": ["index"], "service": ["dental-seo", "dental-marketing", "dental-call-centre", "full-arch-marketing", "invisalign-marketing"], "service-checks": ["general-dentistry-marketing"],
-         "case": ["case-riverbend-denture-implant", "case-modern-smiles"], "blog": ["blog"], "cases": ["case-studies"], "reviews": ["reviews"], "legal": ["privacy-policy", "terms-of-service"]}
+         "case": ["case-riverbend-denture-implant", "case-modern-smiles"], "blog": ["blog"], "cases": ["case-studies"], "reviews": ["reviews"], "legal": ["privacy-policy", "terms-of-service"], "careers": ["careers"]}
 jswords = set()
 for m in re.finditer(r'class(?:List\.\w+\(|Name = )([^;\n]*)', JSMIN): jswords |= set(re.findall(r"[A-Za-z_][\w-]*", " ".join(re.findall(r'"([^"]*)"', m.group(1)))))
 for m in re.finditer(r'class="([^"]*)"', JSMIN): jswords |= set(m.group(1).split())
@@ -272,7 +281,9 @@ for t, pages in TYPES.items():
     # the preloader picture is a background, so it is only downloaded on the first page of a visit
     final += "html.is-pre .pre-obj{background:url(%PRE%) 68% 50%/cover no-repeat}"
     if t == "blog": final += mini(re.sub(r"/\*.*?\*/", "", rd(os.path.join(HERE, "article.css")), flags=re.S))
-    wr(f"{T}/assets/css/{t}.css", final); sizes[t] = (len(css), len(final))
+    if t == "careers": wr(f"{T}/style.css", re.match(r"/\*.*?\*/\n", rd(f"{T}/style.css"), re.S).group(0) + final)  # the live host can't take a new file
+    else: wr(f"{T}/assets/css/{t}.css", final)
+    sizes[t] = (len(css), len(final))
 
 # ---------------------------------------------------------------- icons and fonts
 icons = {}

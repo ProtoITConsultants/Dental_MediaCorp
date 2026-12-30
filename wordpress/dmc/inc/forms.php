@@ -1,5 +1,6 @@
 <?php
-/* The two forms. "Write your query" (footer) emails Brad and saves the person in GoHighLevel; the booking calendar books
+/* The forms. "Write your query" (footer) emails Brad and saves the person in GoHighLevel; the careers page's form uses the same
+   route, and its "area" gives it its own email and the tag "careers", so applicants never look like dental leads. The booking calendar books
    the chosen time in GoHighLevel. The mail password and the GoHighLevel token are typed into Settings > Website forms, stored
    encrypted and never shown again. wp-config.php can set DMC_SMTP_USER, DMC_SMTP_PASS and DMC_GHL_TOKEN instead. */
 defined( 'ABSPATH' ) || exit;
@@ -57,16 +58,19 @@ function dmc_rest_query( $req ) {
 	if ( '' === $q ) return dmc_err( 400, 'Please write your query.' );
 	if ( mb_strlen( $q ) > 2000 ) return dmc_err( 400, 'Please keep it under 2000 characters.' );
 	if ( ! dmc_email_ok( $email ) ) return dmc_err( 400, 'Please enter a valid email address.' );
+	$job = '' === dmc_in( $b, 'area', 60 ) ? null : array_map( fn( $v ) => trim( preg_replace( '/\s+/u', ' ', $v ) ), [ 'name' => dmc_in( $b, 'name', 120 ), 'area' => dmc_in( $b, 'area', 60 ), 'link' => dmc_in( $b, 'link', 300 ) ] );
+	if ( $job && mb_strlen( $job['name'] ) < 2 ) return dmc_err( 400, 'Please enter your name.' );
 	if ( dmc_too_many( 'q', 6 ) ) return dmc_err( 429, 'Please wait a few minutes and try again.' );
-	$about  = dmc_about( $page );
+	$about  = dmc_about( $page ) + [ 'job' => $job ];
 	$mailed = dmc_mail( $q, $email, $about );
 	$saved  = false;
 	if ( dmc_secret( 'ghl_token' ) ) {
 		try {
-			$id = dmc_contact( [ 'email' => $email ] );
-			dmc_note( $id, 'Website inquiry', [ 'Message' => $q, 'Page' => $about['name'] ] );
+			$id = dmc_contact( [ 'email' => $email, 'name' => $job['name'] ?? '' ] );
+			if ( $job ) dmc_note( $id, 'Careers introduction', [ 'Name' => $job['name'], 'Area' => $job['area'], 'Link' => $job['link'], 'About them' => $q ] );
+			else dmc_note( $id, 'Website inquiry', [ 'Message' => $q, 'Page' => $about['name'] ] );
 			$saved = true;
-			dmc_ghl( "/contacts/$id/tags", [ 'tags' => [ 'website inquiry' ] ] );
+			dmc_ghl( "/contacts/$id/tags", [ 'tags' => [ $job ? 'careers' : 'website inquiry' ] ] );
 		} catch ( Exception $e ) { dmc_log( 'inquiry: ' . $e->getMessage() ); }
 	}
 	// the inquiry counts as received once Brad's inbox or GoHighLevel has it
@@ -148,6 +152,7 @@ function dmc_about( $path ) {
 	return [ 'service' => 'tpl-service.php' === $t ? $n : '', 'name' => 'tpl-case.php' === $t ? "Case study: $n" : $n, 'case' => 'tpl-case.php' === $t ];
 }
 function dmc_subject( $q, $about ) {
+	if ( $j = $about['job'] ?? null ) return "New careers introduction from {$j['name']}: {$j['area']}";
 	$line = trim( preg_replace( '/\s+/u', ' ', $q ) );
 	$s    = preg_replace( '/^(hi|hello|hey|good (morning|afternoon|evening))( there| brad| team| everyone)?\s*[,.!:-]+\s*/iu', '', $line ) ?: $line;
 	$s    = mb_strtoupper( mb_substr( $s, 0, 1 ) ) . mb_substr( $s, 1 );
@@ -183,7 +188,8 @@ function dmc_mail_fill( $m, $from, $q, $email, $about ) {
 	$m->addEmbeddedImage( DMC_DIR . '/assets/dmc-mark.png', 'dmc-mark', 'dmc-mark.png' );
 	$m->isHTML( true );
 	$m->Body    = dmc_mail_html( $q, $email, $about );
-	$m->AltBody = "New inquiry from $email\n\n$q\n\n---\nSent from: {$about['name']}\nPress Reply to answer them directly.";
+	$j          = $about['job'] ?? null;
+	$m->AltBody = ( $j ? "New careers introduction from {$j['name']} ($email)\nArea: {$j['area']}" . ( $j['link'] ? "\nLink: {$j['link']}" : '' ) : "New inquiry from $email" ) . "\n\n$q\n\n---\nSent from: {$about['name']}\nPress Reply to answer them directly.";
 	return $m->send();
 }
 function dmc_mail( $q, $email, $about ) {
@@ -206,13 +212,19 @@ function dmc_mail( $q, $email, $about ) {
 }
 /* sections/_email.html is the email's design */
 function dmc_mail_html( $q, $email, $about ) {
-	$e = fn( $s ) => htmlspecialchars( $s, ENT_QUOTES, 'UTF-8' );
+	$e    = fn( $s ) => htmlspecialchars( $s, ENT_QUOTES, 'UTF-8' );
+	$j    = $about['job'] ?? null;
+	$rows = '';
+	foreach ( $j ? array_filter( [ 'Name' => $j['name'], 'Area' => $j['area'], 'Link' => $j['link'] ], 'strlen' ) : [] as $k => $v )
+		$rows .= '<tr><td style="padding:14px 16px 14px 0;font-size:14px;color:#6f7b78;vertical-align:top;white-space:nowrap;border-bottom:1px solid #e3e8e5;">' . $k . '</td><td align="right" style="padding:14px 0;font-size:15px;line-height:1.4;font-weight:500;color:#0d1312;word-break:break-word;border-bottom:1px solid #e3e8e5;">' . $e( $v ) . '</td></tr>';
 	return strtr( file_get_contents( DMC_DIR . '/sections/_email.html' ), [
 		'{{email}}' => $e( $email ), '{{short}}' => $e( mb_substr( $q, 0, 120 ) ), '{{q}}' => preg_replace( '/\r?\n|\r/', '<br />', $e( $q ) ),
-		'{{head}}'  => $about['service'] ? 'about ' . $e( $about['service'] ) . '.' : 'from your website.',
+		'{{title}}' => $j ? 'New careers introduction' : 'New inquiry from your website', '{{top}}' => $j ? 'Someone new wants to' : 'You have a new inquiry', '{{what}}' => $j ? 'About them' : 'Their message',
+		'{{rows}}'  => $rows, '{{button}}' => 'Reply to ' . ( $j ? $e( strtok( $j['name'], ' ' ) ) : 'this inquiry' ),
+		'{{head}}'  => $j ? 'join the DMC team.' : ( $about['service'] ? 'about ' . $e( $about['service'] ) . '.' : 'from your website.' ),
 		'{{from}}'  => $e( $about['name'] ) . ( $about['case'] ? '' : ' page' ),
 		'{{when}}'  => $e( wp_date( 'l, F j, Y \\a\\t g:i a', null, new DateTimeZone( 'America/Edmonton' ) ) ),
-		'{{reply}}' => $e( 'mailto:' . str_replace( '%40', '@', rawurlencode( $email ) ) . '?subject=' . rawurlencode( 'Re: Your ' . ( $about['service'] ? $about['service'] . ' ' : '' ) . 'inquiry | Dental Media Corp' ) ),
+		'{{reply}}' => $e( 'mailto:' . str_replace( '%40', '@', rawurlencode( $email ) ) . '?subject=' . rawurlencode( 'Re: Your ' . ( $j ? 'introduction' : ( $about['service'] ? $about['service'] . ' ' : '' ) . 'inquiry' ) . ' | Dental Media Corp' ) ),
 	] );
 }
 
