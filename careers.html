@@ -5882,6 +5882,8 @@
             f.hidden = true;
             done.hidden = false;
             done.focus({ preventScroll: true });
+            // the card is much shorter now: on a phone the thank-you would be above the screen
+            done.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
           } catch (err) {
             fail.textContent = err.message && err.message !== "Failed to fetch" ? err.message : "Couldn't send right now. Please try again.";
           } finally {

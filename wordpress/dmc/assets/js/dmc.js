@@ -1296,6 +1296,7 @@ if (!r.ok || !d.ok) throw new Error(d.error || "");
 f.hidden = true;
 done.hidden = false;
 done.focus({ preventScroll: true });
+done.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 } catch (err) {
 fail.textContent = err.message && err.message !== "Failed to fetch" ? err.message : "Couldn't send right now. Please try again.";
 } finally {
