@@ -155,6 +155,9 @@ function dmc_schema() {
 	// the countries come from Site settings, the same list the footer shows
 	$c = array_values( array_filter( array_map( 'trim', explode( ',', dmc_site( 'countries' ) ) ) ) );
 	if ( $c ) foreach ( $g as $i => $x ) if ( isset( $x['areaServed'] ) ) $g[ $i ]['areaServed'] = array_map( fn( $n ) => [ '@type' => 'Country', 'name' => $n ], $c );
+	// and so do the social addresses
+	$s = array_values( array_filter( array_map( 'dmc_site', [ 'facebook', 'instagram', 'youtube', 'tiktok', 'x' ] ) ) );
+	foreach ( $g as $i => $x ) if ( isset( $x['sameAs'] ) ) $g[ $i ]['sameAs'] = $s;
 	return $g;
 }
 add_action( 'wp_head', function () {
