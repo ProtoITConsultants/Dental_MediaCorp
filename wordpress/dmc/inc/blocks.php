@@ -219,7 +219,7 @@ function dmc_bundles( $blocks ) {
 		if ( $b ) $r[ $b ] ??= true;
 	}
 	$r = array_keys( $r );
-	if ( in_array( 'home', $r, true ) ) $r = array_diff( $r, [ 'case' ] );  // the home page's sheet already has the calendar
+	if ( array_intersect( [ 'home', 'careers' ], $r ) ) $r = array_diff( $r, [ 'case' ] );  // both sheets already have the calendar
 	if ( array_intersect( [ 'service-checks', 'careers' ], $r ) ) $r = array_diff( $r, [ 'service' ] );  // both hold it already
 	return array_reverse( array_values( $r ) ) ?: [ 'legal' ];
 }

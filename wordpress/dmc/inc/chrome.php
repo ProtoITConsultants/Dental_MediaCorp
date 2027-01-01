@@ -108,7 +108,8 @@ function dmc_footer() {
 	foreach ( [ 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'tiktok' => 'TikTok', 'x' => 'X' ] as $k => $n )
 		if ( $u = dmc_site( $k ) ) $soc .= '<li><a href="' . esc_url( $u ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( dmc_site( 'company' ) . " on $n" ) . '">' . dmc_ph( "$k-logo" ) . '</a></li>';
 	$ctry = array_filter( array_map( 'trim', explode( ',', dmc_site( 'countries' ) ) ) );
-	$loc  = fn( $n, $t ) => '<a href="' . esc_url( home_url( '/locations/#' . sanitize_title( $n ) ) ) . '">' . esc_html( $t ) . '</a>';
+	// a country with its own published page opens it; anything else goes to its row on the Locations page
+	$loc  = fn( $n, $t ) => '<a href="' . esc_url( home_url( ( $s = sanitize_title( $n ) ) && ( $p = get_page_by_path( $s ) ) && 'publish' === $p->post_status ? "/$s/" : "/locations/#$s" ) ) . '">' . esc_html( $t ) . '</a>';
 	$ctry = $ctry ? '<ul class="f-ctry" aria-label="Locations"><li>' . implode( '</li><li>', array_map( fn( $n ) => $loc( $n, $n ), $ctry ) ) . '</li></ul>' : '';
 	return '<div class="sbreak" aria-hidden="true"></div><footer class="foot"><div class="wrap f-g"><div>' . dmc_brand( ' aria-label="Dental Media Corp home"' ) . '<p class="f-tag">' . esc_html( dmc_site( 'tagline' ) ) . '</p>'
 		. ( $soc ? '<ul class="f-soc" aria-label="Follow us">' . $soc . '</ul>' : '' ) . '</div>'

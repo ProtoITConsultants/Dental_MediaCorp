@@ -52,8 +52,8 @@
      "a": "<p>Absolutely. Whether you’re looking to attract more new patients, Invisalign patients, dental implant patients or full-arch cases, we tailor our campaigns to your practice’s growth objectives.</p><p>You can also select individual marketing services or combine them into a comprehensive patient acquisition strategy.</p>"
     },
     {
-     "q": "Do you work with dental clinics across Canada?",
-     "a": "<p>Yes. Dental Media Corp is headquartered in Calgary, Alberta, and works with dental practices across Canada.</p><p>Our professional video production team travels directly to practices to capture original advertising content, doctor interviews and patient testimonials.</p>"
+     "q": "Which countries do you work in?",
+     "a": "<p><a href=\"/canada/\">Canada</a>, the <a href=\"/united-states/\">United States</a> and <a href=\"/australia/\">Australia</a>. Dental Media Corp is headquartered in Calgary, Alberta, and every service is available in all three countries, including on-site filming and our call centre.</p><p>Our professional video production team travels directly to practices to capture original advertising content, doctor interviews and, where advertising rules allow, patient testimonials.</p>"
     },
     {
      "q": "What happens when we book a strategy call?",
@@ -679,8 +679,8 @@
      "a": "<p>Production typically takes one to two days, depending on the amount of content required. We coordinate the filming schedule beforehand to minimize disruption to your practice.</p>"
     },
     {
-     "q": "Do you travel to dental practices across Canada?",
-     "a": "<p>Yes. Our professional production team travels directly to dental practices across Canada.</p>"
+     "q": "Do you travel to our practice to film?",
+     "a": "<p>Yes. Our professional production team travels directly to dental practices in Canada, the United States and Australia.</p>"
     },
     {
      "q": "Where can our videos be used?",
@@ -3267,22 +3267,22 @@
         "name": "Canada",
         "small": "",
         "text": "Dental and denture clinics across Canada have handed us their marketing, including Smile Now in Calgary and West Grande Prairie Dental. Our video team travels to practices to film original content, and we are PIPEDA compliant.",
-        "link_text": "Read the case studies",
-        "link_url": "/case-studies/"
+        "link_text": "Dental marketing in Canada",
+        "link_url": "/canada/"
        },
        {
         "name": "United States",
         "small": "",
-        "text": "Dental practices in the United States get the same complete service: campaigns built around the treatments you want to grow, follow-up from our in-house call centre and qualified patients booked into your schedule. We are HIPAA compliant.",
-        "link_text": "See how our dental marketing works",
-        "link_url": "/dental-marketing/"
+        "text": "Dental practices in the United States get the same complete service: campaigns built around the treatments you want to grow, filming at your practice, follow-up from our in-house call centre and qualified patients booked into your schedule. We are HIPAA compliant.",
+        "link_text": "Dental marketing in the United States",
+        "link_url": "/united-states/"
        },
        {
         "name": "Australia",
         "small": "",
-        "text": "For practices in Australia, we plan campaigns around your local market, contact every lead and book qualified patients into your schedule. Your strategy call is online, and the booking calendar shows open times in your own time zone.",
-        "link_text": "Book a strategy call",
-        "link_url": "/#contact"
+        "text": "For practices in Australia, we plan campaigns around your local market and Ahpra’s advertising rules, film at your practice, follow up every enquiry and book qualified patients into your schedule. Strategy calls are online, in your own time zone.",
+        "link_text": "Dental marketing in Australia",
+        "link_url": "/australia/"
        }
       ],
       "glow": "mint"
@@ -3335,6 +3335,557 @@
      "set": {
       "title": "Working with us,\n*answered.*",
       "mark": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "canada",
+   "path": "canada",
+   "title": "Canada",
+   "order": 25,
+   "template": "",
+   "seo": {
+    "title": "Dental Marketing Agency in Canada | Dental Media Corp",
+    "desc": "A Canadian dental marketing agency based in Calgary. Google and Meta ads, filming at your practice, an in-house call centre and dental SEO, all from one team.",
+    "og_title": "Dental Marketing Agency in Canada | Dental Media Corp",
+    "og_desc": "A Canadian dental marketing agency based in Calgary. Google and Meta ads, filming at your practice, an in-house call centre and dental SEO, all from one team."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Service\",\n    \"name\": \"Dental marketing in Canada\",\n    \"serviceType\": \"Dental marketing\",\n    \"url\": \"https://dentalmediacorp.com/canada/\",\n    \"description\": \"A Canadian dental marketing agency based in Calgary. Google and Meta ads, filming at your practice, an in-house call centre and dental SEO, all from one team.\",\n    \"image\": \"https://dentalmediacorp.com/assets/img/services/video-production.webp\",\n    \"areaServed\": {\n      \"@type\": \"Country\",\n      \"name\": \"Canada\"\n    },\n    \"provider\": {\n      \"@type\": \"ProfessionalService\",\n      \"@id\": \"https://dentalmediacorp.com/#organization\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\",\n      \"image\": \"https://dentalmediacorp.com/assets/img/clients/smilenow-photo.webp\",\n      \"email\": \"brad@dentalmediacorp.com\",\n      \"address\": {\n        \"@type\": \"PostalAddress\",\n        \"addressLocality\": \"Calgary\",\n        \"addressRegion\": \"AB\",\n        \"addressCountry\": \"CA\"\n      }\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Locations\",\n        \"item\": \"https://dentalmediacorp.com/locations/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Canada\",\n        \"item\": \"https://dentalmediacorp.com/canada/\"\n      }\n    ]\n  }\n]",
+   "acf": {},
+   "faqs": [
+    {
+     "q": "Where in Canada do you work?",
+     "a": "<p>Across the country. Our headquarters are in Calgary, Alberta, strategy calls are held online and our video team travels to your practice. Your campaigns, patient follow-up and reporting are all handled by our own team.</p>"
+    },
+    {
+     "q": "Will your video team come to our practice?",
+     "a": "<p>Yes. Our production team travels directly to dental practices across Canada. A shoot typically takes one to two days, and we plan the schedule with you beforehand so your patients are looked after.</p>"
+    },
+    {
+     "q": "Can we use patient testimonials in our advertising?",
+     "a": "<p>It depends on where you practise. Each provincial regulator sets its own advertising standards, and Ontario’s guidance says not to use testimonials. We look at this with you when we plan your campaign. Where testimonials don’t fit, we film your dentists, your team and clear explanations of treatment instead.</p>"
+    },
+    {
+     "q": "Can you help us reach patients with the Canadian Dental Care Plan?",
+     "a": "<p>Yes, if your practice accepts it. We can make that clear in your ads, on your website and on every call. If you would rather focus on implants, Invisalign or other treatment, we build your campaigns around that.</p>"
+    },
+    {
+     "q": "Do you work with denture clinics as well as dentists?",
+     "a": "<p>Yes. Riverbend Denture &amp; Implant is one of the clinics we work with. We run campaigns for dentures and implant-supported dentures as well as general dentistry, implants and Invisalign.</p>"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "svc-hero",
+     "set": {
+      "title": "Dental marketing\nagency in *Canada.*",
+      "text": "We’re a Canadian dental marketing agency with our headquarters in Calgary, Alberta. Dental practices and denture clinics come to us for more of the patients they want to treat.\n\nWe create the ads, film the videos at your practice, contact every lead and book qualified patients into your schedule.",
+      "photo": "@assets/img/services/video-production.webp",
+      "photo_pos": "60% 45%",
+      "photo_pos_m": "60% 45%",
+      "stats": [],
+      "bar_label": "Based in Canada",
+      "bar": [
+       {
+        "icon": "fill/map-pin",
+        "bold": "Calgary, Alberta",
+        "text": "Headquarters"
+       },
+       {
+        "icon": "fill/film-slate",
+        "bold": "On-site filming",
+        "text": "At your practice"
+       },
+       {
+        "icon": "fill/shield-check",
+        "bold": "PIPEDA",
+        "text": "Compliant"
+       }
+      ],
+      "checks_title": "",
+      "checks": [],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "#contact",
+      "glow": ""
+     }
+    },
+    {
+     "type": "loc-list",
+     "set": {
+      "title": "Marketing that knows\nhow *Canada works.*",
+      "places": [
+       {
+        "name": "Your province sets the rules",
+        "small": "",
+        "text": "Dentistry is regulated province by province, and so is dental advertising. In Ontario, for example, the regulator’s guidance tells dentists not to use testimonials in their ads. We plan your campaigns and videos around the standards where you practise, and you approve them before they run.",
+        "link_text": "How we film for dentists",
+        "link_url": "/dental-video-marketing/"
+       },
+       {
+        "name": "Patients ask about the CDCP",
+        "small": "",
+        "text": "The Canadian Dental Care Plan covers millions of people, and many of them want to know whether you accept it before they book. Your ads, your website and our call centre can all give the same clear answer, in the words you choose.",
+        "link_text": "Marketing for general dentistry",
+        "link_url": "/general-dentistry-marketing/"
+       },
+       {
+        "name": "Every city is its own market",
+        "small": "",
+        "text": "An implant campaign in Calgary competes with different clinics than one in Grande Prairie. We look at your community, the practices around you and your open appointment times, then choose the treatments, areas and budget to match.",
+        "link_text": "Results from Canadian clinics",
+        "link_url": "/case-studies/"
+       },
+       {
+        "name": "Consent comes first",
+        "small": "",
+        "text": "People share personal details when they ask about treatment. PIPEDA covers how those details are handled, and Canada’s anti-spam law, CASL, covers follow-up by email and text. We are PIPEDA compliant, and our team follows up with people who asked to hear from your practice.",
+        "link_text": "Meet our call centre",
+        "link_url": "/dental-call-centre/"
+       }
+      ],
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "What dentists say\n*about working with us.*",
+      "page": "",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "svc-help",
+     "set": {
+      "title": "Every dental service,\nfrom *coast to coast.*",
+      "text": "",
+      "items": [
+       {
+        "icon": "fill/megaphone",
+        "title": "Google and Meta ads",
+        "text": "Ad campaigns for dental implants, dentures, Invisalign and new patients, aimed at the communities your practice serves."
+       },
+       {
+        "icon": "fill/film-slate",
+        "title": "Filming at your practice",
+        "text": "Our crew travels to practices across Canada with cameras, lighting and audio, and directs the whole shoot."
+       },
+       {
+        "icon": "fill/headset",
+        "title": "Dental call centre",
+        "text": "Real, dental-trained people contact every inquiry, answer questions and book qualified patients into your schedule."
+       },
+       {
+        "icon": "fill/magnifying-glass",
+        "title": "Dental SEO in Canada",
+        "text": "Be easier to find on Google Search, Google Maps and in AI search when people nearby need a dentist."
+       },
+       {
+        "icon": "fill/layout",
+        "title": "Dental website design",
+        "text": "A fast, clear website that introduces your team, explains your treatments and makes booking simple."
+       },
+       {
+        "icon": "fill/presentation-chart",
+        "title": "Dental Connect",
+        "text": "One dashboard for booked consultations, attendance and accepted treatment, so you know what your marketing earns."
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "#contact",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "faq",
+     "set": {
+      "title": "What Canadian\n*dentists ask us.*",
+      "mark": "",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "booking",
+     "set": {
+      "title": "Book a free\n*strategy call*",
+      "calendar": "eUrf2zbFwuzAXtbJs1I8",
+      "call": "Growth Strategy Call",
+      "length": "45 min",
+      "desc": "We’ll look at your local market and the treatments you want more of, then show you how we’d bring in, call and book those patients for your practice.",
+      "dash": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "united-states",
+   "path": "united-states",
+   "title": "United States",
+   "order": 26,
+   "template": "",
+   "seo": {
+    "title": "Dental Marketing Agency USA | Dental Media Corp",
+    "desc": "Dental marketing agency for practices across the United States. PPC and Meta ads, on-site video, an in-house dental call center and local SEO. HIPAA compliant.",
+    "og_title": "Dental Marketing Agency USA | Dental Media Corp",
+    "og_desc": "Dental marketing agency for practices across the United States. PPC and Meta ads, on-site video, an in-house dental call center and local SEO. HIPAA compliant."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Service\",\n    \"name\": \"Dental marketing in the United States\",\n    \"serviceType\": \"Dental marketing\",\n    \"url\": \"https://dentalmediacorp.com/united-states/\",\n    \"description\": \"Dental marketing agency for practices across the United States. PPC and Meta ads, on-site video, an in-house dental call center and local SEO. HIPAA compliant.\",\n    \"image\": \"https://dentalmediacorp.com/assets/img/services/maps-seo.webp\",\n    \"areaServed\": {\n      \"@type\": \"Country\",\n      \"name\": \"United States\"\n    },\n    \"provider\": {\n      \"@type\": \"ProfessionalService\",\n      \"@id\": \"https://dentalmediacorp.com/#organization\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\",\n      \"image\": \"https://dentalmediacorp.com/assets/img/clients/smilenow-photo.webp\",\n      \"email\": \"brad@dentalmediacorp.com\",\n      \"address\": {\n        \"@type\": \"PostalAddress\",\n        \"addressLocality\": \"Calgary\",\n        \"addressRegion\": \"AB\",\n        \"addressCountry\": \"CA\"\n      }\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Locations\",\n        \"item\": \"https://dentalmediacorp.com/locations/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"United States\",\n        \"item\": \"https://dentalmediacorp.com/united-states/\"\n      }\n    ]\n  }\n]",
+   "acf": {},
+   "faqs": [
+    {
+     "q": "Do you work with dental practices anywhere in the USA?",
+     "a": "<p>Yes, our services are available to practices across the United States. Our headquarters are in Calgary, Alberta. Strategy calls, campaigns, patient follow-up and reporting are handled remotely, and our video crew travels to you.</p>"
+    },
+    {
+     "q": "Are you HIPAA compliant?",
+     "a": "<p>Yes. We handle patient information from your campaigns in line with HIPAA. For video and photos, patients need to give written authorization before their story is used in your marketing, and we plan for that before the shoot.</p>"
+    },
+    {
+     "q": "Do you film at our office or do we send you footage?",
+     "a": "<p>We come to you. Our production team brings the cameras, lighting and audio, directs the day and edits everything afterward. A shoot typically takes one to two days.</p>"
+    },
+    {
+     "q": "How does your call center work with our front desk?",
+     "a": "<p>We agree on your schedule, your booking rules and the way you want patients spoken to. Our team then calls the leads from your marketing, answers their questions and books the qualified ones. Your front desk sees them as appointments, not as a list to call.</p>"
+    },
+    {
+     "q": "Can you help us get more dental implant and full-arch patients?",
+     "a": "<p>Yes. Implants, All-on-X and full-arch are some of the campaigns we build most carefully, with their own ads, landing pages, videos and follow-up. Results depend on your market, budget and the treatment you offer, and we go through that on the strategy call.</p>"
+    },
+    {
+     "q": "Do you work with DSOs and group practices?",
+     "a": "<p>Yes. We plan marketing for each location under one strategy, route patients to the right office and show performance across the group.</p>"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "svc-hero",
+     "set": {
+      "title": "Dental marketing\nagency for\n*U.S. practices.*",
+      "text": "Dental Media Corp helps dental practices across the USA bring in more implant, full-arch, Invisalign and new patient appointments.\n\nWe run the ads, film at your office, call every lead and put qualified patients on your schedule. Your front desk takes care of the people in the room.",
+      "photo": "@assets/img/services/maps-seo.webp",
+      "photo_pos": "50% 42%",
+      "photo_pos_m": "50% 42%",
+      "stats": [],
+      "bar_label": "What U.S. practices get",
+      "bar": [
+       {
+        "icon": "fill/shield-check",
+        "bold": "HIPAA",
+        "text": "Compliant"
+       },
+       {
+        "icon": "fill/film-slate",
+        "bold": "On-site filming",
+        "text": "At your office"
+       },
+       {
+        "icon": "fill/headset",
+        "bold": "In-house call center",
+        "text": "Every lead contacted"
+       }
+      ],
+      "checks_title": "",
+      "checks": [],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "#contact",
+      "glow": ""
+     }
+    },
+    {
+     "type": "svc-help",
+     "set": {
+      "title": "From the first click\nto a *booked patient.*",
+      "text": "You shouldn’t need one company for ads, another for video and your front desk to chase the leads. We do all three, in-house.",
+      "items": [
+       {
+        "icon": "fill/megaphone",
+        "title": "Dental PPC and Meta ads",
+        "text": "Google Ads reach people searching for treatment today. Facebook and Instagram ads build demand in your zip codes."
+       },
+       {
+        "icon": "fill/film-slate",
+        "title": "Dental video production",
+        "text": "Our crew comes to your office with cameras, lighting and audio, and handles scripts, filming and editing."
+       },
+       {
+        "icon": "fill/headset",
+        "title": "Dental call center",
+        "text": "Dental-trained appointment setters call, qualify and follow up with every lead, then book straight into your schedule."
+       },
+       {
+        "icon": "fill/magnifying-glass",
+        "title": "Local dental SEO",
+        "text": "Show up on Google, Google Maps and in AI answers when someone types “dentist near me.”"
+       },
+       {
+        "icon": "fill/layout",
+        "title": "Dental website design",
+        "text": "A website that loads fast, shows your work and turns a visitor into a call or a booking."
+       },
+       {
+        "icon": "fill/presentation-chart",
+        "title": "Results you can check",
+        "text": "Dental Connect shows booked consults, attendance and accepted treatment, not just clicks."
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "#contact",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "loc-list",
+     "set": {
+      "title": "Built around the way\nAmerican *practices run.*",
+      "places": [
+       {
+        "name": "Patient stories, done properly",
+        "small": "",
+        "text": "Before a patient’s story or photo appears in your marketing, HIPAA calls for that patient’s written authorization. We are HIPAA compliant, and we settle who is appearing and what they have signed before the cameras come out.",
+        "link_text": "See our dental video marketing",
+        "link_url": "/dental-video-marketing/"
+       },
+       {
+        "name": "Fifty states, fifty dental boards",
+        "small": "",
+        "text": "State dental boards set their own advertising rules, including how a dentist may describe a specialty. We write your ads with your state in mind, and you have the final word before anything runs.",
+        "link_text": "",
+        "link_url": ""
+       },
+       {
+        "name": "PPO, fee-for-service or both",
+        "small": "",
+        "text": "A practice that runs on PPO plans needs a different patient than one that is fee-for-service. We ask which plans you take, how you present financing and which cases you want, then shape the ads and the phone conversation to fit.",
+        "link_text": "See how our dental marketing works",
+        "link_url": "/dental-marketing/"
+       },
+       {
+        "name": "Big cases take patience",
+        "small": "",
+        "text": "Implant and full-arch patients often talk to more than one office before they decide. Our call center stays in touch by phone, text and email, so your practice is the one they remember when they’re ready.",
+        "link_text": "Full-arch marketing",
+        "link_url": "/full-arch-marketing/"
+       },
+       {
+        "name": "One office or a whole DSO",
+        "small": "",
+        "text": "Groups need every location to grow, not just the busiest one. We run campaigns office by office and report on all of them in one place.",
+        "link_text": "Marketing for DSOs",
+        "link_url": "/multi-location-dental-marketing/"
+       }
+      ],
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "Hear from dentists\n*we already work with.*",
+      "page": "",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "faq",
+     "set": {
+      "title": "What U.S. dentists\n*want to know.*",
+      "mark": "",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "booking",
+     "set": {
+      "title": "Book a free\n*strategy call*",
+      "calendar": "eUrf2zbFwuzAXtbJs1I8",
+      "call": "Growth Strategy Call",
+      "length": "45 min",
+      "desc": "Tell us about your practice and the cases you want more of. We’ll look at your market and walk you through how we’d bring in, call and schedule those patients.",
+      "dash": "",
+      "glow": ""
+     }
+    }
+   ]
+  },
+  {
+   "file": "australia",
+   "path": "australia",
+   "title": "Australia",
+   "order": 27,
+   "template": "",
+   "seo": {
+    "title": "Dental Marketing Agency Australia | Dental Media Corp",
+    "desc": "Dental marketing agency for practices across Australia. Google and Meta ads, filming at your practice, a call centre and SEO, planned around Ahpra’s rules.",
+    "og_title": "Dental Marketing Agency Australia | Dental Media Corp",
+    "og_desc": "Dental marketing agency for practices across Australia. Google and Meta ads, filming at your practice, a call centre and SEO, planned around Ahpra’s rules."
+   },
+   "schema": "[\n  {\n    \"@type\": \"Service\",\n    \"name\": \"Dental marketing in Australia\",\n    \"serviceType\": \"Dental marketing\",\n    \"url\": \"https://dentalmediacorp.com/australia/\",\n    \"description\": \"Dental marketing agency for practices across Australia. Google and Meta ads, filming at your practice, a call centre and SEO, planned around Ahpra’s rules.\",\n    \"image\": \"https://dentalmediacorp.com/assets/img/svc/filming-cameras.webp\",\n    \"areaServed\": {\n      \"@type\": \"Country\",\n      \"name\": \"Australia\"\n    },\n    \"provider\": {\n      \"@type\": \"ProfessionalService\",\n      \"@id\": \"https://dentalmediacorp.com/#organization\",\n      \"name\": \"Dental Media Corp\",\n      \"url\": \"https://dentalmediacorp.com/\",\n      \"image\": \"https://dentalmediacorp.com/assets/img/clients/smilenow-photo.webp\",\n      \"email\": \"brad@dentalmediacorp.com\",\n      \"address\": {\n        \"@type\": \"PostalAddress\",\n        \"addressLocality\": \"Calgary\",\n        \"addressRegion\": \"AB\",\n        \"addressCountry\": \"CA\"\n      }\n    }\n  },\n  {\n    \"@type\": \"BreadcrumbList\",\n    \"itemListElement\": [\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 1,\n        \"name\": \"Home\",\n        \"item\": \"https://dentalmediacorp.com/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 2,\n        \"name\": \"Locations\",\n        \"item\": \"https://dentalmediacorp.com/locations/\"\n      },\n      {\n        \"@type\": \"ListItem\",\n        \"position\": 3,\n        \"name\": \"Australia\",\n        \"item\": \"https://dentalmediacorp.com/australia/\"\n      }\n    ]\n  }\n]",
+   "acf": {},
+   "faqs": [
+    {
+     "q": "Do you work with dental practices across Australia?",
+     "a": "<p>Yes. The full service is available to practices in every state and territory: advertising, on-site filming, call centre, SEO, websites and reporting. Our headquarters are in Calgary, Canada.</p>"
+    },
+    {
+     "q": "How do you handle Ahpra’s advertising rules?",
+     "a": "<p>We plan campaigns with Ahpra’s advertising guidelines in mind from the start, for example by leaving out testimonials about clinical care. Ahpra doesn’t approve ads in advance and your practice stays responsible for its advertising, so nothing goes live until you’ve signed it off.</p>"
+    },
+    {
+     "q": "What do you film if we can’t use patient testimonials?",
+     "a": "<p>Plenty. Dentists answering the questions patients really ask, a look around the practice, introductions to your team and simple explanations of treatments such as implants and Invisalign. They help people feel they know you before they visit.</p>"
+    },
+    {
+     "q": "Will you travel to Australia to film?",
+     "a": "<p>Yes. On-site filming is part of the service in Australia too. We agree on the dates and plan every scene with you in advance, and a shoot typically takes one to two days.</p>"
+    },
+    {
+     "q": "When will your call centre contact our patients?",
+     "a": "<p>Before launch we agree on calling times that suit your patients and your reception team, along with your booking rules. Patients who aren’t ready yet hear from us again by phone, text or email.</p>"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "svc-hero",
+     "set": {
+      "title": "Dental marketing\nagency for\n*Australian practices.*",
+      "text": "Dental Media Corp helps dental practices in Australia fill the appointment book with the patients they want to treat, from new families to implants and Invisalign.\n\nWe plan the ads, film at your practice, follow up every enquiry and book patients straight into your schedule.",
+      "photo": "@assets/img/svc/filming-cameras.webp",
+      "photo_pos": "60% 42%",
+      "photo_pos_m": "64% 42%",
+      "stats": [],
+      "bar_label": "What Australian practices get",
+      "bar": [
+       {
+        "icon": "fill/film-slate",
+        "bold": "On-site filming",
+        "text": "At your practice"
+       },
+       {
+        "icon": "fill/headset",
+        "bold": "In-house call centre",
+        "text": "Every enquiry followed up"
+       },
+       {
+        "icon": "fill/globe-hemisphere-west",
+        "bold": "Your time zone",
+        "text": "For every strategy call"
+       }
+      ],
+      "checks_title": "",
+      "checks": [],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "#contact",
+      "glow": ""
+     }
+    },
+    {
+     "type": "loc-list",
+     "set": {
+      "title": "Dental advertising is\ndifferent *in Australia.*",
+      "places": [
+       {
+        "name": "Ads without testimonials",
+        "small": "",
+        "text": "Ahpra’s guidelines don’t allow testimonials about clinical care in advertising for a health service, so the patient story that leads a campaign overseas can’t lead one here. We build yours around your dentists, your practice and plain explanations of treatment.",
+        "link_text": "Read Ahpra’s advertising guidelines",
+        "link_url": "https://www.ahpra.gov.au/Publications/Advertising-resources/Legislation-guidelines/Advertising-guidelines.aspx"
+       },
+       {
+        "name": "You sign off every ad",
+        "small": "",
+        "text": "Responsibility for dental advertising stays with the practice. You see the wording, offers and images before they go live, and we change anything you’re not comfortable putting your name to.",
+        "link_text": "",
+        "link_url": ""
+       },
+       {
+        "name": "Health funds shape the calendar",
+        "small": "",
+        "text": "Many patients plan check-ups around their extras cover, and limits reset once a year on a date set by each fund. We plan for those busy periods without pushing anyone towards treatment they don’t need.",
+        "link_text": "Marketing for general dentistry",
+        "link_url": "/general-dentistry-marketing/"
+       },
+       {
+        "name": "Calgary to your clinic",
+        "small": "",
+        "text": "Our headquarters are in Canada, so we plan for the distance. Your strategy call is online at a time that suits your day, our crew travels to you to film, and Dental Connect shows your bookings whenever you log in.",
+        "link_text": "See the reporting dashboard",
+        "link_url": "/dental-reporting-dashboard/"
+       }
+      ],
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "svc-help",
+     "set": {
+      "title": "Everything you need\nto *fill your books.*",
+      "text": "",
+      "items": [
+       {
+        "icon": "fill/megaphone",
+        "title": "Google Ads and Meta ads",
+        "text": "Campaigns for implants, Invisalign and general dentistry, aimed at the suburbs your patients come from."
+       },
+       {
+        "icon": "fill/film-slate",
+        "title": "Dental video production",
+        "text": "We film your dentists, your team and your practice, then edit videos for your ads, website and social media."
+       },
+       {
+        "icon": "fill/headset",
+        "title": "Dental call centre",
+        "text": "A dental-trained team answers questions, follows up every enquiry and books patients when they’re ready."
+       },
+       {
+        "icon": "fill/magnifying-glass",
+        "title": "SEO for dentists",
+        "text": "Help people in your area find your practice on Google, on Google Maps and in AI search."
+       },
+       {
+        "icon": "fill/layout",
+        "title": "Dental website design",
+        "text": "A website with clear, factual treatment information and an easy way to book."
+       },
+       {
+        "icon": "fill/presentation-chart",
+        "title": "Clear reporting",
+        "text": "Follow every booking from enquiry to attended appointment and accepted treatment in Dental Connect."
+       }
+      ],
+      "cta_text": "Book a Strategy Call",
+      "cta_url": "#contact",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "reviews",
+     "set": {
+      "title": "Dentists in their\n*own words.*",
+      "page": "",
+      "glow": "mint"
+     }
+    },
+    {
+     "type": "faq",
+     "set": {
+      "title": "Questions from\n*Australian practices.*",
+      "mark": "",
+      "glow": "pink"
+     }
+    },
+    {
+     "type": "booking",
+     "set": {
+      "title": "Book a free\n*strategy call*",
+      "calendar": "eUrf2zbFwuzAXtbJs1I8",
+      "call": "Growth Strategy Call",
+      "length": "45 min",
+      "desc": "Choose a time that suits you. The calendar shows your own time zone. We’ll look at your area and the treatments you want more of, then show you how we’d fill your appointment book.",
+      "dash": "",
       "glow": ""
      }
     }
@@ -3473,7 +4024,8 @@
   "assets/img/clients/riverbend-photo.webp": "A calm, modern clinic reception",
   "assets/img/team/brad-crewe.webp": "Brad Crewe, CEO and founder of Dental Media Corp",
   "assets/img/team/dmc-studio.webp": "Two Dental Media Corp team members on a tan sofa with podcast microphones, under the company name on the wall",
-  "assets/img/clients/smilenow-photo.webp": "The Peace Bridge and the downtown skyline in Calgary, Alberta"
+  "assets/img/clients/smilenow-photo.webp": "The Peace Bridge and the downtown skyline in Calgary, Alberta",
+  "assets/img/svc/filming-cameras.webp": "Two professional video cameras on tripods, set up for filming"
  },
  "posts": [
   {

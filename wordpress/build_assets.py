@@ -196,7 +196,7 @@ wr(f"{T}/assets/js/lib.js", "\n".join(re.sub(r"(?m)^\s*//# sourceMappingURL.*$",
 
 # ---------------------------------------------------------------- styles: per page type, only the rules that type can use
 TYPES = {"home": ["index"], "service": ["dental-seo", "dental-marketing", "dental-call-centre", "full-arch-marketing", "invisalign-marketing"], "service-checks": ["general-dentistry-marketing"],
-         "case": ["case-riverbend-denture-implant", "case-modern-smiles"], "blog": ["blog"], "cases": ["case-studies"], "reviews": ["reviews"], "legal": ["privacy-policy", "terms-of-service"], "careers": ["careers", "locations"]}
+         "case": ["case-riverbend-denture-implant", "case-modern-smiles"], "blog": ["blog"], "cases": ["case-studies"], "reviews": ["reviews"], "legal": ["privacy-policy", "terms-of-service"], "careers": ["careers", "locations", "canada", "united-states", "australia"]}
 jswords = set()
 for m in re.finditer(r'class(?:List\.\w+\(|Name = )([^;\n]*)', JSMIN): jswords |= set(re.findall(r"[A-Za-z_][\w-]*", " ".join(re.findall(r'"([^"]*)"', m.group(1)))))
 for m in re.finditer(r'class="([^"]*)"', JSMIN): jswords |= set(m.group(1).split())

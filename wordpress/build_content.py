@@ -6,12 +6,12 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); T = os.path.join(HERE, "dmc")
 ORDER = ["index", "dental-marketing", "dental-call-centre", "dental-video-marketing", "dental-seo", "dental-website-design", "treatment-coordinator-training",
          "dental-reporting-dashboard", "dental-implant-marketing", "full-arch-marketing", "invisalign-marketing", "general-dentistry-marketing", "multi-location-dental-marketing", "case-studies",
-         "case-west-grande-prairie-dental", "case-riverbend-denture-implant", "case-smile-now", "case-wye-dental", "case-modern-smiles", "reviews", "blog", "privacy-policy", "terms-of-service", "careers", "locations"]
+         "case-west-grande-prairie-dental", "case-riverbend-denture-implant", "case-smile-now", "case-wye-dental", "case-modern-smiles", "reviews", "blog", "privacy-policy", "terms-of-service", "careers", "locations", "canada", "united-states", "australia"]
 NAMES = {"dental-marketing": "Dental Marketing", "dental-call-centre": "Dental Call Centre", "dental-video-marketing": "Dental Video Marketing", "dental-seo": "Dental SEO & AI SEO",
          "dental-website-design": "Dental Website Design", "treatment-coordinator-training": "Consultation Training", "dental-reporting-dashboard": "Dental Reporting Dashboard",
          "dental-implant-marketing": "Dental Implant Marketing", "full-arch-marketing": "Full-Arch Marketing", "invisalign-marketing": "Invisalign Marketing",
          "general-dentistry-marketing": "General Dentistry Marketing", "multi-location-dental-marketing": "Multi-Location Dental Marketing", "index": "Home", "case-studies": "Case Studies", "reviews": "Reviews", "blog": "Blog",
-         "privacy-policy": "Privacy Policy", "terms-of-service": "Terms of Use", "careers": "Careers", "locations": "Locations"}
+         "privacy-policy": "Privacy Policy", "terms-of-service": "Terms of Use", "careers": "Careers", "locations": "Locations", "canada": "Canada", "united-states": "United States", "australia": "Australia"}
 ALT = {}; USED = set()
 
 def load(n):
@@ -138,7 +138,7 @@ def lghead(s): return {"title": heading(s.h1), "text": txt(s.select_one(".rvh-tx
 def lgbody(s): return {"label": s["aria-label"], "rows": [{"title": txt(r.h2), "body": re.sub(r'href="([\w-]+)\.html"', r'href="/\1/"', html(r.select_one(".lg-t")))} for r in s.select(".lg-r")]}
 def person(f): return {"name": txt(f.b), "role": txt(f.figcaption.span), "text": txt(f.blockquote)}
 def crquote(s): return {"photo": img(s.img), **person(s)}
-def loclist(s): return {"title": heading(s.h2), "places": [{"name": "".join(r.h3.find_all(string=True, recursive=False)).strip(), "small": txt(r.small), "text": txt(r.p), "link_text": txt(r.a), "link_url": link(r.a["href"])} for r in s.select(".loc-r")]}
+def loclist(s): return {"title": heading(s.h2), "places": [{"name": "".join(r.h3.find_all(string=True, recursive=False)).strip(), "small": txt(r.small), "text": txt(r.p), "link_text": txt(r.a), "link_url": link(r.a["href"]) if r.a else ""} for r in s.select(".loc-r")]}
 def crtext(s): p = s.select("p"); return {"title": heading(s.h2), "text": paras(p[:-1]), "big": txt(p[-1]), "photo": img(s.img)}
 def crnext(s): d = {"title": heading(s.h2), "text": paras(s.select(".wrap > p"))}; cta(d, s.select_one("a.cta")); return d
 def crform(s): return {"title": heading(s.h2), "text": paras(s.select(".cr-in > div:first-child > p")), "areas": "\n".join(txt(o) for o in s.select("option")[1:]), "button": txt(s.select_one("button .cta-t")), "done_title": txt(s.select_one("#crDone h3")), "done_text": txt(s.select_one("#crDone p"))}
@@ -179,7 +179,7 @@ for i, n in enumerate(ORDER):
         c = cases[n]; c.update(photo=img(h), photo_pos=pos(h, "--pos"), photo_pos_m=pos(h, "--pos-m"), service=dl["Service"], spend_note=dl["Ad spend"].replace(c["spend"], "").strip(), show_rate=dl.get("Show rate", ""))
         p["acf"] = c; p["template"] = "case"
     elif s.select_one("#svc-title"): p["acf"] = svcard.get(n, {"home": "", "card": "", "card_pos": "", "question": "", "text": ""}); p["template"] = "service"
-    for q in s.select(".fq"): p["faqs"].append({"q": txt(q.select_one(".fq-t")), "a": html(q.select_one(".fq-in"))})
+    for q in s.select(".fq"): p["faqs"].append({"q": txt(q.select_one(".fq-t")), "a": re.sub(r'href="([\w-]+)\.html"', r'href="/\1/"', html(q.select_one(".fq-in")))})
     divs = 0
     for el in s.main.find_all(True, recursive=False):
         if el.name == "div":

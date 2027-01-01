@@ -55,7 +55,7 @@ function dmc_document( $main, $bundles, $editor = false ) {
 	$css  = dmc_css( $bundles, $editor ? implode( ' ', array_map( 'dmc_icon', array_keys( dmc_json( 'icons' ) ) ) ) : $body );
 	if ( $editor ) $css .= 'main .e-con:has(>.elementor-widget),main .e-con{--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;--row-gap:0px;--column-gap:0px}main .elementor-widget{width:100%}';
 	?><!doctype html>
-<html lang="en-CA">
+<html lang="<?php echo esc_attr( dmc_lang() ); ?>">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -147,6 +147,14 @@ add_filter( 'rank_math/json_ld', function ( $d ) {
 	}
 	return $d;
 }, PHP_INT_MAX );
+/* the country pages: each one tells search engines which country's English it is written for */
+const DMC_COUNTRIES = [ 'canada' => 'en-CA', 'united-states' => 'en-US', 'australia' => 'en-AU' ];
+function dmc_lang() { return is_page() ? DMC_COUNTRIES[ get_post_field( 'post_name', get_queried_object_id() ) ] ?? 'en-CA' : 'en-CA'; }
+add_filter( 'rank_math/opengraph/facebook/og_locale', fn() => str_replace( '-', '_', dmc_lang() ) );
+add_action( 'wp_head', function () {
+	if ( ! is_page( array_keys( DMC_COUNTRIES ) ) ) return;
+	foreach ( DMC_COUNTRIES + [ 'locations' => 'x-default' ] as $s => $l ) if ( ( $p = get_page_by_path( $s ) ) && 'publish' === $p->post_status ) echo '<link rel="alternate" hreflang="' . $l . '" href="' . esc_url( home_url( "/$s/" ) ) . "\" />\n";
+}, 4 );
 function dmc_schema() {
 	$id = get_queried_object_id();
 	$g  = json_decode( (string) get_post_meta( $id, 'dmc_schema', true ), true ) ?: [];
@@ -154,7 +162,7 @@ function dmc_schema() {
 	if ( $q ) $g[] = [ '@type' => 'FAQPage', 'mainEntity' => array_map( fn( $f ) => [ '@type' => 'Question', 'name' => dmc_plain( $f['q'] ), 'acceptedAnswer' => [ '@type' => 'Answer', 'text' => trim( preg_replace( '/\s+/', ' ', dmc_plain( str_replace( '</p>', ' </p>', $f['a'] ) ) ) ) ] ], $q ) ];
 	// the countries come from Site settings, the same list the footer shows
 	$c = array_values( array_filter( array_map( 'trim', explode( ',', dmc_site( 'countries' ) ) ) ) );
-	if ( $c ) foreach ( $g as $i => $x ) if ( isset( $x['areaServed'] ) ) $g[ $i ]['areaServed'] = array_map( fn( $n ) => [ '@type' => 'Country', 'name' => $n ], $c );
+	if ( $c ) foreach ( $g as $i => $x ) if ( isset( $x['areaServed'][0] ) ) $g[ $i ]['areaServed'] = array_map( fn( $n ) => [ '@type' => 'Country', 'name' => $n ], $c );
 	// and so do the social addresses
 	$s = array_values( array_filter( array_map( 'dmc_site', [ 'facebook', 'instagram', 'youtube', 'tiktok', 'x' ] ) ) );
 	foreach ( $g as $i => $x ) if ( isset( $x['sameAs'] ) ) $g[ $i ]['sameAs'] = $s;
